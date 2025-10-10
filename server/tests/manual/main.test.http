@@ -82,6 +82,16 @@ Authorization: Bearer {{jwtToken}}
   }
 }
 
+### 
+PATCH {{apiURL}}/user/nik
+Content-Type: application/json
+Authorization: Bearer {{jwtToken}}
+
+{
+  "username": "TestUser1234",
+  "email": "test1234.user@example.com"
+}
+
 ### Видалення користувача
 DELETE {{apiURL}}/user/NikName
 Authorization: Bearer {{jwtToken}}
