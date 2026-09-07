@@ -30,7 +30,7 @@ namespace LinkCard.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Avatar")
+                    b.Property<string>("AvatarKey")
                         .HasColumnType("text");
 
                     b.Property<string>("Bio")
@@ -325,7 +325,7 @@ namespace LinkCard.Migrations
                                             b3.Property<string>("Color")
                                                 .IsRequired();
 
-                                            b3.Property<string>("Image")
+                                            b3.Property<string>("ImageKey")
                                                 .IsRequired();
 
                                             b3.Property<string>("Position")
