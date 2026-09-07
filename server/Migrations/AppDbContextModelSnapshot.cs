@@ -133,6 +133,35 @@ namespace LinkCard.Migrations
                     b.ToTable("RefreshTokens");
                 });
 
+            modelBuilder.Entity("LinkCard.Entities.UserLink", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "Order");
+
+                    b.ToTable("UserLinks");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", b =>
                 {
                     b.Property<Guid>("Id")
@@ -265,31 +294,6 @@ namespace LinkCard.Migrations
 
             modelBuilder.Entity("LinkCard.Entities.ApplicationUser", b =>
                 {
-                    b.OwnsMany("LinkCard.Entities.UserLink", "Links", b1 =>
-                        {
-                            b1.Property<Guid>("ApplicationUserId");
-
-                            b1.Property<int>("__synthesizedOrdinal")
-                                .ValueGeneratedOnAdd();
-
-                            b1.Property<string>("Title")
-                                .IsRequired();
-
-                            b1.Property<string>("Url")
-                                .IsRequired();
-
-                            b1.HasKey("ApplicationUserId", "__synthesizedOrdinal");
-
-                            b1.ToTable("AspNetUsers");
-
-                            b1
-                                .ToJson("Links")
-                                .HasColumnType("jsonb");
-
-                            b1.WithOwner()
-                                .HasForeignKey("ApplicationUserId");
-                        });
-
                     b.OwnsOne("LinkCard.Entities.UserStyles", "Styles", b1 =>
                         {
                             b1.Property<Guid>("ApplicationUserId");
@@ -481,8 +485,6 @@ namespace LinkCard.Migrations
                                 .IsRequired();
                         });
 
-                    b.Navigation("Links");
-
                     b.Navigation("Styles")
                         .IsRequired();
                 });
@@ -491,6 +493,17 @@ namespace LinkCard.Migrations
                 {
                     b.HasOne("LinkCard.Entities.ApplicationUser", "User")
                         .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("LinkCard.Entities.UserLink", b =>
+                {
+                    b.HasOne("LinkCard.Entities.ApplicationUser", "User")
+                        .WithMany("Links")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -547,6 +560,11 @@ namespace LinkCard.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("LinkCard.Entities.ApplicationUser", b =>
+                {
+                    b.Navigation("Links");
                 });
 #pragma warning restore 612, 618
         }
