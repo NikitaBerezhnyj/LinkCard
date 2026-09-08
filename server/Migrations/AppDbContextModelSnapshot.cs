@@ -462,7 +462,8 @@ namespace LinkCard.Migrations
                                     b2.Property<string>("FontWeight")
                                         .IsRequired();
 
-                                    b2.Property<int>("TextAlign");
+                                    b2.Property<string>("TextAlign")
+                                        .IsRequired();
 
                                     b2.HasKey("UserStylesApplicationUserId");
 
