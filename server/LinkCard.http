@@ -67,6 +67,11 @@ Content-Type: application/json
 ### Get user by username
 GET {{apiUrl}}/users/{{testUsername}}
 
+### Get current user
+GET {{apiUrl}}/users/me
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
 ### Update username & email
 PATCH {{apiUrl}}/users/me
 Content-Type: application/json
