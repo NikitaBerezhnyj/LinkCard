@@ -67,6 +67,12 @@ Content-Type: application/json
 ### Get user by username
 GET {{apiUrl}}/users/{{testUsername}}
 
+### Search users - random
+GET {{apiUrl}}/users/search
+
+### Search users - by username
+GET {{apiUrl}}/users/search?username={{testUsername}}
+
 ### Get current user
 GET {{apiUrl}}/users/me
 Content-Type: application/json
@@ -121,7 +127,7 @@ Authorization: Bearer {{accessToken}}
 {
   "styles": {
     "typography": {
-      "fontSize": "16px",
+      "fontSize": "24px",
       "textAlign": "center"
     },
     "background": {
