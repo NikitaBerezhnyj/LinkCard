@@ -317,6 +317,12 @@ namespace LinkCard.Migrations
                         {
                             b1.Property<Guid>("ApplicationUserId");
 
+                            b1.Property<string>("AccentColor")
+                                .IsRequired();
+
+                            b1.Property<string>("Font")
+                                .IsRequired();
+
                             b1.HasKey("ApplicationUserId");
 
                             b1.ToTable("AspNetUsers");
@@ -332,157 +338,11 @@ namespace LinkCard.Migrations
                                 {
                                     b2.Property<Guid>("UserStylesApplicationUserId");
 
+                                    b2.Property<string>("Color");
+
+                                    b2.Property<string>("ImageKey");
+
                                     b2.Property<int>("Type");
-
-                                    b2.HasKey("UserStylesApplicationUserId");
-
-                                    b2.ToTable("AspNetUsers");
-
-                                    b2.WithOwner()
-                                        .HasForeignKey("UserStylesApplicationUserId");
-
-                                    b2.OwnsOne("LinkCard.Entities.BackgroundValue", "Value", b3 =>
-                                        {
-                                            b3.Property<Guid>("BackgroundStyleUserStylesApplicationUserId");
-
-                                            b3.Property<string>("Color")
-                                                .IsRequired();
-
-                                            b3.Property<string>("ImageKey")
-                                                .IsRequired();
-
-                                            b3.Property<string>("Position")
-                                                .IsRequired();
-
-                                            b3.Property<string>("Repeat")
-                                                .IsRequired();
-
-                                            b3.Property<string>("Size")
-                                                .IsRequired();
-
-                                            b3.HasKey("BackgroundStyleUserStylesApplicationUserId");
-
-                                            b3.ToTable("AspNetUsers");
-
-                                            b3.WithOwner()
-                                                .HasForeignKey("BackgroundStyleUserStylesApplicationUserId");
-
-                                            b3.OwnsOne("LinkCard.Entities.GradientStyle", "Gradient", b4 =>
-                                                {
-                                                    b4.Property<Guid>("BackgroundValueBackgroundStyleUserStylesApplicationUserId");
-
-                                                    b4.Property<string>("Angle")
-                                                        .IsRequired();
-
-                                                    b4.Property<string>("End")
-                                                        .IsRequired();
-
-                                                    b4.Property<string>("Start")
-                                                        .IsRequired();
-
-                                                    b4.HasKey("BackgroundValueBackgroundStyleUserStylesApplicationUserId");
-
-                                                    b4.ToTable("AspNetUsers");
-
-                                                    b4.WithOwner()
-                                                        .HasForeignKey("BackgroundValueBackgroundStyleUserStylesApplicationUserId");
-                                                });
-
-                                            b3.Navigation("Gradient")
-                                                .IsRequired();
-                                        });
-
-                                    b2.Navigation("Value")
-                                        .IsRequired();
-                                });
-
-                            b1.OwnsOne("LinkCard.Entities.ColorScheme", "Colors", b2 =>
-                                {
-                                    b2.Property<Guid>("UserStylesApplicationUserId");
-
-                                    b2.Property<string>("Border")
-                                        .IsRequired();
-
-                                    b2.Property<string>("ContentBackground")
-                                        .IsRequired();
-
-                                    b2.Property<string>("LinkText")
-                                        .IsRequired();
-
-                                    b2.Property<string>("Text")
-                                        .IsRequired();
-
-                                    b2.HasKey("UserStylesApplicationUserId");
-
-                                    b2.ToTable("AspNetUsers");
-
-                                    b2.WithOwner()
-                                        .HasForeignKey("UserStylesApplicationUserId");
-
-                                    b2.OwnsOne("LinkCard.Entities.ButtonColors", "Button", b3 =>
-                                        {
-                                            b3.Property<Guid>("ColorSchemeUserStylesApplicationUserId");
-
-                                            b3.Property<string>("Background")
-                                                .IsRequired();
-
-                                            b3.Property<string>("HoverBackground")
-                                                .IsRequired();
-
-                                            b3.Property<string>("HoverText")
-                                                .IsRequired();
-
-                                            b3.Property<string>("Text")
-                                                .IsRequired();
-
-                                            b3.HasKey("ColorSchemeUserStylesApplicationUserId");
-
-                                            b3.ToTable("AspNetUsers");
-
-                                            b3.WithOwner()
-                                                .HasForeignKey("ColorSchemeUserStylesApplicationUserId");
-                                        });
-
-                                    b2.Navigation("Button")
-                                        .IsRequired();
-                                });
-
-                            b1.OwnsOne("LinkCard.Entities.Layout", "Layout", b2 =>
-                                {
-                                    b2.Property<Guid>("UserStylesApplicationUserId");
-
-                                    b2.Property<string>("BorderRadius")
-                                        .IsRequired();
-
-                                    b2.Property<string>("ContentGap")
-                                        .IsRequired();
-
-                                    b2.Property<string>("ContentPadding")
-                                        .IsRequired();
-
-                                    b2.HasKey("UserStylesApplicationUserId");
-
-                                    b2.ToTable("AspNetUsers");
-
-                                    b2.WithOwner()
-                                        .HasForeignKey("UserStylesApplicationUserId");
-                                });
-
-                            b1.OwnsOne("LinkCard.Entities.Typography", "Typography", b2 =>
-                                {
-                                    b2.Property<Guid>("UserStylesApplicationUserId");
-
-                                    b2.Property<string>("Font")
-                                        .IsRequired();
-
-                                    b2.Property<string>("FontSize")
-                                        .IsRequired();
-
-                                    b2.Property<string>("FontWeight")
-                                        .IsRequired();
-
-                                    b2.Property<string>("TextAlign")
-                                        .IsRequired();
 
                                     b2.HasKey("UserStylesApplicationUserId");
 
@@ -493,15 +353,6 @@ namespace LinkCard.Migrations
                                 });
 
                             b1.Navigation("Background")
-                                .IsRequired();
-
-                            b1.Navigation("Colors")
-                                .IsRequired();
-
-                            b1.Navigation("Layout")
-                                .IsRequired();
-
-                            b1.Navigation("Typography")
                                 .IsRequired();
                         });
 
