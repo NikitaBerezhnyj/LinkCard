@@ -12,7 +12,7 @@ public class UpdateUserRequestValidator : AbstractValidator<UpdateUserRequest>
     {
         When(x => x.Username is not null, () => RuleFor(x => x.Username!).IsUsername());
         When(x => x.Email is not null, () => RuleFor(x => x.Email!).EmailAddress());
-        When(x => x.Bio is not null, () => RuleFor(x => x.Bio!).MaximumLength(500));
+        When(x => x.Bio is not null, () => RuleFor(x => x.Bio!).MaximumLength(280));
 
         When(x => x.Links is not null, () =>
         {

@@ -11,7 +11,13 @@
     "emailInvalid": "Некоректний email",
     "bioMax": "Максимум 280 символів",
     "passwordRequired": "Введіть пароль",
-    "passwordMin": "Мінімум 8 символів"
+    "passwordMin": "Мінімум 8 символів",
+    "passwordUpper": "Додайте велику латинську літеру",
+    "passwordLower": "Додайте малу латинську літеру",
+    "passwordDigit": "Додайте цифру",
+    "passwordSymbol": "Додайте спеціальний символ, наприклад ! або #",
+    "usernameChars": "Лише латинські літери, цифри, крапка, дефіс і підкреслення",
+    "usernameReserved": "Це ім'я зарезервоване"
   },
   "Errors": {
     "InvalidCredentials": "Невірний email або пароль",

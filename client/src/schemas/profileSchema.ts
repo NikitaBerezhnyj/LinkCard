@@ -1,7 +1,8 @@
 import { z } from "zod";
+import { usernameField } from "./fields";
 
 export const profileSchema = z.object({
-  username: z.string().min(3, "usernameMin").max(32, "usernameMax"),
+  username: usernameField,
   email: z.string().email("emailInvalid"),
   bio: z.string().max(280, "bioMax").optional()
 });

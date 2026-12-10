@@ -1,5 +1,6 @@
 using FluentValidation;
 using LinkCard.DTOs.Auth;
+using LinkCard.Validation.Common;
 
 namespace LinkCard.Validation.Auth;
 
@@ -9,7 +10,7 @@ public class RegisterRequestValidator : AbstractValidator<RegisterRequest>
     {
         RuleFor(x => x.Username)
             .NotEmpty()
-            .Length(3, 32);
+            .IsUsername();
 
         RuleFor(x => x.Email)
             .NotEmpty()

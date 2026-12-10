@@ -11,7 +11,13 @@
     "emailInvalid": "E-mail invalide",
     "bioMax": "Maximum 280 caractères",
     "passwordRequired": "Saisis ton mot de passe",
-    "passwordMin": "Minimum 8 caractères"
+    "passwordMin": "Minimum 8 caractères",
+    "passwordUpper": "Ajoute une lettre latine majuscule",
+    "passwordLower": "Ajoute une lettre latine minuscule",
+    "passwordDigit": "Ajoute un chiffre",
+    "passwordSymbol": "Ajoute un symbole, par exemple ! ou #",
+    "usernameChars": "Lettres latines, chiffres, point, tiret et tiret bas uniquement",
+    "usernameReserved": "Ce nom d'utilisateur est réservé"
   },
   "Errors": {
     "InvalidCredentials": "E-mail ou mot de passe incorrect",

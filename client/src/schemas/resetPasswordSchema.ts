@@ -1,8 +1,9 @@
 import z from "zod";
+import { passwordField } from "./fields";
 
 export const resetPasswordSchema = z.object({
   email: z.string().email("emailInvalid"),
-  newPassword: z.string().min(8, "passwordMin")
+  newPassword: passwordField
 });
 
 export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;

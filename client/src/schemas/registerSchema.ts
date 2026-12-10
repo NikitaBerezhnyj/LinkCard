@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { passwordField, usernameField } from "./fields";
 
 export const registerSchema = z.object({
-  username: z.string().min(3, "usernameMin").max(32, "usernameMax"),
+  username: usernameField,
   email: z.string().email("emailInvalid"),
-  password: z.string().min(8, "passwordMin")
+  password: passwordField
 });
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;
