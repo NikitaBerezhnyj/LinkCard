@@ -3,11 +3,13 @@
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
 import { useCurrentUser } from "@/hooks/dashboard/useCurrentUser";
 import { useAuthStore } from "@/stores/authStore";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import styles from "./dashboard-layout.module.scss";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("Common");
   const router = useRouter();
   const clearAuth = useAuthStore(state => state.clearAuth);
   const { data: user, isLoading, isError } = useCurrentUser();
@@ -23,7 +25,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     return (
       <div className={styles.loading} role="status">
         <span className={styles.spinner} aria-hidden />
-        Завантаження...
+        {t("loading")}
       </div>
     );
   }
@@ -34,7 +36,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className={styles.page}>
-      <DashboardNav username={user.username} />
+      <DashboardNav />
       <main className={styles.main}>{children}</main>
     </div>
   );

@@ -12,6 +12,7 @@
 
 .inner {
   width: 100%;
+  max-width: 960px;
   margin: 0 auto;
   padding: 14px 20px;
   display: flex;
@@ -23,34 +24,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 16px;
-}
-
-.viewLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 14px;
-  border: 1px solid $color-pine;
-  border-radius: 999px;
-  font-family: var(--font-manrope);
-  font-size: 13px;
-  font-weight: 600;
-  color: $color-pine;
-  transition:
-    background 0.15s,
-    color 0.15s;
-
-  &:hover {
-    background: $color-pine;
-    color: $color-paper;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $color-pine;
-    outline-offset: 2px;
-  }
+  gap: 12px;
 }
 
 .logoutButton {

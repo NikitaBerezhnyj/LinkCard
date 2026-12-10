@@ -1,28 +1,28 @@
 "use client";
 
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher/LanguageSwitcher";
 import { Logo } from "@/components/ui/Logo/Logo";
 import { useLogout } from "@/hooks/auth/useLogout";
-import Link from "next/link";
-import { FaArrowRightFromBracket, FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { useTranslations } from "next-intl";
+import { FaArrowRightFromBracket } from "react-icons/fa6";
 import styles from "./DashboardNav.module.scss";
 
-export function DashboardNav({ username }: { username: string }) {
+export function DashboardNav() {
+  const t = useTranslations("Dashboard.nav");
   const logout = useLogout();
 
   return (
     <header className={styles.nav}>
       <div className={styles.inner}>
-        <Logo />
+        <Logo href="/" />
         <div className={styles.actions}>
-          <Link href={`/users/${username}`} target="_blank" className={styles.viewLink}>
-            Переглянути картку <FaArrowUpRightFromSquare />
-          </Link>
+          <LanguageSwitcher />
           <button
             type="button"
             className={styles.logoutButton}
             onClick={() => logout.mutate()}
             disabled={logout.isPending}
-            aria-label="Вийти"
+            aria-label={t("logout")}
           >
             <FaArrowRightFromBracket />
           </button>
