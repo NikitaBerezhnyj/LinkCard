@@ -1,5 +1,3 @@
-using System.Net.Http.Json;
-using System.Text.Json;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
 using Microsoft.AspNetCore.Hosting;
@@ -10,7 +8,7 @@ using Testcontainers.PostgreSql;
 
 namespace LinkCard.IntegrationTests;
 
-/// <summary>The real API against throwaway containers; only settings differ from production.</summary>
+// The real API against throwaway containers; only settings differ from production.
 public class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public const string Origin = "http://linkcard.test";

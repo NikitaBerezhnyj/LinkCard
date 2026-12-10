@@ -7,7 +7,7 @@ export function newAccount() {
   return { username, email: `${username}@example.com` };
 }
 
-/** Registers through the app's own route, which also signs the page in. */
+// Registers through the app's own route, which also signs the page in.
 export async function signUp(page: Page) {
   const account = newAccount();
   const response = await page.request.post("/api/auth/register", {

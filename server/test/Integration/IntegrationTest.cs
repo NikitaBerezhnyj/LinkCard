@@ -24,7 +24,7 @@ public abstract class IntegrationTest(ApiFactory api) : IAsyncLifetime
 
     public Task DisposeAsync() => Task.CompletedTask;
 
-    protected record Account(string Username, string Email, string RefreshToken, HttpClient Client, JsonElement User);
+    protected record Account(string Email, string RefreshToken, HttpClient Client, JsonElement User);
 
     protected async Task<Account> RegisterAsync(string username = "alice")
     {
@@ -36,7 +36,7 @@ public abstract class IntegrationTest(ApiFactory api) : IAsyncLifetime
         client.DefaultRequestHeaders.Authorization =
             new AuthenticationHeaderValue("Bearer", body.GetProperty("accessToken").GetString());
 
-        return new Account(username, email, body.GetProperty("refreshToken").GetString()!, client,
+        return new Account(email, body.GetProperty("refreshToken").GetString()!, client,
             body.GetProperty("user"));
     }
 
