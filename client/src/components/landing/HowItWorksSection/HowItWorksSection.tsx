@@ -1,37 +1,28 @@
+import { getTranslations } from "next-intl/server";
 import styles from "./HowItWorksSection.module.scss";
 
 const steps = [
-  {
-    number: "01",
-    title: "Створи акаунт",
-    description: "Реєстрація займає хвилину — потрібні лише email та пароль."
-  },
-  {
-    number: "02",
-    title: "Налаштуй картку",
-    description: "Додай посилання, аватар, біо та обери стиль, який пасує саме тобі."
-  },
-  {
-    number: "03",
-    title: "Поділись нею",
-    description: "Розсилай персональне посилання або показуй QR-код прямо з картки."
-  }
-];
+  { key: "account", number: "01" },
+  { key: "setup", number: "02" },
+  { key: "share", number: "03" }
+] as const;
 
-export function HowItWorksSection() {
+export async function HowItWorksSection() {
+  const t = await getTranslations("Landing.howItWorks");
+
   return (
     <section id="how-it-works" className={styles.section} aria-labelledby="how-title">
       <div className={styles.inner}>
-        <span className={styles.eyebrow}>Як це працює</span>
+        <span className={styles.eyebrow}>{t("eyebrow")}</span>
         <h2 id="how-title" className={styles.title}>
-          Від реєстрації до готової картки за три кроки
+          {t("title")}
         </h2>
         <ol className={styles.steps}>
-          {steps.map(step => (
-            <li key={step.number} className={styles.step}>
-              <span className={styles.number}>{step.number}</span>
-              <h3 className={styles.stepTitle}>{step.title}</h3>
-              <p className={styles.stepText}>{step.description}</p>
+          {steps.map(({ key, number }) => (
+            <li key={key} className={styles.step}>
+              <span className={styles.number}>{number}</span>
+              <h3 className={styles.stepTitle}>{t(`steps.${key}.title`)}</h3>
+              <p className={styles.stepText}>{t(`steps.${key}.description`)}</p>
             </li>
           ))}
         </ol>

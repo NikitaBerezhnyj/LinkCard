@@ -1,14 +1,17 @@
+import { getTranslations } from "next-intl/server";
 import { AuthCta } from "../AuthCta/AuthCta";
 import styles from "./FinalCtaSection.module.scss";
 
-export function FinalCtaSection() {
+export async function FinalCtaSection() {
+  const t = await getTranslations("Landing.finalCta");
+
   return (
     <section className={styles.section} aria-labelledby="final-cta-title">
       <div className={styles.inner}>
         <h2 id="final-cta-title" className={styles.title}>
-          Готовий зібрати свою картку?
+          {t("title")}
         </h2>
-        <p className={styles.subtitle}>Це безкоштовно і займає кілька хвилин.</p>
+        <p className={styles.subtitle}>{t("subtitle")}</p>
         <AuthCta variant="final" />
       </div>
     </section>

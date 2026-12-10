@@ -6,39 +6,47 @@ import { LandingFooter } from "@/components/landing/LandingFooter/LandingFooter"
 import { LandingHeader } from "@/components/landing/LandingHeader/LandingHeader";
 import { PreviewSection } from "@/components/landing/PreviewSection/PreviewSection";
 import { SearchSection } from "@/components/landing/SearchSection/SearchSection";
+import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
 
 const siteUrl = "https://linkcard.example.com"; // TODO: реальний домен
 
-export const metadata: Metadata = {
-  title: "LinkCard",
-  description:
-    "Створи персональну link-in-bio картку: зберігай всі свої посилання, соцмережі та контакти в одному місці, кастомізуй вигляд і ділись через QR-код.",
-  keywords: [
-    "link in bio",
-    "лінк ін біо",
-    "персональна візитка",
-    "цифрова візитка",
-    "QR код профіль",
-    "linkcard"
-  ],
-  alternates: { canonical: siteUrl },
-  openGraph: {
-    type: "website",
-    locale: "uk_UA",
-    url: siteUrl,
-    title: "LinkCard",
-    description: "Персональна link-in-bio картка з посиланнями, стилем та QR-кодом.",
-    siteName: "LinkCard"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "LinkCard",
-    description: "Персональна link-in-bio картка з кастомним стилем і QR-кодом."
-  }
+const OG_LOCALES: Record<Locale, string> = {
+  en: "en_US",
+  uk: "uk_UA",
+  es: "es_ES",
+  fr: "fr_FR"
 };
 
-export default function Home() {
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations("Landing.meta");
+
+  return {
+    title: t("title"),
+    description: t("description"),
+    keywords: t.raw("keywords") as string[],
+    alternates: { canonical: siteUrl },
+    openGraph: {
+      type: "website",
+      locale: OG_LOCALES[locale],
+      url: siteUrl,
+      title: t("title"),
+      description: t("ogDescription"),
+      siteName: "LinkCard"
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("twitterDescription")
+    }
+  };
+}
+
+export default async function Home() {
+  const t = await getTranslations("Landing.meta");
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -47,8 +55,7 @@ export default function Home() {
     applicationCategory: "SocialNetworkingApplication",
     operatingSystem: "Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    description:
-      "LinkCard — сервіс для створення персональної link-in-bio картки з посиланнями, кастомним стилем та QR-кодом."
+    description: t("jsonLdDescription")
   };
 
   return (
@@ -60,10 +67,10 @@ export default function Home() {
       <LandingHeader />
       <main>
         <HeroSection />
-        <SearchSection />
-        <FeaturesSection />
         <HowItWorksSection />
         <PreviewSection />
+        <SearchSection />
+        <FeaturesSection />
         <FinalCtaSection />
       </main>
       <LandingFooter />

@@ -1,24 +1,22 @@
+import { getTranslations } from "next-intl/server";
 import { AuthCta } from "../AuthCta/AuthCta";
+import { ScrollHint } from "../ScrollHint/ScrollHint";
 import styles from "./HeroSection.module.scss";
 
-export function HeroSection() {
+export async function HeroSection() {
+  const t = await getTranslations("Landing.hero");
+
   return (
     <section className={styles.section} aria-labelledby="hero-title">
       <div className={styles.inner}>
         <span className={styles.eyebrowLine} aria-hidden="true" />
         <h1 id="hero-title" className={styles.title}>
-          Одна картка. Усі твої посилання. Один QR-код.
+          {t("title")}
         </h1>
-        <p className={styles.subtitle}>
-          LinkCard збирає соцмережі, сайти та контакти в одну персональну сторінку, яку легко
-          кастомізувати під себе й миттю показати через QR-код.
-        </p>
+        <p className={styles.subtitle}>{t("subtitle")}</p>
         <AuthCta variant="hero" />
       </div>
-      <a href="#search" className={styles.scrollHint} aria-label="Гортати далі">
-        <span className={styles.scrollHintLine} />
-        Гортай далі
-      </a>
+      <ScrollHint targetId="how-it-works" label={t("scrollHint")} ariaLabel={t("scrollAria")} />
     </section>
   );
 }

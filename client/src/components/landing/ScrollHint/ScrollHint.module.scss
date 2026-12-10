@@ -1,0 +1,25 @@
+@use "../../../styles/variables" as *;
+
+.scrollHint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: $color-ink-soft;
+  cursor: pointer;
+}
+
+.scrollHintLine {
+  width: 1px;
+  height: 24px;
+  background: $color-line;
+}

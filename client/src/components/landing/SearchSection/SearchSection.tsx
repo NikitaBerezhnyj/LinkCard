@@ -3,6 +3,7 @@
 import { AvatarPlaceholder } from "@/components/ui/AvatarPlaceholder/AvatarPlaceholder";
 import { useUserSearch } from "@/hooks/landing/useUserSearch";
 import { IUserSearchResult } from "@/types/user";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { FiSearch } from "react-icons/fi";
@@ -12,6 +13,7 @@ import styles from "./SearchSection.module.scss";
 const SEARCH_DEBOUNCE_MS = 300;
 
 export function SearchSection() {
+  const t = useTranslations("Landing.search");
   const [query, setQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
 
@@ -85,22 +87,49 @@ export function SearchSection() {
     router.push(`/users/${user.username}`);
   }
 
-  const showResults = isFocused && (results.length > 0 || isLoading);
+  const hasQuery = query.trim().length > 0;
+  const showEmpty = hasQuery && !isLoading && !error && results.length === 0;
+  const showResults = isFocused && (results.length > 0 || isLoading || showEmpty);
+
+  let resultsContent: React.ReactNode;
+
+  if (isLoading) {
+    resultsContent = <div className={styles.status}>{t("loading")}</div>;
+  } else if (showEmpty) {
+    resultsContent = <div className={styles.status}>{t("empty")}</div>;
+  } else {
+    resultsContent = results.map(user => (
+      <button
+        key={user.id}
+        type="button"
+        className={styles.result}
+        onMouseDown={event => event.preventDefault()}
+        onClick={() => handleUserSelect(user)}
+      >
+        {user.avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={user.avatar} alt="" className={styles.avatar} />
+        ) : (
+          <AvatarPlaceholder username={user.username} size={84} className={styles.avatar} />
+        )}
+
+        <span className={styles.username}>{user.username}</span>
+      </button>
+    ));
+  }
 
   return (
     <section id="search" className={styles.section} aria-labelledby="search-title">
       <div className={styles.inner}>
         <h2 id="search-title" className={styles.title}>
-          Знайди картку будь-якого користувача
+          {t("title")}
         </h2>
 
-        <p className={styles.subtitle}>
-          Введи ім&apos;я користувача, щоб знайти його публічну картку на LinkCard.
-        </p>
+        <p className={styles.subtitle}>{t("subtitle")}</p>
 
         <form className={styles.form} onSubmit={handleSubmit} role="search">
           <label htmlFor="user-search" className={styles.srOnly}>
-            Пошук користувача
+            {t("label")}
           </label>
 
           <div className={styles.inputWrapper}>
@@ -110,7 +139,7 @@ export function SearchSection() {
               id="user-search"
               type="search"
               name="q"
-              placeholder="Наприклад, TestUser123"
+              placeholder={t("placeholder")}
               className={styles.input}
               value={query}
               onChange={event => handleChange(event.target.value)}
@@ -120,36 +149,7 @@ export function SearchSection() {
             />
           </div>
 
-          {showResults && (
-            <div className={styles.results}>
-              {isLoading ? (
-                <div className={styles.loading}>Пошук...</div>
-              ) : (
-                results.map(user => (
-                  <button
-                    key={user.id}
-                    type="button"
-                    className={styles.result}
-                    onMouseDown={event => event.preventDefault()}
-                    onClick={() => handleUserSelect(user)}
-                  >
-                    {user.avatar ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={user.avatar} alt="" className={styles.avatar} />
-                    ) : (
-                      <AvatarPlaceholder
-                        username={user.username}
-                        size={84}
-                        className={styles.avatar}
-                      />
-                    )}
-
-                    <span className={styles.username}>{user.username}</span>
-                  </button>
-                ))
-              )}
-            </div>
-          )}
+          {showResults && <div className={styles.results}>{resultsContent}</div>}
         </form>
       </div>
     </section>

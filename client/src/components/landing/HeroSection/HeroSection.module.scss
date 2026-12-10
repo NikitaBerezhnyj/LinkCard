@@ -29,22 +29,3 @@
   color: $color-ink-soft;
   max-width: 56ch;
 }
-
-.scrollHint {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.8rem;
-  color: $color-ink-soft;
-}
-
-.scrollHintLine {
-  width: 1px;
-  height: 24px;
-  background: $color-line;
-}
