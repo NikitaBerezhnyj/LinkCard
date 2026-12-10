@@ -10,5 +10,4 @@ COPY . .
 
 EXPOSE 3000
 
-# Turbopack misses file changes from a Windows bind mount; webpack polls for them.
-CMD ["npm", "run", "dev", "--", "--webpack"]
+CMD ["npm", "run", "dev"]

@@ -27,6 +27,7 @@ There are no automated tests yet. Verify changes with the builds, the lint and a
 
 - Login, registration, refresh, logout and password reset go through Next route handlers in `client/src/app/api/auth/`. They keep the refresh token in an httpOnly cookie.
 - Other browser requests call the API directly through `client/src/lib/clientApi.ts` with the access token, which is held in memory.
+- The client is built with webpack only (`--webpack` in the npm scripts): Turbopack misses file changes from a Windows bind mount in Docker.
 - Route protection is in `client/src/proxy.ts` (Next 16 name for middleware). `params`, `cookies()` and `headers()` are async.
 - Images go to any S3-compatible storage configured by the `S3_*` variables; Compose runs SeaweedFS as `storage`, so run the server through Docker Compose.
 
