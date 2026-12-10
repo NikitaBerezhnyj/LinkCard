@@ -41,7 +41,7 @@ public class UserStyles
 public class BackgroundStyle
 {
     public BackgroundType Type { get; set; } = BackgroundType.Color;
-    public string? Color { get; set; }
+    public string? Color { get; set; } = "#f6f1e6";
     public string? GradientColor { get; set; }
     public string? ImageKey { get; set; }
 }
