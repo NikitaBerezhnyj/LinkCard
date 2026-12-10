@@ -24,6 +24,10 @@
     "DuplicateEmail": "This email is already registered",
     "DuplicateUserName": "This username is already taken",
     "InvalidToken": "The reset link is invalid or has expired",
+    "UnsupportedImage": "Use a JPEG, PNG, WebP or GIF image",
+    "ImageTooSmall": "The image is too small: at least 100×100 for a photo, 400×200 for a background",
+    "ImageTooLarge": "The image is too large: at most 8000×8000",
+    "FileTooLarge": "The file is larger than 10 MB",
     "InvalidData": "Check the data you entered",
     "TooManyRequests": "Too many attempts. Try again in a minute",
     "Unknown": "Something went wrong. Try again"

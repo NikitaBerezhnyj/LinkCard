@@ -112,10 +112,10 @@ public class UploadService(
             throw new BadRequestException("File is required.");
 
         if (file.Length > MaxFileSizeBytes)
-            throw new BadRequestException("File exceeds the 10 MB size limit.");
+            throw new BadRequestException("FileTooLarge");
 
         if (!AllowedContentTypes.Contains(file.ContentType))
-            throw new BadRequestException("Unsupported file type.");
+            throw new BadRequestException("UnsupportedImage");
     }
 
     private async Task<ApplicationUser> GetUserAsync(Guid userId)

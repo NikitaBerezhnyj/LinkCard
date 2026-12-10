@@ -1,3 +1,4 @@
+import { ApiError } from "@/lib/apiError";
 import { clientApi } from "@/lib/clientApi";
 import { IUpdateUserPayload, IUser, IUserSearchResult } from "@/types/user";
 
@@ -33,6 +34,11 @@ export async function uploadAvatar(file: File | Blob): Promise<{ avatarUrl: stri
 }
 
 export async function uploadBackgroundImage(file: File): Promise<{ backgroundUrl: string }> {
+  // The API rejects a bigger request before it can name the reason.
+  if (file.size > 10 * 1024 * 1024) {
+    throw new ApiError(400, { message: "FileTooLarge" });
+  }
+
   const formData = new FormData();
   formData.append("file", file);
 

@@ -24,6 +24,10 @@
     "DuplicateEmail": "Este correo ya está registrado",
     "DuplicateUserName": "Este nombre de usuario ya está en uso",
     "InvalidToken": "El enlace de restablecimiento no es válido o ha caducado",
+    "UnsupportedImage": "Usa una imagen JPEG, PNG, WebP o GIF",
+    "ImageTooSmall": "La imagen es demasiado pequeña: mínimo 100×100 para la foto, 400×200 para el fondo",
+    "ImageTooLarge": "La imagen es demasiado grande: máximo 8000×8000",
+    "FileTooLarge": "El archivo supera los 10 MB",
     "InvalidData": "Revisa los datos introducidos",
     "TooManyRequests": "Demasiados intentos. Prueba de nuevo en un minuto",
     "Unknown": "Algo salió mal. Inténtalo de nuevo"

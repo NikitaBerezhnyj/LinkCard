@@ -28,7 +28,7 @@ public class SkiaImageProcessor : IImageProcessor
 
         if (codec?.EncodedFormat is not (SKEncodedImageFormat.Jpeg or SKEncodedImageFormat.Png
             or SKEncodedImageFormat.Webp or SKEncodedImageFormat.Gif))
-            throw new BadRequestException("File is not a valid or supported image.");
+            throw new BadRequestException("UnsupportedImage");
 
         var origin = codec.EncodedOrigin;
         var isSideways = origin >= SKEncodedOrigin.LeftTop;
@@ -36,19 +36,17 @@ public class SkiaImageProcessor : IImageProcessor
         var height = isSideways ? codec.Info.Width : codec.Info.Height;
 
         if (width > MaxSourceDimension || height > MaxSourceDimension)
-            throw new BadRequestException(
-                $"Image dimensions too large: {width}x{height}px (maximum {MaxSourceDimension}x{MaxSourceDimension}px).");
+            throw new BadRequestException("ImageTooLarge");
 
         var min = MinDimensions[kind];
         if (width < min.Width || height < min.Height)
-            throw new BadRequestException(
-                $"Image is too small: {width}x{height}px (minimum {min.Width}x{min.Height}px).");
+            throw new BadRequestException("ImageTooSmall");
 
         if (codec.EncodedFormat == SKEncodedImageFormat.Gif)
             return (buffer, "image/gif", "gif");
 
         using var bitmap = SKBitmap.Decode(codec)
-            ?? throw new BadRequestException("File is not a valid or supported image.");
+            ?? throw new BadRequestException("UnsupportedImage");
 
         var ratio = Math.Min(1f, (float)MaxBackgroundWidth / width);
         var target = kind == ImageKind.Avatar

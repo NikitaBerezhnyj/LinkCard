@@ -24,6 +24,10 @@
     "DuplicateEmail": "Cet e-mail est déjà inscrit",
     "DuplicateUserName": "Ce nom d'utilisateur est déjà pris",
     "InvalidToken": "Le lien de réinitialisation est invalide ou a expiré",
+    "UnsupportedImage": "Utilise une image JPEG, PNG, WebP ou GIF",
+    "ImageTooSmall": "L'image est trop petite : au moins 100×100 pour la photo, 400×200 pour le fond",
+    "ImageTooLarge": "L'image est trop grande : 8000×8000 au maximum",
+    "FileTooLarge": "Le fichier dépasse 10 Mo",
     "InvalidData": "Vérifie les données saisies",
     "TooManyRequests": "Trop de tentatives. Réessaie dans une minute",
     "Unknown": "Une erreur s'est produite. Réessaie"
