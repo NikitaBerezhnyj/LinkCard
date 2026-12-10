@@ -1,7 +1,17 @@
 import { PublicCard } from "@/components/card/PublicCard/PublicCard";
 import { getPublicUser } from "@/services/publicUserServices";
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ username: string }>;
+}): Promise<Metadata> {
+  const user = await getPublicUser((await params).username);
+  return user ? { title: user.username, description: user.bio || undefined } : {};
+}
 
 export default async function PublicCardPage({
   params

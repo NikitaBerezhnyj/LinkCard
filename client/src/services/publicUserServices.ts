@@ -1,7 +1,9 @@
 import { serverApi } from "@/lib/serverApi";
 import { IUser } from "@/types/user";
+import { cache } from "react";
 
-export async function getPublicUser(username: string): Promise<IUser | null> {
+// Cached so the page and its metadata share one request.
+export const getPublicUser = cache(async (username: string): Promise<IUser | null> => {
   const { data, status, ok } = await serverApi.get<IUser>(
     `/users/${encodeURIComponent(username)}`,
     {
@@ -18,4 +20,4 @@ export async function getPublicUser(username: string): Promise<IUser | null> {
   }
 
   return data;
-}
+});

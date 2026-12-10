@@ -1,7 +1,23 @@
 import { Logo } from "@/components/ui/Logo/Logo";
+import type { Metadata } from "next";
+import { getFormatter, getTranslations } from "next-intl/server";
 import styles from "./PrivacyPage.module.scss";
 
-export default function PrivacyPage() {
+const LAST_UPDATED = new Date("2026-09-13");
+
+const DATA_ITEMS = ["account", "profile", "links", "settings", "images"] as const;
+const PURPOSES = ["account", "security", "card", "settings", "search", "recovery"] as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Privacy");
+  return { title: t("title") };
+}
+
+export default async function PrivacyPage() {
+  const t = await getTranslations("Privacy");
+  const format = await getFormatter();
+  const date = format.dateTime(LAST_UPDATED, { dateStyle: "long", timeZone: "UTC" });
+
   return (
     <main className={styles.page}>
       <article className={styles.container}>
@@ -10,167 +26,79 @@ export default function PrivacyPage() {
             <Logo />
           </div>
 
-          <h1>Політика конфіденційності</h1>
+          <h1>{t("title")}</h1>
 
-          <p className={styles.updated}>Останнє оновлення: 13 вересня 2026 року</p>
+          <p className={styles.updated}>{t("updated", { date })}</p>
         </header>
 
         <div className={styles.content}>
           <section>
-            <h2>1. Загальні положення</h2>
-
-            <p>
-              Ця Політика конфіденційності пояснює, які дані збирає LinkCard, для чого вони
-              використовуються та як вони захищаються.
-            </p>
-
-            <p>
-              LinkCard — це вебзастосунок для створення персональних сторінок із посиланнями,
-              контактною інформацією та іншими даними, якими користувач хоче поділитися.
-            </p>
+            <h2>{t("general.title")}</h2>
+            <p>{t("general.p1")}</p>
+            <p>{t("general.p2")}</p>
           </section>
 
           <section>
-            <h2>2. Які дані ми збираємо</h2>
-
-            <p>Під час використання LinkCard можуть оброблятися такі дані:</p>
-
+            <h2>{t("data.title")}</h2>
+            <p>{t("data.intro")}</p>
             <ul>
-              <li>
-                <strong>Дані акаунта:</strong> email та пароль, необхідні для створення й
-                автентифікації акаунта.
-              </li>
-
-              <li>
-                <strong>Дані профілю:</strong> ім&apos;я користувача, аватар, біографія та інша
-                інформація, яку користувач додає до своєї картки.
-              </li>
-
-              <li>
-                <strong>Посилання:</strong> URL-адреси та назви посилань, додані користувачем.
-              </li>
-
-              <li>
-                <strong>Налаштування картки:</strong> кольори, типографіка, стиль кнопок, фон та
-                інші параметри оформлення.
-              </li>
-
-              <li>
-                <strong>Зображення:</strong> завантажені користувачем аватари та фонові зображення.
-              </li>
+              {DATA_ITEMS.map(item => (
+                <li key={item}>
+                  {t.rich(`data.${item}`, { b: chunks => <strong>{chunks}</strong> })}
+                </li>
+              ))}
             </ul>
           </section>
 
           <section>
-            <h2>3. Для чого використовуються дані</h2>
-
-            <p>Ми використовуємо ці дані для:</p>
-
+            <h2>{t("purpose.title")}</h2>
+            <p>{t("purpose.intro")}</p>
             <ul>
-              <li>створення та підтримки акаунта користувача;</li>
-              <li>автентифікації та безпеки акаунта;</li>
-              <li>створення та відображення персональної картки;</li>
-              <li>збереження налаштувань профілю та дизайну;</li>
-              <li>забезпечення роботи пошуку публічних карток;</li>
-              <li>відновлення доступу до акаунта.</li>
+              {PURPOSES.map(item => (
+                <li key={item}>{t(`purpose.${item}`)}</li>
+              ))}
             </ul>
           </section>
 
           <section>
-            <h2>4. Публічна інформація</h2>
-
-            <p>
-              LinkCard дозволяє створювати публічні персональні картки. Інформація, яку користувач
-              додає до такої картки, може бути доступна будь-кому за прямим посиланням на профіль.
-            </p>
-
-            <p>
-              Це може включати ім&apos;я користувача, аватар, біографію, посилання, QR-код та інші
-              елементи, які користувач розмістив на своїй публічній картці.
-            </p>
-
-            <p>
-              Не додавайте до публічної картки інформацію, яку ви не хочете робити доступною іншим
-              людям.
-            </p>
+            <h2>{t("public.title")}</h2>
+            <p>{t("public.p1")}</p>
+            <p>{t("public.p2")}</p>
+            <p>{t("public.p3")}</p>
           </section>
 
           <section>
-            <h2>5. Зберігання та захист даних</h2>
-
-            <p>
-              Дані користувачів зберігаються на серверній інфраструктурі LinkCard. Ми застосовуємо
-              відповідні технічні заходи для захисту даних від несанкціонованого доступу, зміни або
-              втрати.
-            </p>
-
-            <p>
-              Паролі користувачів не зберігаються у відкритому вигляді. Автентифікація та доступ до
-              захищених ресурсів здійснюються відповідно до механізмів безпеки застосунку.
-            </p>
+            <h2>{t("storage.title")}</h2>
+            <p>{t("storage.p1")}</p>
+            <p>{t("storage.p2")}</p>
           </section>
 
           <section>
-            <h2>6. Cookies та локальне сховище</h2>
-
-            <p>
-              LinkCard може використовувати cookies, local storage або інші механізми зберігання
-              даних у браузері для підтримки автентифікації, налаштувань та коректної роботи
-              застосунку.
-            </p>
-
-            <p>
-              Ми не використовуємо ці механізми для продажу персональних даних користувачів третім
-              сторонам.
-            </p>
+            <h2>{t("cookies.title")}</h2>
+            <p>{t("cookies.p1")}</p>
+            <p>{t("cookies.p2")}</p>
           </section>
 
           <section>
-            <h2>7. Передача даних третім сторонам</h2>
-
-            <p>
-              Ми не продаємо та не передаємо персональні дані користувачів третім сторонам для їхніх
-              власних маркетингових цілей.
-            </p>
-
-            <p>
-              Дані можуть оброблятися сторонніми сервісами лише тоді, коли це необхідно для роботи
-              окремих функцій LinkCard, наприклад зберігання файлів або надсилання електронних
-              листів.
-            </p>
+            <h2>{t("sharing.title")}</h2>
+            <p>{t("sharing.p1")}</p>
+            <p>{t("sharing.p2")}</p>
           </section>
 
           <section>
-            <h2>8. Видалення акаунта</h2>
-
-            <p>
-              Користувач може видалити свій акаунт через доступні в LinkCard функції керування
-              профілем.
-            </p>
-
-            <p>
-              Після видалення акаунта пов&apos;язані з ним дані та публічна картка більше не повинні
-              бути доступними через LinkCard, за винятком даних, які можуть тимчасово зберігатися в
-              резервних копіях або бути необхідними для виконання юридичних зобов&apos;язань.
-            </p>
+            <h2>{t("deletion.title")}</h2>
+            <p>{t("deletion.p1")}</p>
+            <p>{t("deletion.p2")}</p>
           </section>
 
           <section>
-            <h2>9. Зміни до політики</h2>
-
-            <p>
-              Ми можемо час від часу оновлювати цю Політику конфіденційності. Нова версія набуває
-              чинності після публікації на цій сторінці.
-            </p>
+            <h2>{t("changes.title")}</h2>
+            <p>{t("changes.p1")}</p>
           </section>
 
           <section>
-            <h2>10. Контакти</h2>
-
-            <p>
-              Якщо у вас є питання щодо цієї Політики конфіденційності або обробки ваших даних,
-              зверніться до команди LinkCard через контактні дані, зазначені в застосунку.
-            </p>
+            <h2>{t("contacts.title")}</h2>
+            <p>{t("contacts.p1")}</p>
           </section>
         </div>
       </article>

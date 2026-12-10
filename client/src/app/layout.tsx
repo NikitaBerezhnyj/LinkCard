@@ -1,7 +1,7 @@
 import "@/styles/globals.scss";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import {
   Caveat,
   JetBrains_Mono,
@@ -56,10 +56,14 @@ const rubik = Rubik({
   display: "swap"
 });
 
-export const metadata: Metadata = {
-  title: "LinkCard",
-  description: "Create and share your personal profile with all your links in one place"
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Meta");
+
+  return {
+    title: { template: "%s · LinkCard", default: "LinkCard" },
+    description: t("description")
+  };
+}
 
 const fontVariables = [
   piazzolla.variable,

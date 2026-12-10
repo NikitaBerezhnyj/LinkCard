@@ -291,5 +291,70 @@
     "legalNav": "Legal information",
     "privacy": "Privacy Policy",
     "rights": "© {year} LinkCard. All rights reserved."
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: {date}",
+    "general": {
+      "title": "1. General provisions",
+      "p1": "This Privacy Policy explains what data LinkCard collects, what it is used for and how it is protected.",
+      "p2": "LinkCard is a web application for creating personal pages with links, contact details and other information the user wants to share."
+    },
+    "data": {
+      "title": "2. What data we collect",
+      "intro": "The following data may be processed when you use LinkCard:",
+      "account": "<b>Account data:</b> the email and password needed to create and authenticate an account.",
+      "profile": "<b>Profile data:</b> username, avatar, bio and other information the user adds to their card.",
+      "links": "<b>Links:</b> the URLs and titles of links added by the user.",
+      "settings": "<b>Card settings:</b> colors, typography, button style, background and other appearance options.",
+      "images": "<b>Images:</b> avatars and background images uploaded by the user."
+    },
+    "purpose": {
+      "title": "3. What the data is used for",
+      "intro": "We use this data to:",
+      "account": "create and maintain the user's account;",
+      "security": "authentication and account security;",
+      "card": "creating and displaying the personal card;",
+      "settings": "saving profile and design settings;",
+      "search": "powering the search for public cards;",
+      "recovery": "restoring access to the account."
+    },
+    "public": {
+      "title": "4. Public information",
+      "p1": "LinkCard lets you create public personal cards. Information the user adds to such a card may be available to anyone who has the direct link to the profile.",
+      "p2": "This may include the username, avatar, bio, links, QR code and other elements the user has placed on their public card.",
+      "p3": "Do not add to your public card any information you do not want other people to see."
+    },
+    "storage": {
+      "title": "5. Data storage and protection",
+      "p1": "User data is stored on LinkCard's server infrastructure. We apply appropriate technical measures to protect it from unauthorized access, alteration or loss.",
+      "p2": "User passwords are not stored in plain text. Authentication and access to protected resources follow the application's security mechanisms."
+    },
+    "cookies": {
+      "title": "6. Cookies and local storage",
+      "p1": "LinkCard may use cookies, local storage or other browser storage mechanisms to support authentication, settings and the correct operation of the application.",
+      "p2": "We do not use these mechanisms to sell users' personal data to third parties."
+    },
+    "sharing": {
+      "title": "7. Sharing data with third parties",
+      "p1": "We do not sell or pass users' personal data to third parties for their own marketing purposes.",
+      "p2": "Third-party services may process data only when this is needed for particular LinkCard features, such as storing files or sending emails."
+    },
+    "deletion": {
+      "title": "8. Account deletion",
+      "p1": "The user can delete their account using the profile management features available in LinkCard.",
+      "p2": "After an account is deleted, its data and public card should no longer be available through LinkCard, except for data that may be kept temporarily in backups or be required to meet legal obligations."
+    },
+    "changes": {
+      "title": "9. Changes to this policy",
+      "p1": "We may update this Privacy Policy from time to time. A new version takes effect once it is published on this page."
+    },
+    "contacts": {
+      "title": "10. Contacts",
+      "p1": "If you have questions about this Privacy Policy or how your data is processed, contact the LinkCard team using the contact details given in the application."
+    }
+  },
+  "Meta": {
+    "description": "Create and share your personal profile with all your links in one place"
   }
 }

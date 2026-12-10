@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Landing.meta");
 
   return {
-    title: t("title"),
+    title: { absolute: t("title") },
     description: t("description"),
     keywords: t.raw("keywords") as string[],
     alternates: { canonical: siteUrl },

@@ -291,5 +291,70 @@
     "legalNav": "Información legal",
     "privacy": "Política de privacidad",
     "rights": "© {year} LinkCard. Todos los derechos reservados."
+  },
+  "Privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: {date}",
+    "general": {
+      "title": "1. Disposiciones generales",
+      "p1": "Esta Política de privacidad explica qué datos recopila LinkCard, para qué se utilizan y cómo se protegen.",
+      "p2": "LinkCard es una aplicación web para crear páginas personales con enlaces, datos de contacto y otra información que el usuario quiera compartir."
+    },
+    "data": {
+      "title": "2. Qué datos recopilamos",
+      "intro": "Al usar LinkCard pueden tratarse los siguientes datos:",
+      "account": "<b>Datos de la cuenta:</b> el correo y la contraseña necesarios para crear y autenticar una cuenta.",
+      "profile": "<b>Datos del perfil:</b> nombre de usuario, avatar, biografía y otra información que el usuario añade a su tarjeta.",
+      "links": "<b>Enlaces:</b> las direcciones URL y los títulos de los enlaces añadidos por el usuario.",
+      "settings": "<b>Ajustes de la tarjeta:</b> colores, tipografía, estilo de los botones, fondo y otras opciones de apariencia.",
+      "images": "<b>Imágenes:</b> avatares e imágenes de fondo subidos por el usuario."
+    },
+    "purpose": {
+      "title": "3. Para qué se utilizan los datos",
+      "intro": "Utilizamos estos datos para:",
+      "account": "crear y mantener la cuenta del usuario;",
+      "security": "la autenticación y la seguridad de la cuenta;",
+      "card": "crear y mostrar la tarjeta personal;",
+      "settings": "guardar los ajustes del perfil y del diseño;",
+      "search": "permitir la búsqueda de tarjetas públicas;",
+      "recovery": "recuperar el acceso a la cuenta."
+    },
+    "public": {
+      "title": "4. Información pública",
+      "p1": "LinkCard permite crear tarjetas personales públicas. La información que el usuario añade a una de ellas puede estar disponible para cualquiera que tenga el enlace directo al perfil.",
+      "p2": "Esto puede incluir el nombre de usuario, el avatar, la biografía, los enlaces, el código QR y otros elementos que el usuario haya puesto en su tarjeta pública.",
+      "p3": "No añadas a tu tarjeta pública información que no quieras que otras personas vean."
+    },
+    "storage": {
+      "title": "5. Almacenamiento y protección de datos",
+      "p1": "Los datos de los usuarios se almacenan en la infraestructura de servidores de LinkCard. Aplicamos las medidas técnicas adecuadas para protegerlos contra el acceso no autorizado, la modificación o la pérdida.",
+      "p2": "Las contraseñas de los usuarios no se guardan en texto plano. La autenticación y el acceso a los recursos protegidos se realizan mediante los mecanismos de seguridad de la aplicación."
+    },
+    "cookies": {
+      "title": "6. Cookies y almacenamiento local",
+      "p1": "LinkCard puede usar cookies, almacenamiento local u otros mecanismos del navegador para la autenticación, los ajustes y el correcto funcionamiento de la aplicación.",
+      "p2": "No utilizamos estos mecanismos para vender datos personales de los usuarios a terceros."
+    },
+    "sharing": {
+      "title": "7. Cesión de datos a terceros",
+      "p1": "No vendemos ni cedemos los datos personales de los usuarios a terceros para sus propios fines de marketing.",
+      "p2": "Los servicios de terceros solo pueden tratar datos cuando sea necesario para funciones concretas de LinkCard, como almacenar archivos o enviar correos."
+    },
+    "deletion": {
+      "title": "8. Eliminación de la cuenta",
+      "p1": "El usuario puede eliminar su cuenta mediante las funciones de gestión del perfil disponibles en LinkCard.",
+      "p2": "Tras eliminar la cuenta, sus datos y la tarjeta pública dejan de estar disponibles en LinkCard, salvo los datos que puedan conservarse temporalmente en copias de seguridad o que sean necesarios para cumplir obligaciones legales."
+    },
+    "changes": {
+      "title": "9. Cambios en la política",
+      "p1": "Podemos actualizar esta Política de privacidad de vez en cuando. La nueva versión entra en vigor al publicarse en esta página."
+    },
+    "contacts": {
+      "title": "10. Contacto",
+      "p1": "Si tienes preguntas sobre esta Política de privacidad o el tratamiento de tus datos, ponte en contacto con el equipo de LinkCard mediante los datos de contacto indicados en la aplicación."
+    }
+  },
+  "Meta": {
+    "description": "Crea y comparte tu perfil personal con todos tus enlaces en un solo lugar"
   }
 }
