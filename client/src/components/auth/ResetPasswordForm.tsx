@@ -9,12 +9,15 @@ import { useForm } from "react-hook-form";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
 import styles from "./AuthForm.module.scss";
 
-export function ResetPasswordForm({ token }: { token: string }) {
+export function ResetPasswordForm({ token, email }: { token: string; email?: string }) {
   const {
     register,
     handleSubmit,
     formState: { errors }
-  } = useForm<ResetPasswordFormValues>({ resolver: zodResolver(resetPasswordSchema) });
+  } = useForm<ResetPasswordFormValues>({
+    resolver: zodResolver(resetPasswordSchema),
+    defaultValues: { email }
+  });
   const resetPassword = useResetPassword(token);
 
   return (

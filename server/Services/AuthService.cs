@@ -76,8 +76,8 @@ public class AuthService(
         var token = await userManager.GeneratePasswordResetTokenAsync(user);
         var urlSafeToken = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(token));
 
-        var resetLink = $"{emailOptions.PasswordResetUrl}?token={urlSafeToken}" +
-                         $"&email={Uri.EscapeDataString(user.Email!)}";
+        var resetLink = $"{emailOptions.PasswordResetUrl}/{urlSafeToken}" +
+                         $"?email={Uri.EscapeDataString(user.Email!)}";
 
         var html = EmailTemplateRenderer.RenderPasswordReset(resetLink);
         await emailSender.SendAsync(user.Email!, "Скидання пароля LinkCard", html);
