@@ -1,0 +1,208 @@
+{
+  "Common": {
+    "loading": "Chargement...",
+    "saving": "Enregistrement...",
+    "unsaved": "Tu as des modifications non enregistrées",
+    "language": "Langue"
+  },
+  "Validation": {
+    "usernameMin": "Minimum 3 caractères",
+    "usernameMax": "Maximum 32 caractères",
+    "emailInvalid": "E-mail invalide",
+    "bioMax": "Maximum 280 caractères",
+    "passwordRequired": "Saisis ton mot de passe",
+    "passwordMin": "Minimum 8 caractères"
+  },
+  "Landing": {
+    "meta": {
+      "title": "LinkCard",
+      "description": "Crée une carte personnelle de liens : rassemble tous tes liens, réseaux sociaux et contacts au même endroit, personnalise son apparence et partage-la avec un QR code.",
+      "keywords": [
+        "link in bio",
+        "carte de visite numérique",
+        "carte personnelle",
+        "profil avec QR code",
+        "linkcard"
+      ],
+      "ogDescription": "Une carte personnelle de liens avec tes liens, ton style et un QR code.",
+      "twitterDescription": "Une carte personnelle de liens avec un style sur mesure et un QR code.",
+      "jsonLdDescription": "LinkCard est un service pour créer une carte personnelle de liens avec tes liens, un style sur mesure et un QR code."
+    },
+    "auth": {
+      "goToDashboard": "Aller au tableau de bord",
+      "myCard": "Ma carte",
+      "createCard": "Créer ma carte",
+      "login": "Se connecter"
+    },
+    "hero": {
+      "title": "Une carte. Tous tes liens. Un seul QR code.",
+      "subtitle": "LinkCard rassemble tes réseaux sociaux, sites et contacts sur une seule page personnelle, facile à personnaliser et à partager instantanément grâce à un QR code.",
+      "scrollAria": "Faire défiler vers le bas",
+      "scrollHint": "Continue de défiler"
+    },
+    "search": {
+      "title": "Trouve la carte de n'importe quel utilisateur",
+      "subtitle": "Saisis un nom d'utilisateur pour trouver sa carte publique sur LinkCard.",
+      "label": "Rechercher un utilisateur",
+      "placeholder": "Par exemple, TestUser123",
+      "loading": "Recherche...",
+      "empty": "Aucun utilisateur trouvé"
+    },
+    "features": {
+      "eyebrow": "Fonctionnalités",
+      "title": "Tout ce qu'il faut pour ta carte personnelle",
+      "items": {
+        "links": {
+          "title": "Tous tes liens au même endroit",
+          "description": "Ajoute autant de liens que tu veux et gère leur ordre."
+        },
+        "style": {
+          "title": "Style de carte personnalisé",
+          "description": "Choisis les couleurs et l'apparence qui correspondent à ta marque ou à ton humeur, sans écrire de code."
+        },
+        "qr": {
+          "title": "QR code pour un partage instantané",
+          "description": "Retourne la carte et montre un QR code qui mène directement à ton profil."
+        },
+        "profile": {
+          "title": "Un profil qui a du caractère",
+          "description": "Un avatar, un nom d'utilisateur et une courte bio, visibles dès le premier coup d'œil."
+        },
+        "background": {
+          "title": "Ton propre arrière-plan",
+          "description": "Importe ta propre image ou texture pour l'arrière-plan de la carte."
+        },
+        "fast": {
+          "title": "Rapide et simple",
+          "description": "Créer et modifier une carte ne prend que quelques minutes."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Comment ça marche",
+      "title": "De l'inscription à ta carte terminée en trois étapes",
+      "steps": {
+        "account": {
+          "title": "Crée un compte",
+          "description": "L'inscription prend une minute : il te suffit d'un e-mail et d'un mot de passe."
+        },
+        "setup": {
+          "title": "Personnalise ta carte",
+          "description": "Ajoute des liens, un avatar et une bio, puis choisis le style qui te correspond."
+        },
+        "share": {
+          "title": "Partage-la",
+          "description": "Envoie ton lien personnel ou montre le QR code directement depuis la carte."
+        }
+      }
+    },
+    "preview": {
+      "eyebrow": "Exemple en direct",
+      "title": "Voici à quoi ressemble une carte terminée",
+      "subtitle": "Touche l'icône QR pour voir la carte se retourner : c'est exactement ce que verront tes abonnés.",
+      "demoBio": "Développeur • Je partage mes projets et mes liens",
+      "demoPortfolio": "Portfolio"
+    },
+    "finalCta": {
+      "title": "Prêt à créer ta carte ?",
+      "subtitle": "C'est gratuit et ça ne prend que quelques minutes."
+    }
+  },
+  "Card": {
+    "createOwn": "Créez votre carte",
+    "showQrAria": "Afficher le QR code",
+    "backAria": "Retour à la carte",
+    "qrCaptions": [
+      "Scanne-moi",
+      "Scanne ça",
+      "Touche et découvre",
+      "Regarde un peu",
+      "Trouve-moi",
+      "Dis bonjour",
+      "Me voici",
+      "Allez, scanne-moi",
+      "Tu sais quoi faire",
+      "Un petit scan ?",
+      "Scanne et dis bonjour",
+      "Curieux ?",
+      "Qu'y a-t-il là-dedans ?",
+      "Vas-y, fais-le",
+      "Jette un œil à l'intérieur",
+      "Essaie-moi",
+      "Un tout petit scan",
+      "Rencontre-moi en ligne",
+      "En savoir plus sur moi",
+      "Restons en contact",
+      "Trouve-moi sur le web",
+      "Mon petit coin",
+      "Tous mes liens",
+      "Le meilleur"
+    ]
+  },
+  "Dashboard": {
+    "nav": {
+      "logout": "Se déconnecter"
+    },
+    "intro": {
+      "eyebrow": "Tableau de bord",
+      "title": "Ta carte",
+      "subtitle": "Profil, liens et apparence : tout ce que voient tes visiteurs."
+    },
+    "share": {
+      "title": "Lien de votre carte",
+      "copy": "Copier le lien",
+      "copied": "Copié",
+      "open": "Ouvrir la carte"
+    },
+    "profile": {
+      "title": "Profil",
+      "description": "Informations de base sur toi et ta carte.",
+      "username": "Nom d'utilisateur",
+      "email": "E-mail",
+      "bio": "À propos de toi",
+      "bioPlaceholder": "Quelques mots sur toi : ils apparaîtront sur ta carte",
+      "save": "Enregistrer les modifications"
+    },
+    "avatar": {
+      "title": "Photo de profil",
+      "hint": "Choisis une image : tu pourras la recadrer avant l'enregistrement.",
+      "upload": "Importer une photo",
+      "change": "Changer de photo",
+      "uploading": "Envoi en cours..."
+    },
+    "links": {
+      "title": "Liens",
+      "description": "Fais glisser pour changer l'ordre sur ta carte.",
+      "emptyTitle": "Aucun lien pour l'instant",
+      "emptyText": "Ajoute tes réseaux sociaux, un site ou tout ce que tu veux partager.",
+      "add": "Ajouter un lien",
+      "save": "Enregistrer les liens",
+      "titleLabel": "Titre",
+      "urlLabel": "Lien",
+      "dragAria": "Faire glisser pour réorganiser",
+      "removeAria": "Supprimer le lien"
+    },
+    "styles": {
+      "title": "Style de la carte",
+      "description": "Personnalise l'apparence de ta carte publique.",
+      "font": "Police",
+      "accent": "Couleur d'accent",
+      "preview": "Aperçu",
+      "cancel": "Annuler",
+      "save": "Enregistrer le style"
+    },
+    "background": {
+      "type": "Type d'arrière-plan",
+      "color": "Couleur",
+      "gradient": "Dégradé",
+      "image": "Image",
+      "colorLabel": "Couleur d'arrière-plan",
+      "gradientLabel": "Couleur de base du dégradé",
+      "pickAria": "Choisir une image d'arrière-plan",
+      "imageAlt": "Arrière-plan de la carte",
+      "choose": "Choisis une image",
+      "change": "Changer l'image",
+      "uploading": "Envoi en cours..."
+    }
+  }
+}

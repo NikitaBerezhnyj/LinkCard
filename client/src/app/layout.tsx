@@ -1,5 +1,7 @@
 import "@/styles/globals.scss";
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale } from "next-intl/server";
 import {
   Caveat,
   JetBrains_Mono,
@@ -69,11 +71,15 @@ const fontVariables = [
   rubik.variable
 ].join(" ");
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getLocale();
+
   return (
-    <html lang="uk" className={fontVariables}>
+    <html lang={locale} className={fontVariables}>
       <body>
-        <Providers>{children}</Providers>
+        <NextIntlClientProvider>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -1,0 +1,208 @@
+{
+  "Common": {
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "unsaved": "You have unsaved changes",
+    "language": "Language"
+  },
+  "Validation": {
+    "usernameMin": "Minimum 3 characters",
+    "usernameMax": "Maximum 32 characters",
+    "emailInvalid": "Invalid email",
+    "bioMax": "Maximum 280 characters",
+    "passwordRequired": "Enter your password",
+    "passwordMin": "Minimum 8 characters"
+  },
+  "Landing": {
+    "meta": {
+      "title": "LinkCard",
+      "description": "Create a personal link-in-bio card: keep all your links, socials and contacts in one place, customize the look and share it with a QR code.",
+      "keywords": [
+        "link in bio",
+        "personal business card",
+        "digital business card",
+        "QR code profile",
+        "linkcard"
+      ],
+      "ogDescription": "A personal link-in-bio card with your links, style and QR code.",
+      "twitterDescription": "A personal link-in-bio card with a custom style and a QR code.",
+      "jsonLdDescription": "LinkCard is a service for creating a personal link-in-bio card with your links, a custom style and a QR code."
+    },
+    "auth": {
+      "goToDashboard": "Go to Dashboard",
+      "myCard": "My card",
+      "createCard": "Create your card",
+      "login": "Log in"
+    },
+    "hero": {
+      "title": "One card. All your links. One QR code.",
+      "subtitle": "LinkCard brings your socials, websites and contacts together on one personal page that's easy to customize and instantly shareable with a QR code.",
+      "scrollAria": "Scroll down",
+      "scrollHint": "Keep scrolling"
+    },
+    "search": {
+      "title": "Find anyone's card",
+      "subtitle": "Enter a username to find their public card on LinkCard.",
+      "label": "Search users",
+      "placeholder": "For example, TestUser123",
+      "loading": "Searching...",
+      "empty": "No users found"
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything you need for a personal card",
+      "items": {
+        "links": {
+          "title": "All your links in one place",
+          "description": "Add as many links as you like and control their order."
+        },
+        "style": {
+          "title": "Custom card style",
+          "description": "Pick colors and a look that fit your brand or mood — no code needed."
+        },
+        "qr": {
+          "title": "QR code for instant sharing",
+          "description": "Flip the card to show a QR code that leads straight to your profile."
+        },
+        "profile": {
+          "title": "A profile with character",
+          "description": "An avatar, a username and a short bio, all at first glance."
+        },
+        "background": {
+          "title": "Your own background",
+          "description": "Upload your own image or texture for the card background."
+        },
+        "fast": {
+          "title": "Quick and simple",
+          "description": "Creating and editing a card takes just a few minutes."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "How it works",
+      "title": "From sign-up to a finished card in three steps",
+      "steps": {
+        "account": {
+          "title": "Create an account",
+          "description": "Signing up takes a minute — all you need is an email and a password."
+        },
+        "setup": {
+          "title": "Set up your card",
+          "description": "Add links, an avatar and a bio, then pick the style that suits you."
+        },
+        "share": {
+          "title": "Share it",
+          "description": "Send your personal link or show the QR code right from the card."
+        }
+      }
+    },
+    "preview": {
+      "eyebrow": "Live example",
+      "title": "Here's what a finished card looks like",
+      "subtitle": "Tap the QR icon to see the card flip — that's exactly how your followers will see it.",
+      "demoBio": "Developer • Sharing projects and links",
+      "demoPortfolio": "Portfolio"
+    },
+    "finalCta": {
+      "title": "Ready to build your card?",
+      "subtitle": "It's free and takes just a few minutes."
+    }
+  },
+  "Card": {
+    "createOwn": "Create your own card",
+    "showQrAria": "Show QR code",
+    "backAria": "Back to card",
+    "qrCaptions": [
+      "Scan me",
+      "Scan this",
+      "Tap into it",
+      "Take a look",
+      "Find me",
+      "Say hi",
+      "Here I am",
+      "Go on, scan me",
+      "You know what to do",
+      "Give me a scan",
+      "Scan & say hi",
+      "Curious?",
+      "What's behind here?",
+      "Do the thing",
+      "Peek inside",
+      "Try me",
+      "One little scan",
+      "Meet me online",
+      "More about me",
+      "Let's connect",
+      "Find me online",
+      "My little corner",
+      "All my links",
+      "The good stuff"
+    ]
+  },
+  "Dashboard": {
+    "nav": {
+      "logout": "Log out"
+    },
+    "intro": {
+      "eyebrow": "Dashboard",
+      "title": "Your card",
+      "subtitle": "Profile, links and look — everything your visitors see."
+    },
+    "share": {
+      "title": "Your card link",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "open": "Open card"
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "Basic information about you and your card.",
+      "username": "Username",
+      "email": "Email",
+      "bio": "About you",
+      "bioPlaceholder": "A few words about you — shown on your card",
+      "save": "Save changes"
+    },
+    "avatar": {
+      "title": "Profile photo",
+      "hint": "Choose an image — you can crop it before saving.",
+      "upload": "Upload photo",
+      "change": "Change photo",
+      "uploading": "Uploading..."
+    },
+    "links": {
+      "title": "Links",
+      "description": "Drag to change the order on your card.",
+      "emptyTitle": "No links yet",
+      "emptyText": "Add your socials, a website or anything you want to share.",
+      "add": "Add link",
+      "save": "Save links",
+      "titleLabel": "Title",
+      "urlLabel": "Link",
+      "dragAria": "Drag to reorder",
+      "removeAria": "Remove link"
+    },
+    "styles": {
+      "title": "Card style",
+      "description": "Customize how your public card looks.",
+      "font": "Font",
+      "accent": "Accent color",
+      "preview": "Preview",
+      "cancel": "Cancel",
+      "save": "Save styles"
+    },
+    "background": {
+      "type": "Background type",
+      "color": "Color",
+      "gradient": "Gradient",
+      "image": "Image",
+      "colorLabel": "Background color",
+      "gradientLabel": "Gradient base color",
+      "pickAria": "Choose a background image",
+      "imageAlt": "Card background",
+      "choose": "Choose an image",
+      "change": "Change image",
+      "uploading": "Uploading..."
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "Common": {
+    "loading": "Cargando...",
+    "saving": "Guardando...",
+    "unsaved": "Tienes cambios sin guardar",
+    "language": "Idioma"
+  },
+  "Validation": {
+    "usernameMin": "Mínimo 3 caracteres",
+    "usernameMax": "Máximo 32 caracteres",
+    "emailInvalid": "Correo electrónico no válido",
+    "bioMax": "Máximo 280 caracteres",
+    "passwordRequired": "Introduce tu contraseña",
+    "passwordMin": "Mínimo 8 caracteres"
+  },
+  "Landing": {
+    "meta": {
+      "title": "LinkCard",
+      "description": "Crea una tarjeta personal de enlaces: reúne todos tus enlaces, redes sociales y contactos en un solo lugar, personaliza su aspecto y compártela con un código QR.",
+      "keywords": [
+        "link in bio",
+        "tarjeta de presentación digital",
+        "tarjeta personal",
+        "perfil con código QR",
+        "linkcard"
+      ],
+      "ogDescription": "Una tarjeta personal de enlaces con tus enlaces, tu estilo y un código QR.",
+      "twitterDescription": "Una tarjeta personal de enlaces con estilo propio y un código QR.",
+      "jsonLdDescription": "LinkCard es un servicio para crear una tarjeta personal de enlaces con tus enlaces, un estilo propio y un código QR."
+    },
+    "auth": {
+      "goToDashboard": "Ir al panel",
+      "myCard": "Mi tarjeta",
+      "createCard": "Crear tarjeta",
+      "login": "Iniciar sesión"
+    },
+    "hero": {
+      "title": "Una tarjeta. Todos tus enlaces. Un solo código QR.",
+      "subtitle": "LinkCard reúne tus redes sociales, sitios web y contactos en una sola página personal, fácil de personalizar y que puedes compartir al instante con un código QR.",
+      "scrollAria": "Desplazarse hacia abajo",
+      "scrollHint": "Sigue bajando"
+    },
+    "search": {
+      "title": "Encuentra la tarjeta de cualquier usuario",
+      "subtitle": "Escribe un nombre de usuario para encontrar su tarjeta pública en LinkCard.",
+      "label": "Buscar usuario",
+      "placeholder": "Por ejemplo, TestUser123",
+      "loading": "Buscando...",
+      "empty": "No se encontró a nadie"
+    },
+    "features": {
+      "eyebrow": "Funciones",
+      "title": "Todo lo que necesitas para tu tarjeta personal",
+      "items": {
+        "links": {
+          "title": "Todos tus enlaces en un solo lugar",
+          "description": "Añade todos los enlaces que quieras y controla su orden."
+        },
+        "style": {
+          "title": "Estilo de tarjeta personalizado",
+          "description": "Elige colores y un aspecto que encajen con tu marca o tu estado de ánimo, sin escribir código."
+        },
+        "qr": {
+          "title": "Código QR para compartir al instante",
+          "description": "Da la vuelta a la tarjeta y muestra un código QR que lleva directo a tu perfil."
+        },
+        "profile": {
+          "title": "Un perfil con personalidad",
+          "description": "Avatar, nombre de usuario y una biografía breve, todo a primera vista."
+        },
+        "background": {
+          "title": "Tu propio fondo",
+          "description": "Sube tu propia imagen o textura para el fondo de la tarjeta."
+        },
+        "fast": {
+          "title": "Rápido y sencillo",
+          "description": "Crear y editar una tarjeta lleva solo unos minutos."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Cómo funciona",
+      "title": "Del registro a tu tarjeta lista en tres pasos",
+      "steps": {
+        "account": {
+          "title": "Crea una cuenta",
+          "description": "Registrarte lleva un minuto: solo necesitas un correo electrónico y una contraseña."
+        },
+        "setup": {
+          "title": "Configura tu tarjeta",
+          "description": "Añade enlaces, un avatar y una biografía, y elige el estilo que más te guste."
+        },
+        "share": {
+          "title": "Compártela",
+          "description": "Envía tu enlace personal o muestra el código QR directamente desde la tarjeta."
+        }
+      }
+    },
+    "preview": {
+      "eyebrow": "Ejemplo en vivo",
+      "title": "Así se ve una tarjeta terminada",
+      "subtitle": "Toca el icono QR para ver cómo se da la vuelta la tarjeta: así la verán tus seguidores.",
+      "demoBio": "Desarrollador • Comparto proyectos y enlaces",
+      "demoPortfolio": "Portafolio"
+    },
+    "finalCta": {
+      "title": "¿Listo para crear tu tarjeta?",
+      "subtitle": "Es gratis y solo lleva unos minutos."
+    }
+  },
+  "Card": {
+    "createOwn": "Crea tu propia tarjeta",
+    "showQrAria": "Mostrar código QR",
+    "backAria": "Volver a la tarjeta",
+    "qrCaptions": [
+      "Escanéame",
+      "Escanea esto",
+      "Toca y descubre",
+      "Échale un vistazo",
+      "Encuéntrame",
+      "Saluda",
+      "Aquí estoy",
+      "Vamos, escanéame",
+      "Ya sabes qué hacer",
+      "Dame un escaneo",
+      "Escanea y saluda",
+      "¿Curiosidad?",
+      "¿Qué hay aquí dentro?",
+      "Hazlo",
+      "Asómate",
+      "Ponme a prueba",
+      "Un pequeño escaneo",
+      "Conóceme en línea",
+      "Más sobre mí",
+      "Conectemos",
+      "Encuéntrame en internet",
+      "Mi rinconcito",
+      "Todos mis enlaces",
+      "Lo mejor"
+    ]
+  },
+  "Dashboard": {
+    "nav": {
+      "logout": "Cerrar sesión"
+    },
+    "intro": {
+      "eyebrow": "Panel de control",
+      "title": "Tu tarjeta",
+      "subtitle": "Perfil, enlaces y aspecto: todo lo que ven tus visitantes."
+    },
+    "share": {
+      "title": "Enlace de tu tarjeta",
+      "copy": "Copiar enlace",
+      "copied": "Copiado",
+      "open": "Abrir tarjeta"
+    },
+    "profile": {
+      "title": "Perfil",
+      "description": "Información básica sobre ti y tu tarjeta.",
+      "username": "Nombre de usuario",
+      "email": "Correo electrónico",
+      "bio": "Sobre ti",
+      "bioPlaceholder": "Unas palabras sobre ti: aparecerán en tu tarjeta",
+      "save": "Guardar cambios"
+    },
+    "avatar": {
+      "title": "Foto de perfil",
+      "hint": "Elige una imagen: podrás recortarla antes de guardar.",
+      "upload": "Subir foto",
+      "change": "Cambiar foto",
+      "uploading": "Subiendo..."
+    },
+    "links": {
+      "title": "Enlaces",
+      "description": "Arrastra para cambiar el orden en tu tarjeta.",
+      "emptyTitle": "Aún no hay enlaces",
+      "emptyText": "Añade tus redes sociales, un sitio web o lo que quieras compartir.",
+      "add": "Añadir enlace",
+      "save": "Guardar enlaces",
+      "titleLabel": "Título",
+      "urlLabel": "Enlace",
+      "dragAria": "Arrastrar para reordenar",
+      "removeAria": "Eliminar enlace"
+    },
+    "styles": {
+      "title": "Estilo de la tarjeta",
+      "description": "Personaliza el aspecto de tu tarjeta pública.",
+      "font": "Fuente",
+      "accent": "Color de acento",
+      "preview": "Vista previa",
+      "cancel": "Cancelar",
+      "save": "Guardar estilos"
+    },
+    "background": {
+      "type": "Tipo de fondo",
+      "color": "Color",
+      "gradient": "Degradado",
+      "image": "Imagen",
+      "colorLabel": "Color de fondo",
+      "gradientLabel": "Color base del degradado",
+      "pickAria": "Elegir una imagen de fondo",
+      "imageAlt": "Fondo de la tarjeta",
+      "choose": "Elige una imagen",
+      "change": "Cambiar imagen",
+      "uploading": "Subiendo..."
+    }
+  }
+}
