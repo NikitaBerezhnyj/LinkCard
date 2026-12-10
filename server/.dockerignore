@@ -5,5 +5,6 @@ obj/
 .vscode/
 .vs/
 .idea/
-Dockerfile
-docker-compose*.yml
+Dockerfile*
+.env*
+docker-compose*.yaml
