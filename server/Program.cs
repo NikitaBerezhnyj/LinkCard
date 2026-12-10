@@ -64,10 +64,6 @@ var emailOptions = new EmailOptions
         $"{configuration["ORIGIN_WEBSITE"]}/reset-password"
 };
 
-var minioPort = configuration["MINIO_API_PORT"]
-    ?? throw new InvalidOperationException(
-        "MINIO_API_PORT is not configured.");
-
 var s3Options = new S3Options
 {
     AccessKey = configuration["MINIO_ROOT_USER"]
@@ -82,7 +78,7 @@ var s3Options = new S3Options
         ?? throw new InvalidOperationException(
             "MINIO_BUCKET is not configured."),
 
-    Endpoint = $"http://minio:{minioPort}",
+    Endpoint = "http://minio:9000",
 
     PublicBaseUrl = configuration["MINIO_PUBLIC_BASE_URL"]
         ?? throw new InvalidOperationException(
