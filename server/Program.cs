@@ -274,6 +274,11 @@ builder.Services
 
 var app = builder.Build();
 
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+}
+
 app.UseForwardedHeaders();
 
 if (app.Environment.IsDevelopment())
