@@ -32,6 +32,7 @@ export function AvatarUploader({ avatarUrl, username }: { avatarUrl?: string; us
   }
 
   const openPicker = () => inputRef.current?.click();
+  const idleLabel = avatarUrl ? t("change") : t("upload");
 
   return (
     <div className={styles.wrapper}>
@@ -65,7 +66,7 @@ export function AvatarUploader({ avatarUrl, username }: { avatarUrl?: string; us
           onClick={openPicker}
           disabled={uploadAvatar.isPending}
         >
-          {uploadAvatar.isPending ? t("uploading") : avatarUrl ? t("change") : t("upload")}
+          {uploadAvatar.isPending ? t("uploading") : idleLabel}
         </button>
       </div>
 

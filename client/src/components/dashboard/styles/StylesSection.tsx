@@ -124,7 +124,7 @@ export function StylesSection({ user }: { user: IUser }) {
                   value={option.value}
                   style={{ fontFamily: option.previewFamily }}
                 >
-                  {`${option.name} — ${t(`fonts.${option.id}`)}`}
+                  {option.name} — {t(`fonts.${option.id}`)}
                 </option>
               ))}
             </select>

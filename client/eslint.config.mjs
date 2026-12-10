@@ -16,7 +16,7 @@ const eslintConfig = defineConfig([
 
       "react-hooks/set-state-in-effect": "off",
 
-      "no-unused-vars": [
+      "@typescript-eslint/no-unused-vars": [
         "warn",
         {
           vars: "all",
