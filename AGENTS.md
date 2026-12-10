@@ -6,13 +6,15 @@ LinkCard is a link-in-bio service: users register, build a public card with link
 
 - `client/`: Next.js 16 (App Router), React 19, TypeScript, SCSS modules, TanStack Query, Zustand, react-hook-form with Zod, next-intl.
 - `server/`: ASP.NET Core on .NET 10, EF Core with PostgreSQL, ASP.NET Identity with JWT, FluentValidation, Mapster, MinIO (S3) for images.
-- `docker-compose.yaml`: the local environment. Variables live in the root `.env`; `.example.env` lists them.
+- `docker-compose.dev.yaml`: development with hot reload. Variables live in `.env`; `.example.env` lists them.
+- `docker-compose.prod.yaml`: production behind Caddy (`Caddyfile`). Variables live in `.env.prod`; `.example.env.prod` lists them. The domain is set only in `ORIGIN_WEBSITE`.
 
 ## Commands
 
 | Task            | Command                                        |
 | --------------- | ---------------------------------------------- |
-| Run everything  | `docker compose up --build`                    |
+| Run dev         | `docker compose -f docker-compose.dev.yaml up --build` (add `-V` after changing client dependencies) |
+| Run prod        | `docker compose -f docker-compose.prod.yaml --env-file .env.prod up --build` |
 | Build client    | `npm run build` in `client/`                   |
 | Lint client     | `npm run lint` in `client/`                    |
 | Format client   | `npm run format` in `client/`                  |

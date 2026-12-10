@@ -38,7 +38,7 @@ To get started with LinkCard, follow these steps:
 3. Start all services using Docker Compose:
 
    ```bash
-   docker-compose up --build
+   docker compose -f docker-compose.dev.yaml up --build
    ```
 
 Once everything is running, you can access the services at the following local URLs:
@@ -47,6 +47,16 @@ Once everything is running, you can access the services at the following local U
 - Backend: [http://localhost:8080](http://localhost:8080)
 - PGAdmin Web: [http://localhost:8081](http://localhost:8081)
 - MinIO Web: [http://localhost:9001](http://localhost:9001)
+
+### Production
+
+Create `.env.prod` from `.example.env.prod`, then run:
+
+```bash
+docker compose -f docker-compose.prod.yaml --env-file .env.prod up --build -d
+```
+
+The site opens at `ORIGIN_WEBSITE` (`http://localhost` by default). This variable is the only place to set the domain; with an `https://` address Caddy obtains the certificate itself.
 
 ## Usage
 
