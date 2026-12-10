@@ -1,0 +1,51 @@
+# AGENTS.md
+
+LinkCard is a link-in-bio service: users register, build a public card with links and custom styles, and share it by URL or QR code.
+
+## Stack and layout
+
+- `client/`: Next.js 16 (App Router), React 19, TypeScript, SCSS modules, TanStack Query, Zustand, react-hook-form with Zod, next-intl.
+- `server/`: ASP.NET Core on .NET 10, EF Core with PostgreSQL, ASP.NET Identity with JWT, FluentValidation, Mapster, MinIO (S3) for images.
+- `docker-compose.yaml`: the local environment. Variables live in the root `.env`; `.example.env` lists them.
+
+## Commands
+
+| Task            | Command                                        |
+| --------------- | ---------------------------------------------- |
+| Run everything  | `docker compose up --build`                    |
+| Build client    | `npm run build` in `client/`                   |
+| Lint client     | `npm run lint` in `client/`                    |
+| Format client   | `npm run format` in `client/`                  |
+| Build server    | `dotnet build` in `server/`                    |
+| Add a migration | `dotnet ef migrations add <Name>` in `server/` |
+
+There are no automated tests yet. Verify changes with the builds, the lint and a manual run.
+
+## How it fits together
+
+- Login, registration, refresh, logout and password reset go through Next route handlers in `client/src/app/api/auth/`. They keep the refresh token in an httpOnly cookie.
+- Other browser requests call the API directly through `client/src/lib/clientApi.ts` with the access token, which is held in memory.
+- Route protection is in `client/src/proxy.ts` (Next 16 name for middleware). `params`, `cookies()` and `headers()` are async.
+- The server reaches MinIO by the host name `minio`, so run it through Docker Compose.
+
+## Conventions
+
+- **Translations:** no UI text in components. Add keys to all four files in `client/locales/` (`en`, `uk`, `es`, `fr`). The locale comes from a cookie, not from the URL. Zod messages are keys in the `Validation` namespace, rendered through `hooks/useValidationError.ts`. Some older screens still have hardcoded Ukrainian text.
+- **API input:** unknown JSON fields are rejected, so a new field needs a DTO property. Enums are serialized as strings. Validators live in `server/Validation/` and run through `ValidationFilter`.
+- **API errors:** throw the exceptions from `server/Common/Exceptions/`; `ExceptionHandlingMiddleware` maps them to status codes.
+- **Styles:** colors, radii and breakpoints come from `client/src/styles/_variables.scss`.
+- **Code size:** write only what the task needs. Reuse project code, the standard library and existing dependencies before adding anything.
+- **Comments:** none by default. Explain only a non-obvious reason; no TODO comments or commented-out code.
+
+## Git
+
+- Work on `dev`; `main` is the release branch.
+- Commit every change separately and keep commits small: one logical change per commit.
+- The message is a single line in English: `<type>: <description>`, where type is `feat`, `fix`, `chore`, `test`, `ci` etc.
+- Add nothing else to the message: no body, no extra notes, no `Co-Authored-By` or other AI attribution trailers.
+- Never commit `.env` files or `.claude/settings.local.json`.
+
+## More context
+
+- Stack guides for agents are in `.claude/skills/*/SKILL.md` (React and Next.js performance, modern web, ASP.NET Core Web API, EF Core queries). Read the one that matches the task.
+- If `.devnotes/TODO.md` exists (local, not in git), it holds the current roadmap. Tick items there as you finish them.
