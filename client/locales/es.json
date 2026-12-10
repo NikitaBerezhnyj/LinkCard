@@ -21,6 +21,7 @@
   },
   "Errors": {
     "InvalidCredentials": "Correo o contraseña incorrectos",
+    "LockedOut": "Demasiados intentos fallidos. La cuenta está bloqueada durante 15 minutos",
     "DuplicateEmail": "Este correo ya está registrado",
     "DuplicateUserName": "Este nombre de usuario ya está en uso",
     "InvalidToken": "El enlace de restablecimiento no es válido o ha caducado",

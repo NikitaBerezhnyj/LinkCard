@@ -41,6 +41,9 @@ public class AuthService(
             ?? throw new UnauthorizedException("InvalidCredentials");
 
         var result = await signInManager.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
+        if (result.IsLockedOut)
+            throw new UnauthorizedException("LockedOut");
+
         if (!result.Succeeded)
             throw new UnauthorizedException("InvalidCredentials");
 

@@ -21,6 +21,7 @@
   },
   "Errors": {
     "InvalidCredentials": "Wrong email or password",
+    "LockedOut": "Too many wrong passwords. The account is locked for 15 minutes",
     "DuplicateEmail": "This email is already registered",
     "DuplicateUserName": "This username is already taken",
     "InvalidToken": "The reset link is invalid or has expired",

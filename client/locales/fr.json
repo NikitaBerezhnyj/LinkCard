@@ -21,6 +21,7 @@
   },
   "Errors": {
     "InvalidCredentials": "E-mail ou mot de passe incorrect",
+    "LockedOut": "Trop de tentatives échouées. Le compte est bloqué pendant 15 minutes",
     "DuplicateEmail": "Cet e-mail est déjà inscrit",
     "DuplicateUserName": "Ce nom d'utilisateur est déjà pris",
     "InvalidToken": "Le lien de réinitialisation est invalide ou a expiré",
