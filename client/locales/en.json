@@ -3,7 +3,11 @@
     "loading": "Loading...",
     "saving": "Saving...",
     "unsaved": "You have unsaved changes",
-    "language": "Language"
+    "language": "Language",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "pickColorFor": "Pick a color: {label}",
+    "pickColor": "Use color {color}"
   },
   "Validation": {
     "usernameMin": "Minimum 3 characters",
@@ -209,7 +213,15 @@
       "accent": "Accent color",
       "preview": "Preview",
       "cancel": "Cancel",
-      "save": "Save styles"
+      "save": "Save styles",
+      "fonts": {
+        "manrope": "modern",
+        "piazzolla": "elegant",
+        "jetbrains": "technical",
+        "unbounded": "bold",
+        "caveat": "handwritten",
+        "rubik": "friendly"
+      }
     },
     "background": {
       "type": "Background type",
@@ -261,5 +273,11 @@
       "subtitle": "Choose a new password for your account.",
       "submit": "Save new password"
     }
+  },
+  "Crop": {
+    "zoom": "Zoom",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "processing": "Processing..."
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { InputHTMLAttributes, forwardRef, useState } from "react";
 import { HiEye, HiEyeOff } from "react-icons/hi";
 import styles from "./TextField.module.scss";
@@ -11,6 +12,7 @@ interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
   ({ label, error, id, type = "text", ...rest }, ref) => {
+    const t = useTranslations("Common");
     const [showPassword, setShowPassword] = useState(false);
     const isPassword = type === "password";
 
@@ -42,7 +44,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
               tabIndex={-1}
               className={styles.toggleButton}
               onClick={() => setShowPassword(prev => !prev)}
-              aria-label={showPassword ? "Сховати пароль" : "Показати пароль"}
+              aria-label={showPassword ? t("hidePassword") : t("showPassword")}
             >
               {showPassword ? <HiEyeOff size={20} /> : <HiEye size={20} />}
             </button>

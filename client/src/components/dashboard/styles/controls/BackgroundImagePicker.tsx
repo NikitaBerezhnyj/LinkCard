@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ChangeEvent, useRef } from "react";
 import { FaImage } from "react-icons/fa6";
 import styles from "./BackgroundImagePicker.module.scss";
@@ -15,6 +16,7 @@ export function BackgroundImagePicker({
   isUploading,
   onSelect
 }: BackgroundImagePickerProps) {
+  const t = useTranslations("Dashboard.background");
   const inputRef = useRef<HTMLInputElement>(null);
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -30,22 +32,20 @@ export function BackgroundImagePicker({
         className={`${styles.preview} ${!imageUrl ? styles.empty : ""}`}
         onClick={() => inputRef.current?.click()}
         disabled={isUploading}
-        aria-label="Обрати зображення для фону"
+        aria-label={t("pickAria")}
       >
         {imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt="Фон картки" className={styles.image} />
+          <img src={imageUrl} alt={t("imageAlt")} className={styles.image} />
         ) : (
           <span className={styles.placeholder}>
             <FaImage />
-            <span className={styles.placeholderText}>Оберіть зображення</span>
+            <span className={styles.placeholderText}>{t("choose")}</span>
           </span>
         )}
 
         {imageUrl && (
-          <span className={styles.overlay}>
-            {isUploading ? "Завантаження..." : "Змінити зображення"}
-          </span>
+          <span className={styles.overlay}>{isUploading ? t("uploading") : t("change")}</span>
         )}
       </button>
 

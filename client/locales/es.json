@@ -3,7 +3,11 @@
     "loading": "Cargando...",
     "saving": "Guardando...",
     "unsaved": "Tienes cambios sin guardar",
-    "language": "Idioma"
+    "language": "Idioma",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "pickColorFor": "Elegir color: {label}",
+    "pickColor": "Usar el color {color}"
   },
   "Validation": {
     "usernameMin": "Mínimo 3 caracteres",
@@ -209,7 +213,15 @@
       "accent": "Color de acento",
       "preview": "Vista previa",
       "cancel": "Cancelar",
-      "save": "Guardar estilos"
+      "save": "Guardar estilos",
+      "fonts": {
+        "manrope": "moderno",
+        "piazzolla": "elegante",
+        "jetbrains": "técnico",
+        "unbounded": "atrevido",
+        "caveat": "manuscrito",
+        "rubik": "amigable"
+      }
     },
     "background": {
       "type": "Tipo de fondo",
@@ -261,5 +273,11 @@
       "subtitle": "Elige una nueva contraseña para tu cuenta.",
       "submit": "Guardar nueva contraseña"
     }
+  },
+  "Crop": {
+    "zoom": "Zoom",
+    "cancel": "Cancelar",
+    "apply": "Aplicar",
+    "processing": "Procesando..."
   }
 }

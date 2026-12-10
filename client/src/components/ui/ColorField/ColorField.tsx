@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { HexColorPicker } from "react-colorful";
 import styles from "./ColorField.module.scss";
@@ -12,6 +13,7 @@ interface ColorFieldProps {
 }
 
 export function ColorField({ label, value, onChange, presets }: ColorFieldProps) {
+  const t = useTranslations("Common");
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const color = value || "#ffffff";
@@ -35,7 +37,7 @@ export function ColorField({ label, value, onChange, presets }: ColorFieldProps)
           className={styles.swatch}
           style={{ background: color }}
           onClick={() => setIsOpen(prev => !prev)}
-          aria-label={`Обрати колір для «${label}»`}
+          aria-label={t("pickColorFor", { label })}
         />
         <input
           type="text"
@@ -56,7 +58,7 @@ export function ColorField({ label, value, onChange, presets }: ColorFieldProps)
               }`}
               style={{ background: preset }}
               onClick={() => onChange(preset)}
-              aria-label={`Обрати колір ${preset}`}
+              aria-label={t("pickColor", { color: preset })}
               title={preset}
             />
           ))}

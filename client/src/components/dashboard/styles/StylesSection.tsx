@@ -10,6 +10,7 @@ import { useUploadBackground } from "@/hooks/dashboard/useUploadBackground";
 import { IBackground, IBackgroundType, IUserStyles } from "@/types/styles";
 import { IUser } from "@/types/user";
 import { getObjectDiff } from "@/utils/diff";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { BackgroundControls } from "./controls/BackgroundControls";
 import { StylePreview } from "./StylePreview";
@@ -21,6 +22,8 @@ interface PendingBackgroundImage {
 }
 
 export function StylesSection({ user }: { user: IUser }) {
+  const t = useTranslations("Dashboard.styles");
+  const tCommon = useTranslations("Common");
   const [draft, setDraft] = useState<IUserStyles>(user.styles);
   const [pendingImage, setPendingImage] = useState<PendingBackgroundImage | null>(null);
   const updateStyles = useUpdateStyles();
@@ -88,16 +91,16 @@ export function StylesSection({ user }: { user: IUser }) {
 
   return (
     <SectionCard
-      title="Стилі картки"
-      description="Налаштуйте вигляд вашої публічної картки."
-      hint={isDirty ? "Є незбережені зміни" : undefined}
+      title={t("title")}
+      description={t("description")}
+      hint={isDirty ? tCommon("unsaved") : undefined}
       footer={
         <>
           <Button type="button" variant="ghost" onClick={handleReset} disabled={!isDirty}>
-            Скасувати
+            {t("cancel")}
           </Button>
           <Button type="button" onClick={handleSave} disabled={!isDirty || isSaving}>
-            {isSaving ? "Збереження..." : "Зберегти стилі"}
+            {isSaving ? tCommon("saving") : t("save")}
           </Button>
         </>
       }
@@ -106,7 +109,7 @@ export function StylesSection({ user }: { user: IUser }) {
         <div className={styles.controls}>
           <div className={styles.field}>
             <label className={styles.label} htmlFor="card-font">
-              Шрифт
+              {t("font")}
             </label>
             <select
               id="card-font"
@@ -121,14 +124,14 @@ export function StylesSection({ user }: { user: IUser }) {
                   value={option.value}
                   style={{ fontFamily: option.previewFamily }}
                 >
-                  {option.label}
+                  {`${option.name} — ${t(`fonts.${option.id}`)}`}
                 </option>
               ))}
             </select>
           </div>
 
           <ColorField
-            label="Акцентний колір"
+            label={t("accent")}
             value={draft.accentColor}
             onChange={updateAccentColor}
             presets={ACCENT_COLOR_PRESETS}
@@ -148,7 +151,7 @@ export function StylesSection({ user }: { user: IUser }) {
         </div>
 
         <div className={styles.previewSlot}>
-          <span className={styles.label}>Попередній перегляд</span>
+          <span className={styles.label}>{t("preview")}</span>
           <StylePreview
             user={user}
             draftStyles={draft}

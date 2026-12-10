@@ -2,13 +2,14 @@
 
 import { setLocale } from "@/i18n/actions";
 import { LOCALE_SHORT_LABELS, Locale, locales } from "@/i18n/config";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ChangeEvent, useTransition } from "react";
 import styles from "./LanguageSwitcher.module.scss";
 
 export function LanguageSwitcher() {
   const locale = useLocale();
+  const t = useTranslations("Common");
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -27,7 +28,7 @@ export function LanguageSwitcher() {
       value={locale}
       onChange={handleChange}
       disabled={isPending}
-      aria-label="Language"
+      aria-label={t("language")}
     >
       {locales.map(l => (
         <option key={l} value={l}>

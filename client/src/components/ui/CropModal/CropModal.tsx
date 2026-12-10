@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/Button/Button";
 import { getCroppedImageBlob } from "@/utils/cropImage";
+import { useTranslations } from "next-intl";
 import { useCallback, useState } from "react";
 import Cropper, { Area } from "react-easy-crop";
 import styles from "./CropModal.module.scss";
@@ -21,6 +22,7 @@ export function CropModal({
   onConfirm,
   onCancel
 }: CropModalProps) {
+  const t = useTranslations("Crop");
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
@@ -67,19 +69,19 @@ export function CropModal({
             value={zoom}
             onChange={e => setZoom(Number(e.target.value))}
             className={styles.zoomSlider}
-            aria-label="Масштаб"
+            aria-label={t("zoom")}
           />
 
           <div className={styles.actions}>
             <Button type="button" variant="ghost" onClick={onCancel} disabled={isProcessing}>
-              Скасувати
+              {t("cancel")}
             </Button>
             <Button
               type="button"
               onClick={handleConfirm}
               disabled={isProcessing || !croppedAreaPixels}
             >
-              {isProcessing ? "Обробка..." : "Застосувати"}
+              {isProcessing ? t("processing") : t("apply")}
             </Button>
           </div>
         </div>

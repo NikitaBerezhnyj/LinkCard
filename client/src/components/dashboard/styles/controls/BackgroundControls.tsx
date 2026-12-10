@@ -4,14 +4,11 @@ import { ColorField } from "@/components/ui/ColorField/ColorField";
 import { ToggleGroup } from "@/components/ui/ToggleGroup/ToggleGroup";
 import { BACKGROUND_COLOR_PRESETS } from "@/constants/colorPresets";
 import { IBackground, IBackgroundType } from "@/types/styles";
+import { useTranslations } from "next-intl";
 import { BackgroundImagePicker } from "./BackgroundImagePicker";
 import styles from "./Controls.module.scss";
 
-const TYPE_OPTIONS: { value: IBackgroundType; label: string }[] = [
-  { value: "color", label: "Колір" },
-  { value: "gradient", label: "Градієнт" },
-  { value: "image", label: "Зображення" }
-];
+const BACKGROUND_TYPES: IBackgroundType[] = ["color", "gradient", "image"];
 
 interface BackgroundControlsProps {
   value: IBackground;
@@ -30,16 +27,19 @@ export function BackgroundControls({
   onChange,
   onSelectImage
 }: BackgroundControlsProps) {
+  const t = useTranslations("Dashboard.background");
+  const typeOptions = BACKGROUND_TYPES.map(type => ({ value: type, label: t(type) }));
+
   return (
     <div className={styles.stack}>
       <div className={styles.selectField}>
-        <span className={styles.label}>Тип фону</span>
-        <ToggleGroup options={TYPE_OPTIONS} value={value.type} onChange={onTypeChange} />
+        <span className={styles.label}>{t("type")}</span>
+        <ToggleGroup options={typeOptions} value={value.type} onChange={onTypeChange} />
       </div>
 
       {value.type === "color" && (
         <ColorField
-          label="Колір фону"
+          label={t("colorLabel")}
           value={value.color ?? accentColor}
           onChange={color => onChange({ color })}
           presets={BACKGROUND_COLOR_PRESETS}
@@ -48,7 +48,7 @@ export function BackgroundControls({
 
       {value.type === "gradient" && (
         <ColorField
-          label="Базовий колір градієнту"
+          label={t("gradientLabel")}
           value={value.gradientColor ?? accentColor}
           onChange={gradientColor => onChange({ gradientColor })}
           presets={BACKGROUND_COLOR_PRESETS}

@@ -3,7 +3,11 @@
     "loading": "Chargement...",
     "saving": "Enregistrement...",
     "unsaved": "Tu as des modifications non enregistrées",
-    "language": "Langue"
+    "language": "Langue",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "pickColorFor": "Choisir une couleur : {label}",
+    "pickColor": "Utiliser la couleur {color}"
   },
   "Validation": {
     "usernameMin": "Minimum 3 caractères",
@@ -209,7 +213,15 @@
       "accent": "Couleur d'accent",
       "preview": "Aperçu",
       "cancel": "Annuler",
-      "save": "Enregistrer le style"
+      "save": "Enregistrer le style",
+      "fonts": {
+        "manrope": "moderne",
+        "piazzolla": "élégant",
+        "jetbrains": "technique",
+        "unbounded": "audacieux",
+        "caveat": "manuscrit",
+        "rubik": "convivial"
+      }
     },
     "background": {
       "type": "Type d'arrière-plan",
@@ -261,5 +273,11 @@
       "subtitle": "Choisis un nouveau mot de passe pour ton compte.",
       "submit": "Enregistrer le mot de passe"
     }
+  },
+  "Crop": {
+    "zoom": "Zoom",
+    "cancel": "Annuler",
+    "apply": "Appliquer",
+    "processing": "Traitement..."
   }
 }
