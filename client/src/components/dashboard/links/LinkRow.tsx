@@ -6,6 +6,7 @@ import { getLinkIcon } from "@/utils/getLinkIcon";
 import { getRandomLinkPlaceholder } from "@/utils/getRandomLinkPlaceholder";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { FaGripVertical, FaTrash } from "react-icons/fa6";
 import styles from "./LinkRow.module.scss";
@@ -18,6 +19,7 @@ interface LinkRowProps {
 }
 
 export function LinkRow({ link, dragId, onChange, onRemove }: LinkRowProps) {
+  const t = useTranslations("Dashboard.links");
   const [placeholder] = useState(getRandomLinkPlaceholder);
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: dragId
@@ -37,7 +39,7 @@ export function LinkRow({ link, dragId, onChange, onRemove }: LinkRowProps) {
       <button
         type="button"
         className={styles.handle}
-        aria-label="Перетягнути для зміни порядку"
+        aria-label={t("dragAria")}
         {...attributes}
         {...listeners}
       >
@@ -47,14 +49,14 @@ export function LinkRow({ link, dragId, onChange, onRemove }: LinkRowProps) {
       <div className={styles.fields}>
         <TextField
           id={`link-title-${dragId}`}
-          label="Назва"
+          label={t("titleLabel")}
           placeholder={placeholder.name}
           value={link.title}
           onChange={e => onChange({ title: e.target.value })}
         />
         <TextField
           id={`link-url-${dragId}`}
-          label="Посилання"
+          label={t("urlLabel")}
           placeholder={placeholder.url}
           value={link.url}
           onChange={e => onChange({ url: e.target.value })}
@@ -64,7 +66,7 @@ export function LinkRow({ link, dragId, onChange, onRemove }: LinkRowProps) {
         type="button"
         className={styles.removeButton}
         onClick={onRemove}
-        aria-label="Видалити посилання"
+        aria-label={t("removeAria")}
       >
         <FaTrash />
       </button>
