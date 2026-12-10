@@ -3,6 +3,9 @@
     <Project Path="app/LinkCard.csproj" />
   </Folder>
   <Folder Name="/test/" />
+  <Folder Name="/test/Integration/">
+    <Project Path="test/Integration/LinkCard.IntegrationTests.csproj" />
+  </Folder>
   <Folder Name="/test/Unit/">
     <Project Path="test/Unit/LinkCard.UnitTests.csproj" />
   </Folder>
