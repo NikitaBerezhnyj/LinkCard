@@ -79,7 +79,8 @@ public class UploadService(
 
         await using (processedStream)
         {
-            var key = $"{folder}/{userId}.{extension}";
+            // A new URL for every upload, so browsers do not keep showing the cached image.
+            var key = $"{folder}/{userId}-{Guid.NewGuid():N}.{extension}";
 
             await fileStorage.UploadAsync(
                 processedStream,
