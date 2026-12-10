@@ -33,7 +33,7 @@ There are no automated tests yet. Verify changes with the builds, the lint and a
 
 ## Conventions
 
-- **Translations:** no UI text in components. Add keys to all four files in `client/locales/` (`en`, `uk`, `es`, `fr`). The locale comes from a cookie, not from the URL. Zod messages are keys in the `Validation` namespace, rendered through `hooks/useValidationError.ts`. Some older screens still have hardcoded Ukrainian text.
+- **Translations:** no UI text in components. Add keys to all four files in `client/locales/` (`en`, `uk`, `es`, `fr`). The locale comes from a cookie, not from the URL. Zod messages are keys in the `Validation` namespace, rendered through `hooks/useValidationError.ts`.
 - **API input:** unknown JSON fields are rejected, so a new field needs a DTO property. Enums are serialized as strings. Validators live in `server/Validation/` and run through `ValidationFilter`.
 - **API errors:** throw the exceptions from `server/Common/Exceptions/`; `ExceptionHandlingMiddleware` maps them to status codes.
 - **Styles:** colors, radii and breakpoints come from `client/src/styles/_variables.scss`.
