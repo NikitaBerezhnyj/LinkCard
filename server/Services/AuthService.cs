@@ -29,7 +29,7 @@ public class AuthService(
 
         var result = await userManager.CreateAsync(user, request.Password);
         if (!result.Succeeded)
-            throw new ValidationException(result.Errors.Select(e => e.Description));
+            throw new ValidationException(result.Errors.Select(e => e.Code));
 
         var tokens = await IssueTokensAsync(user, ipAddress);
         return ToAuthResponse(tokens, user);
@@ -38,11 +38,11 @@ public class AuthService(
     public async Task<AuthResponse> LoginAsync(LoginRequest request, string? ipAddress)
     {
         var user = await userManager.FindByEmailAsync(request.Email)
-            ?? throw new UnauthorizedException("Invalid email or password.");
+            ?? throw new UnauthorizedException("InvalidCredentials");
 
         var result = await signInManager.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
         if (!result.Succeeded)
-            throw new UnauthorizedException("Invalid email or password.");
+            throw new UnauthorizedException("InvalidCredentials");
 
         var tokens = await IssueTokensAsync(user, ipAddress);
         return ToAuthResponse(tokens, user);
@@ -86,7 +86,7 @@ public class AuthService(
     public async Task ResetPasswordAsync(string resetToken, ResetPasswordRequest request)
     {
         var user = await userManager.FindByEmailAsync(request.Email)
-            ?? throw new ValidationException(["Invalid or expired reset token."]);
+            ?? throw new ValidationException(["InvalidToken"]);
 
         string decodedToken;
         try
@@ -95,12 +95,12 @@ public class AuthService(
         }
         catch (FormatException)
         {
-            throw new ValidationException(["Invalid or expired reset token."]);
+            throw new ValidationException(["InvalidToken"]);
         }
 
         var result = await userManager.ResetPasswordAsync(user, decodedToken, request.NewPassword);
         if (!result.Succeeded)
-            throw new ValidationException(result.Errors.Select(e => e.Description));
+            throw new ValidationException(result.Errors.Select(e => e.Code));
 
         await dbContext.RefreshTokens
             .Where(rt => rt.UserId == user.Id && rt.RevokedAt == null)

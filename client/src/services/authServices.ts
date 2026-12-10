@@ -3,10 +3,11 @@ import { LoginFormValues } from "@/schemas/loginSchema";
 import { RegisterFormValues } from "@/schemas/registerSchema";
 import { ResetPasswordFormValues } from "@/schemas/resetPasswordSchema";
 import { IAuthResponse } from "@/types/auth";
+import { ApiError } from "@/lib/apiError";
 
 async function parseJsonOrThrow(res: Response) {
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data?.message || "Сталася помилка");
+  if (!res.ok) throw new ApiError(res.status, data);
   return data;
 }
 

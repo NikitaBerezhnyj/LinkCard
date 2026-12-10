@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useForgotPassword } from "../../hooks/auth/useForgotPassword";
 import styles from "./AuthForm.module.scss";
+import { useApiError } from "@/hooks/useApiError";
 
 export function ForgotPasswordForm() {
   const {
@@ -17,6 +18,7 @@ export function ForgotPasswordForm() {
     formState: { errors }
   } = useForm<ForgotPasswordFormValues>({ resolver: zodResolver(forgotPasswordSchema) });
   const forgotPassword = useForgotPassword();
+  const apiError = useApiError();
 
   if (forgotPassword.isSuccess) {
     return (
@@ -47,7 +49,7 @@ export function ForgotPasswordForm() {
           {...register("email")}
         />
         {forgotPassword.isError && (
-          <p className={styles.formError}>{(forgotPassword.error as Error).message}</p>
+          <p className={styles.formError}>{apiError(forgotPassword.error)}</p>
         )}
         <Button type="submit" fullWidth disabled={forgotPassword.isPending}>
           {forgotPassword.isPending ? "Надсилання..." : "Надіслати"}

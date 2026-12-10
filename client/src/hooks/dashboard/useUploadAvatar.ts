@@ -2,8 +2,10 @@ import { uploadAvatar } from "@/services/userServices";
 import { IUser } from "@/types/user";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useApiError } from "@/hooks/useApiError";
 
 export function useUploadAvatar() {
+  const apiError = useApiError();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -14,8 +16,8 @@ export function useUploadAvatar() {
       );
       toast.success("Аватар оновлено");
     },
-    onError: (error: Error) => {
-      toast.error(error.message || "Не вдалося завантажити аватар");
+    onError: error => {
+      toast.error(apiError(error));
     }
   });
 }

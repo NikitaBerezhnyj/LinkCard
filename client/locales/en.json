@@ -13,6 +13,15 @@
     "passwordRequired": "Enter your password",
     "passwordMin": "Minimum 8 characters"
   },
+  "Errors": {
+    "InvalidCredentials": "Wrong email or password",
+    "DuplicateEmail": "This email is already registered",
+    "DuplicateUserName": "This username is already taken",
+    "InvalidToken": "The reset link is invalid or has expired",
+    "InvalidData": "Check the data you entered",
+    "TooManyRequests": "Too many attempts. Try again in a minute",
+    "Unknown": "Something went wrong. Try again"
+  },
   "Landing": {
     "meta": {
       "title": "LinkCard",

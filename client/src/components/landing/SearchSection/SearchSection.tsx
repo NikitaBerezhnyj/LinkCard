@@ -9,10 +9,12 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import { toast } from "sonner";
 import styles from "./SearchSection.module.scss";
+import { useApiError } from "@/hooks/useApiError";
 
 const SEARCH_DEBOUNCE_MS = 300;
 
 export function SearchSection() {
+  const apiError = useApiError();
   const t = useTranslations("Landing.search");
   const [query, setQuery] = useState("");
   const [isFocused, setIsFocused] = useState(false);
@@ -28,8 +30,8 @@ export function SearchSection() {
       return;
     }
 
-    toast.error(error.message);
-  }, [error]);
+    toast.error(apiError(error));
+  }, [error, apiError]);
 
   useEffect(() => {
     return () => {

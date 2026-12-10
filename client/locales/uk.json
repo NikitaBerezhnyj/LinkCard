@@ -13,6 +13,15 @@
     "passwordRequired": "Введіть пароль",
     "passwordMin": "Мінімум 8 символів"
   },
+  "Errors": {
+    "InvalidCredentials": "Невірний email або пароль",
+    "DuplicateEmail": "Цей email уже зареєстрований",
+    "DuplicateUserName": "Це ім'я користувача вже зайняте",
+    "InvalidToken": "Посилання для скидання недійсне або застаріле",
+    "InvalidData": "Перевірте введені дані",
+    "TooManyRequests": "Забагато спроб. Спробуйте за хвилину",
+    "Unknown": "Щось пішло не так. Спробуйте ще раз"
+  },
   "Landing": {
     "meta": {
       "title": "LinkCard",

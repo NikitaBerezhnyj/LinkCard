@@ -2,10 +2,12 @@ import { updateCurrentUser } from "@/services/userServices";
 import { IUpdateUserPayload, IUser } from "@/types/user";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useApiError } from "@/hooks/useApiError";
 
 type UpdateProfilePayload = Pick<IUpdateUserPayload, "username" | "email" | "bio">;
 
 export function useUpdateProfile() {
+  const apiError = useApiError();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -16,8 +18,8 @@ export function useUpdateProfile() {
       toast.success("Профіль оновлено");
     },
 
-    onError: (error: Error) => {
-      toast.error(error.message || "Не вдалося оновити профіль");
+    onError: error => {
+      toast.error(apiError(error));
     }
   });
 }

@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
 import styles from "./AuthForm.module.scss";
+import { useApiError } from "@/hooks/useApiError";
 
 export function ResetPasswordForm({ token, email }: { token: string; email?: string }) {
   const {
@@ -19,6 +20,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
     defaultValues: { email }
   });
   const resetPassword = useResetPassword(token);
+  const apiError = useApiError();
 
   return (
     <FormCard title="Новий пароль" subtitle="Придумайте новий пароль для акаунту.">
@@ -40,7 +42,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
           {...register("newPassword")}
         />
         {resetPassword.isError && (
-          <p className={styles.formError}>{(resetPassword.error as Error).message}</p>
+          <p className={styles.formError}>{apiError(resetPassword.error)}</p>
         )}
         <Button type="submit" fullWidth disabled={resetPassword.isPending}>
           {resetPassword.isPending ? "Збереження..." : "Зберегти новий пароль"}

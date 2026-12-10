@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useRegister } from "../../hooks/auth/useRegister";
 import styles from "./AuthForm.module.scss";
+import { useApiError } from "@/hooks/useApiError";
 
 export function RegisterForm() {
   const {
@@ -17,6 +18,7 @@ export function RegisterForm() {
     formState: { errors }
   } = useForm<RegisterFormValues>({ resolver: zodResolver(registerSchema) });
   const registerMutation = useRegister();
+  const apiError = useApiError();
 
   return (
     <FormCard
@@ -58,7 +60,7 @@ export function RegisterForm() {
           {...register("password")}
         />
         {registerMutation.isError && (
-          <p className={styles.formError}>{(registerMutation.error as Error).message}</p>
+          <p className={styles.formError}>{apiError(registerMutation.error)}</p>
         )}
         <Button type="submit" fullWidth disabled={registerMutation.isPending}>
           {registerMutation.isPending ? "Реєстрація..." : "Зареєструватись"}

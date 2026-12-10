@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useLogin } from "../../hooks/auth/useLogin";
 import styles from "./AuthForm.module.scss";
+import { useApiError } from "@/hooks/useApiError";
 
 export function LoginForm() {
   const {
@@ -17,6 +18,7 @@ export function LoginForm() {
     formState: { errors }
   } = useForm<LoginFormValues>({ resolver: zodResolver(loginSchema) });
   const login = useLogin();
+  const apiError = useApiError();
 
   return (
     <FormCard
@@ -48,7 +50,7 @@ export function LoginForm() {
         <Link href="/forgot-password" className={styles.forgotLink}>
           Забули пароль?
         </Link>
-        {login.isError && <p className={styles.formError}>{(login.error as Error).message}</p>}
+        {login.isError && <p className={styles.formError}>{apiError(login.error)}</p>}
         <Button type="submit" fullWidth disabled={login.isPending}>
           {login.isPending ? "Вхід..." : "Увійти"}
         </Button>

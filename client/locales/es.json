@@ -13,6 +13,15 @@
     "passwordRequired": "Introduce tu contraseña",
     "passwordMin": "Mínimo 8 caracteres"
   },
+  "Errors": {
+    "InvalidCredentials": "Correo o contraseña incorrectos",
+    "DuplicateEmail": "Este correo ya está registrado",
+    "DuplicateUserName": "Este nombre de usuario ya está en uso",
+    "InvalidToken": "El enlace de restablecimiento no es válido o ha caducado",
+    "InvalidData": "Revisa los datos introducidos",
+    "TooManyRequests": "Demasiados intentos. Prueba de nuevo en un minuto",
+    "Unknown": "Algo salió mal. Inténtalo de nuevo"
+  },
   "Landing": {
     "meta": {
       "title": "LinkCard",

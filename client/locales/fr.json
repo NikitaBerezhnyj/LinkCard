@@ -13,6 +13,15 @@
     "passwordRequired": "Saisis ton mot de passe",
     "passwordMin": "Minimum 8 caractères"
   },
+  "Errors": {
+    "InvalidCredentials": "E-mail ou mot de passe incorrect",
+    "DuplicateEmail": "Cet e-mail est déjà inscrit",
+    "DuplicateUserName": "Ce nom d'utilisateur est déjà pris",
+    "InvalidToken": "Le lien de réinitialisation est invalide ou a expiré",
+    "InvalidData": "Vérifie les données saisies",
+    "TooManyRequests": "Trop de tentatives. Réessaie dans une minute",
+    "Unknown": "Une erreur s'est produite. Réessaie"
+  },
   "Landing": {
     "meta": {
       "title": "LinkCard",

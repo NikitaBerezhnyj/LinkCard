@@ -87,14 +87,14 @@ public class UserService(
         {
             var result = await userManager.SetUserNameAsync(user, newUsername);
             if (!result.Succeeded)
-                throw new ValidationException(result.Errors.Select(e => e.Description));
+                throw new ValidationException(result.Errors.Select(e => e.Code));
         }
 
         if (request.Email is { } newEmail && newEmail != user.Email)
         {
             var result = await userManager.SetEmailAsync(user, newEmail);
             if (!result.Succeeded)
-                throw new ValidationException(result.Errors.Select(e => e.Description));
+                throw new ValidationException(result.Errors.Select(e => e.Code));
         }
 
         if (request.Bio is not null)
@@ -118,7 +118,7 @@ public class UserService(
 
         var result = await userManager.DeleteAsync(user);
         if (!result.Succeeded)
-            throw new ValidationException(result.Errors.Select(e => e.Description));
+            throw new ValidationException(result.Errors.Select(e => e.Code));
     }
 
     private static void SyncLinks(ApplicationUser user, AppDbContext dbContext, List<UpdateLinkRequest> incoming)
