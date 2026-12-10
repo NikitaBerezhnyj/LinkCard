@@ -24,7 +24,9 @@ export function RegisterForm() {
       subtitle="Займе менше хвилини."
       footer={
         <>
-          Вже є акаунт? <Link href="/login">Увійти</Link>
+          <p>
+            Вже є акаунт? <Link href="/login">Увійти</Link>
+          </p>
         </>
       }
     >
@@ -61,6 +63,13 @@ export function RegisterForm() {
         <Button type="submit" fullWidth disabled={registerMutation.isPending}>
           {registerMutation.isPending ? "Реєстрація..." : "Зареєструватись"}
         </Button>
+
+        <p className={styles.consent}>
+          Реєструючись, ви погоджуєтесь з{" "}
+          <Link href="/privacy" target="_blank">
+            Політикою конфіденційності
+          </Link>
+        </p>
       </form>
     </FormCard>
   );

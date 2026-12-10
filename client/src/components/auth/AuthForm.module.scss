@@ -18,6 +18,26 @@
   }
 }
 
+.consent {
+  margin: 0;
+  padding: 4px 8px 12px;
+  font-family: var(--font-manrope);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: $color-ink-soft;
+
+  a {
+    color: $color-pine;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
 .formError {
   font-family: var(--font-manrope);
   font-size: 13px;
