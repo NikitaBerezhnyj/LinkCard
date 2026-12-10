@@ -5,7 +5,7 @@ LinkCard is a link-in-bio service: users register, build a public card with link
 ## Stack and layout
 
 - `client/`: Next.js 16 (App Router), React 19, TypeScript, SCSS modules, TanStack Query, Zustand, react-hook-form with Zod, next-intl.
-- `server/`: ASP.NET Core on .NET 10, EF Core with PostgreSQL, ASP.NET Identity with JWT, FluentValidation, Mapster, MinIO (S3) for images.
+- `server/`: ASP.NET Core on .NET 10, EF Core with PostgreSQL, ASP.NET Identity with JWT, FluentValidation, Mapster, S3 storage for images (SeaweedFS locally).
 - `docker-compose.dev.yaml`: development with hot reload. Variables live in `.env`; `.example.env` lists them.
 - `docker-compose.prod.yaml`: production behind Caddy (`Caddyfile`). Variables live in `.env.prod`; `.example.env.prod` lists them. The domain is set only in `ORIGIN_WEBSITE`.
 
@@ -28,7 +28,7 @@ There are no automated tests yet. Verify changes with the builds, the lint and a
 - Login, registration, refresh, logout and password reset go through Next route handlers in `client/src/app/api/auth/`. They keep the refresh token in an httpOnly cookie.
 - Other browser requests call the API directly through `client/src/lib/clientApi.ts` with the access token, which is held in memory.
 - Route protection is in `client/src/proxy.ts` (Next 16 name for middleware). `params`, `cookies()` and `headers()` are async.
-- The server reaches MinIO by the host name `minio`, so run it through Docker Compose.
+- Images go to any S3-compatible storage configured by the `S3_*` variables; Compose runs SeaweedFS as `storage`, so run the server through Docker Compose.
 
 ## Conventions
 

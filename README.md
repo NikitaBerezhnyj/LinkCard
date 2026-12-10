@@ -10,7 +10,7 @@ LinkCard aims to provide users with a simple way to showcase their online presen
 
 - Template-based digital business cards with customizable layouts.
 - QR code generation for easy sharing of your card.
-- File upload support (avatars, images) via MinIO.
+- File upload support (avatars, images) to S3-compatible storage.
 - API endpoints for fetching user data by username.
 - Full-stack setup with Docker Compose for local development.
 
@@ -19,7 +19,7 @@ LinkCard aims to provide users with a simple way to showcase their online presen
 - **Next.js** (TypeScript) – Frontend framework.
 - **ASP.NET Core** (C#) – Backend server.
 - **PostgreSQL** – Database for storing user profiles and links.
-- **MinIO** – Object storage for file uploads.
+- **SeaweedFS** – S3-compatible object storage for file uploads; can be swapped for AWS S3 in `.env`.
 - **Docker & Docker Compose** – Containerization and local development.
 
 ## Getting Started
@@ -46,7 +46,6 @@ Once everything is running, you can access the services at the following local U
 - Frontend: [http://localhost:3000](http://localhost:3000)
 - Backend: [http://localhost:8080](http://localhost:8080)
 - PGAdmin Web: [http://localhost:8081](http://localhost:8081)
-- MinIO Web: [http://localhost:9001](http://localhost:9001)
 
 ### Production
 

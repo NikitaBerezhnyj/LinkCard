@@ -66,23 +66,25 @@ var emailOptions = new EmailOptions
 
 var s3Options = new S3Options
 {
-    AccessKey = configuration["MINIO_ROOT_USER"]
+    AccessKey = configuration["S3_ACCESS_KEY"]
         ?? throw new InvalidOperationException(
-            "MINIO_ROOT_USER is not configured."),
+            "S3_ACCESS_KEY is not configured."),
 
-    SecretKey = configuration["MINIO_ROOT_PASSWORD"]
+    SecretKey = configuration["S3_SECRET_KEY"]
         ?? throw new InvalidOperationException(
-            "MINIO_ROOT_PASSWORD is not configured."),
+            "S3_SECRET_KEY is not configured."),
 
-    BucketName = configuration["MINIO_BUCKET"]
+    BucketName = configuration["S3_BUCKET"]
         ?? throw new InvalidOperationException(
-            "MINIO_BUCKET is not configured."),
+            "S3_BUCKET is not configured."),
 
-    Endpoint = "http://minio:9000",
+    Endpoint = configuration["S3_ENDPOINT"] ?? "",
 
-    PublicBaseUrl = configuration["MINIO_PUBLIC_BASE_URL"]
+    PublicBaseUrl = configuration["S3_PUBLIC_BASE_URL"]
         ?? throw new InvalidOperationException(
-            "MINIO_PUBLIC_BASE_URL is not configured.")
+            "S3_PUBLIC_BASE_URL is not configured."),
+
+    Region = configuration["S3_REGION"] ?? "us-east-1"
 };
 
 MappingConfiguration.Register(TypeAdapterConfig.GlobalSettings);
