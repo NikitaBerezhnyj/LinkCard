@@ -120,6 +120,20 @@ public class UserTests(ApiFactory api) : IntegrationTest(api)
         Assert.Equal(HttpStatusCode.Unauthorized, refresh.StatusCode);
     }
 
+    [Fact]
+    public async Task Rejected_update_changes_nothing()
+    {
+        await RegisterAsync("bob");
+        var account = await RegisterAsync();
+
+        var response = await account.Client.PatchAsJsonAsync("/users/me",
+            new { username = "alice2", email = "bob@example.com" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await Client.GetAsync("/users/alice")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await Client.GetAsync("/users/alice2")).StatusCode);
+    }
+
     private static async Task<JsonElement> UpdateAsync(Account account, object changes) =>
         await ReadAsync(await account.Client.PatchAsJsonAsync("/users/me", changes));
 }

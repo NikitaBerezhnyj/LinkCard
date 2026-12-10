@@ -85,6 +85,9 @@ public class UserService(
             .FirstOrDefaultAsync(u => u.Id == userId)
             ?? throw new NotFoundException("User not found.");
 
+        // SetUserName and SetEmail save on their own, so a later failure has to undo them.
+        await using var transaction = await dbContext.Database.BeginTransactionAsync();
+
         if (request.Username is { } newUsername && newUsername != user.UserName)
         {
             var result = await userManager.SetUserNameAsync(user, newUsername);
@@ -109,6 +112,7 @@ public class UserService(
             ApplyStylesUpdate(user.Styles, request.Styles);
 
         await dbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return user.ToResponse(mediaUrlService);
     }
