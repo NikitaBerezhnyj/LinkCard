@@ -18,9 +18,6 @@ using System.Threading.RateLimiting;
 using System.Security.Claims;
 using Microsoft.AspNetCore.HttpOverrides;
 
-DotNetEnv.Env.Load(
-    Path.Combine(Directory.GetCurrentDirectory(), "..", ".env"));
-
 var builder = WebApplication.CreateBuilder(args);
 
 var configuration = builder.Configuration;
