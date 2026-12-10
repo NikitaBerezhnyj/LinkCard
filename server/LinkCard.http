@@ -1,8 +1,8 @@
 @apiUrl = http://localhost:8080
 
-@testUsername = TestUser123
-@testEmail = test.user@example.com
-@testPassword = TestPass123!
+@testUsername = TestUser1234
+@testEmail = test1234.user@example.com
+@testPassword = TestPass1234!
 
 @resetToken =
 
