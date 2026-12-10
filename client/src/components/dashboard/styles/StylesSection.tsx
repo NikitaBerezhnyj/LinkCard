@@ -54,35 +54,27 @@ export function StylesSection({ user }: { user: IUser }) {
   }
 
   async function handleSave() {
-    let stylesDraft = draft;
-
     if (pendingImage) {
       try {
-        const { backgroundUrl } = await uploadBackground.mutateAsync(pendingImage.file);
-        stylesDraft = {
-          ...draft,
-          background: { ...draft.background, image: backgroundUrl }
-        };
-        setDraft(stylesDraft);
-        URL.revokeObjectURL(pendingImage.previewUrl);
-        setPendingImage(null);
+        await uploadBackground.mutateAsync(pendingImage.file);
       } catch {
         return;
       }
     }
 
+    // The upload has already stored the image, and the API accepts no image field here.
     const diff = getObjectDiff(
       user.styles as unknown as Record<string, unknown>,
-      stylesDraft as unknown as Record<string, unknown>
+      draft as unknown as Record<string, unknown>
     ) as Partial<IUserStyles>;
 
-    updateStyles.mutate(diff);
+    updateStyles.mutate(diff, { onSuccess: updated => handleReset(updated.styles) });
   }
 
-  function handleReset() {
+  function handleReset(saved: IUserStyles) {
     if (pendingImage) URL.revokeObjectURL(pendingImage.previewUrl);
     setPendingImage(null);
-    setDraft(user.styles);
+    setDraft(saved);
   }
 
   const selectedFont = CARD_FONT_OPTIONS.find(option => option.value === draft.font);
@@ -96,7 +88,12 @@ export function StylesSection({ user }: { user: IUser }) {
       hint={isDirty ? tCommon("unsaved") : undefined}
       footer={
         <>
-          <Button type="button" variant="ghost" onClick={handleReset} disabled={!isDirty}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => handleReset(user.styles)}
+            disabled={!isDirty}
+          >
             {t("cancel")}
           </Button>
           <Button type="button" onClick={handleSave} disabled={!isDirty || isSaving}>
