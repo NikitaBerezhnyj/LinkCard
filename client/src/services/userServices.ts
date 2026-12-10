@@ -1,22 +1,6 @@
 import { clientApi } from "@/lib/clientApi";
 import { IUpdateUserPayload, IUser, IUserSearchResult } from "@/types/user";
 
-export async function getPublicUser(username: string): Promise<IUser | null> {
-  const res = await fetch(`${process.env.BACKEND_API_URL}/users/${username}`, {
-    cache: "no-store"
-  });
-
-  if (res.status === 404) {
-    return null;
-  }
-
-  if (!res.ok) {
-    throw new Error("Не вдалося завантажити картку");
-  }
-
-  return res.json();
-}
-
 export async function searchUsers(username?: string): Promise<IUserSearchResult[]> {
   const { data } = await clientApi.get<IUserSearchResult[]>("/users/search", {
     params: username?.trim() ? { username: username.trim() } : undefined

@@ -1,5 +1,5 @@
 import { PublicCard } from "@/components/card/PublicCard/PublicCard";
-import { getPublicUser } from "@/services/userServices";
+import { getPublicUser } from "@/services/publicUserServices";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 

@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+
 interface RequestResult<T> {
   data: T;
   status: number;
@@ -8,10 +10,13 @@ class ServerApi {
   private readonly baseURL = process.env.BACKEND_API_URL;
 
   private async request<T>(path: string, init?: RequestInit): Promise<RequestResult<T>> {
+    // The API rate limits by visitor address, which only the incoming request knows.
+    const forwardedFor = (await headers()).get("x-forwarded-for");
     const res = await fetch(`${this.baseURL}${path}`, {
       ...init,
       headers: {
         ...(init?.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
+        ...(forwardedFor ? { "X-Forwarded-For": forwardedFor } : {}),
         ...(init?.headers ?? {})
       }
     });
