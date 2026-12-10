@@ -46,6 +46,7 @@ Once everything is running, you can access the services at the following local U
 - Frontend: [http://localhost:3000](http://localhost:3000)
 - Backend: [http://localhost:8080](http://localhost:8080)
 - PGAdmin Web: [http://localhost:8081](http://localhost:8081)
+- Storage browser: [http://localhost:9001/buckets/](http://localhost:9001/buckets/)
 
 ### Production
 
