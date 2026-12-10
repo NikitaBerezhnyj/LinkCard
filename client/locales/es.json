@@ -365,7 +365,7 @@
     },
     "contacts": {
       "title": "10. Contacto",
-      "p1": "Si tienes preguntas sobre esta Política de privacidad o el tratamiento de tus datos, ponte en contacto con el equipo de LinkCard mediante los datos de contacto indicados en la aplicación."
+      "p1": "Si tienes preguntas sobre esta Política de privacidad o el tratamiento de tus datos, escribe a <email>{address}</email>."
     }
   },
   "Meta": {

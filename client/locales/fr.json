@@ -365,7 +365,7 @@
     },
     "contacts": {
       "title": "10. Contact",
-      "p1": "Pour toute question sur cette politique de confidentialité ou sur le traitement de vos données, contactez l'équipe LinkCard à l'aide des coordonnées indiquées dans l'application."
+      "p1": "Pour toute question sur cette politique de confidentialité ou sur le traitement de vos données, écrivez à <email>{address}</email>."
     }
   },
   "Meta": {

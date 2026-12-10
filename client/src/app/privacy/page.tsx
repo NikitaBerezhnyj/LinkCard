@@ -4,6 +4,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import styles from "./PrivacyPage.module.scss";
 
 const LAST_UPDATED = new Date("2026-12-10");
+const CONTACT_EMAIL = "nikita.berezhnyj@gmail.com";
 
 const DATA_ITEMS = ["account", "profile", "links", "settings", "images"] as const;
 const PURPOSES = ["account", "security", "card", "settings", "search", "recovery"] as const;
@@ -98,7 +99,12 @@ export default async function PrivacyPage() {
 
           <section>
             <h2>{t("contacts.title")}</h2>
-            <p>{t("contacts.p1")}</p>
+            <p>
+              {t.rich("contacts.p1", {
+                address: CONTACT_EMAIL,
+                email: chunks => <a href={`mailto:${CONTACT_EMAIL}`}>{chunks}</a>
+              })}
+            </p>
           </section>
         </div>
       </article>

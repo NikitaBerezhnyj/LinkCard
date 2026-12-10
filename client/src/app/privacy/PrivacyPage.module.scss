@@ -92,6 +92,11 @@
   margin-top: 8px;
 }
 
+.content a {
+  color: $color-pine;
+  text-decoration: underline;
+}
+
 .content strong {
   color: $color-ink;
   font-weight: 600;
