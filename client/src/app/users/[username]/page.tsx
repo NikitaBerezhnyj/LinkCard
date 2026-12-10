@@ -1,5 +1,6 @@
 import { PublicCard } from "@/components/card/PublicCard/PublicCard";
 import { getPublicUser } from "@/services/userServices";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
 export default async function PublicCardPage({
@@ -14,7 +15,8 @@ export default async function PublicCardPage({
     notFound();
   }
 
-  const cardUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/${username}`;
+  const isAuthenticated = Boolean((await cookies()).get("refreshToken")?.value);
+  const cardUrl = `${process.env.ORIGIN_WEBSITE}/users/${username}`;
 
-  return <PublicCard user={user} cardUrl={cardUrl} withHeader={true} />;
+  return <PublicCard user={user} cardUrl={cardUrl} withHeader showCta={!isAuthenticated} />;
 }

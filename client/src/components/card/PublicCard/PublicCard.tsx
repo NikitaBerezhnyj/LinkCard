@@ -4,6 +4,8 @@ import { AvatarPlaceholder } from "@/components/ui/AvatarPlaceholder/AvatarPlace
 import { Logo } from "@/components/ui/Logo/Logo";
 import { IUser } from "@/types/user";
 import { buildCardStyle } from "@/utils/buildCardStyle";
+import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useState } from "react";
 import { FaArrowLeft } from "react-icons/fa6";
 import { IoQrCode } from "react-icons/io5";
@@ -16,9 +18,17 @@ interface PublicCardProps {
   cardUrl: string;
   className?: string;
   withHeader?: boolean;
+  showCta?: boolean;
 }
 
-export function PublicCard({ user, cardUrl, className, withHeader = false }: PublicCardProps) {
+export function PublicCard({
+  user,
+  cardUrl,
+  className,
+  withHeader = false,
+  showCta = false
+}: PublicCardProps) {
+  const t = useTranslations("Card");
   const [isFlipped, setIsFlipped] = useState(false);
   const pageStyle = buildCardStyle(user.styles);
   const accentColor = user.styles?.accentColor;
@@ -28,6 +38,11 @@ export function PublicCard({ user, cardUrl, className, withHeader = false }: Pub
       {withHeader && (
         <header className={styles.header}>
           <Logo accentColor={accentColor} />
+          {showCta && (
+            <Link href="/register" className={styles.cta}>
+              {t("createOwn")}
+            </Link>
+          )}
         </header>
       )}
 
@@ -37,7 +52,7 @@ export function PublicCard({ user, cardUrl, className, withHeader = false }: Pub
             type="button"
             className={styles.flipButton}
             onClick={() => setIsFlipped(true)}
-            aria-label="Показати QR-код"
+            aria-label={t("showQrAria")}
           >
             <IoQrCode />
           </button>
@@ -65,7 +80,7 @@ export function PublicCard({ user, cardUrl, className, withHeader = false }: Pub
             type="button"
             className={styles.flipButton}
             onClick={() => setIsFlipped(false)}
-            aria-label="Повернутись до картки"
+            aria-label={t("backAria")}
           >
             <FaArrowLeft />
           </button>

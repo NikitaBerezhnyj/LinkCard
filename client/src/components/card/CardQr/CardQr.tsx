@@ -1,16 +1,18 @@
 "use client";
 
-import { getRandomQrCaption } from "@/utils/getRandomQrCaption";
+import { useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 import styles from "./CardQr.module.scss";
 
 export function CardQr({ value }: { value: string }) {
+  const t = useTranslations("Card");
   const [caption, setCaption] = useState("");
 
   useEffect(() => {
-    setCaption(getRandomQrCaption());
-  }, []);
+    const captions = t.raw("qrCaptions") as string[];
+    setCaption(captions[Math.floor(Math.random() * captions.length)]);
+  }, [t]);
 
   return (
     <div className={styles.wrapper}>

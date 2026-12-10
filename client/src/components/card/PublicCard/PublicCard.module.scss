@@ -21,8 +21,52 @@
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
   padding: 20px 32px;
+
+  @media (max-width: 480px) {
+    padding: 16px;
+  }
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+
+  height: 36px;
+  padding: 0 14px;
+
+  border: 1px solid $color-line;
+  border-radius: 999px;
+
+  background: $color-surface;
+  color: $color-ink;
+
+  font-family: var(--font-manrope);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: var(--card-accent-color, #{$color-pine});
+    color: var(--card-accent-contrast, #{$color-paper});
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-pine;
+    outline-offset: 2px;
+  }
 }
 
 .card {
