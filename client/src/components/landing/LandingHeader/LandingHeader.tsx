@@ -1,3 +1,4 @@
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher/LanguageSwitcher";
 import { Logo } from "@/components/ui/Logo/Logo";
 import { AuthCta } from "../AuthCta/AuthCta";
 import styles from "./LandingHeader.module.scss";
@@ -7,7 +8,10 @@ export function LandingHeader() {
     <header className={styles.header}>
       <div className={styles.inner}>
         <Logo />
-        <AuthCta variant="header" />
+        <div className={styles.actions}>
+          <LanguageSwitcher />
+          <AuthCta variant="header" />
+        </div>
       </div>
     </header>
   );
