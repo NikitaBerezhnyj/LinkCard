@@ -2,7 +2,7 @@
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useAuthStore } from "@/stores/authStore";
-import { useMockServer } from "@/test/server";
+import { mockServer } from "@/test/server";
 
 // Same origin as the test page, like production, so there are no CORS preflights.
 vi.hoisted(() => {
@@ -11,7 +11,7 @@ vi.hoisted(() => {
 
 const { clientApi } = await import("./clientApi");
 
-const server = useMockServer();
+const server = mockServer();
 
 const meRequiresNewToken = http.get("http://localhost:3000/backend/users/me", ({ request }) =>
   request.headers.get("authorization") === "Bearer new"

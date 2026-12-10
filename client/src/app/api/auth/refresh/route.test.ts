@@ -1,6 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { beforeEach, expect, it, vi } from "vitest";
-import { useMockServer } from "@/test/server";
+import { mockServer } from "@/test/server";
 
 const jar = new Map<string, string>();
 
@@ -19,7 +19,7 @@ vi.hoisted(() => {
 });
 
 const { POST } = await import("./route");
-const server = useMockServer();
+const server = mockServer();
 
 const apiAnswers = (status: number, body: object = {}) =>
   server.use(http.post("http://api.test/auth/refresh", () => HttpResponse.json(body, { status })));
