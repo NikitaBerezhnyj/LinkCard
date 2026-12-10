@@ -8,6 +8,7 @@ LinkCard is a link-in-bio service: users register, build a public card with link
 - `server/`: the API in `app/`, its tests in `test/`. ASP.NET Core on .NET 10, EF Core with PostgreSQL, ASP.NET Identity with JWT, FluentValidation, Mapster, S3 storage for images (SeaweedFS locally).
 - `docker-compose.dev.yaml`: development with hot reload. Variables live in `.env`; `.example.env` lists them.
 - `docker-compose.prod.yaml`: production behind Caddy (`Caddyfile`). Variables live in `.env.prod`; `.example.env.prod` lists them. The domain is set only in `ORIGIN_WEBSITE`.
+- `docker-compose.test.yaml` with `e2e/`: the regression stand, the production stack with throwaway data (`e2e/stand.env`), Mailpit and Playwright.
 
 ## Commands
 
@@ -19,9 +20,19 @@ LinkCard is a link-in-bio service: users register, build a public card with link
 | Lint client     | `npm run lint` in `client/`                    |
 | Format client   | `npm run format` in `client/`                  |
 | Build server    | `dotnet build` in `server/`                    |
-| Add a migration | `dotnet ef migrations add <Name>` in `server/app/` |
+| Add a migration | `dotnet tool restore` once, then `dotnet ef migrations add <Name> --project app` in `server/` |
+| Test server     | `dotnet test` in `server/` (Docker must be running) |
+| Test client     | `npm test` in `client/`                        |
+| Test end to end | `node e2e/run.mjs` (builds the stand, runs it and removes it) |
 
-There are no automated tests yet. Verify changes with the builds, the lint and a manual run.
+## Tests
+
+- Every fixed bug gets a test that failed before the fix.
+- Test behaviour through public interfaces. Server unit tests are in `server/test/Unit/`; integration tests in `server/test/Integration/` run the real API against PostgreSQL, SeaweedFS and Mailpit containers without mocks, with the same image versions as `docker-compose.prod.yaml`.
+- Client tests sit next to the code (`*.test.ts`). The network is faked with MSW through `src/test/server.ts`.
+- End-to-end tests find elements by role and name in English, so they survive a redesign.
+- The `@playwright/test` version in `e2e/package.json` must match the image tag in `e2e/Dockerfile`.
+- CI (`.github/workflows/ci.yml`) runs on `dev` and `main`; the stand runs on pull requests into `main`.
 
 ## How it fits together
 

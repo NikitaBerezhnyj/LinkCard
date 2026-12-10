@@ -19,7 +19,7 @@ git checkout -b my-feature
 
 3. **_Make changes:_** Make changes to the code, fix bugs, or add new features.
 
-4. **_Test your code:_** Make sure your code works and that all tests pass.
+4. **_Test your code:_** Make sure your code works and that all tests pass (commands are in the README). A bug fix comes with a test.
 
 5. **_Push your changes to Git:_** Add your changes to the index.
 

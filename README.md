@@ -58,6 +58,14 @@ docker compose -f docker-compose.prod.yaml --env-file .env.prod up --build -d
 
 The site opens at `ORIGIN_WEBSITE` (`http://localhost` by default). This variable is the only place to set the domain; with an `https://` address Caddy obtains the certificate itself.
 
+## Tests
+
+```bash
+cd server && dotnet test      # unit and integration tests, needs Docker
+cd client && npm test         # unit and component tests
+node e2e/run.mjs              # end-to-end tests against a throwaway copy of production, needs Docker
+```
+
 ## Usage
 
 Once the project is running, you can:
