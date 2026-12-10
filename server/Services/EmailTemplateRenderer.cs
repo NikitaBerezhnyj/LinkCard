@@ -2,9 +2,17 @@ namespace LinkCard.Services;
 
 public static class EmailTemplateRenderer
 {
-    public static string RenderPasswordReset(string resetLink)
+    public static readonly IReadOnlyDictionary<string, string> PasswordResetSubjects = new Dictionary<string, string>
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "EmailTemplates", "PasswordReset.html");
+        ["en"] = "Reset your LinkCard password",
+        ["uk"] = "Скидання пароля LinkCard",
+        ["es"] = "Restablece tu contraseña de LinkCard",
+        ["fr"] = "Réinitialise ton mot de passe LinkCard"
+    };
+
+    public static string RenderPasswordReset(string locale, string resetLink)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "EmailTemplates", $"PasswordReset.{locale}.html");
         return File.ReadAllText(path).Replace("{{ResetUrl}}", resetLink);
     }
 }

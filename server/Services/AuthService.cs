@@ -82,8 +82,9 @@ public class AuthService(
         var resetLink = $"{emailOptions.PasswordResetUrl}/{urlSafeToken}" +
                          $"?email={Uri.EscapeDataString(user.Email!)}";
 
-        var html = EmailTemplateRenderer.RenderPasswordReset(resetLink);
-        await emailSender.SendAsync(user.Email!, "Скидання пароля LinkCard", html);
+        var html = EmailTemplateRenderer.RenderPasswordReset(request.Locale, resetLink);
+        var subject = EmailTemplateRenderer.PasswordResetSubjects[request.Locale];
+        await emailSender.SendAsync(user.Email!, subject, html);
     }
 
     public async Task ResetPasswordAsync(string resetToken, ResetPasswordRequest request)
