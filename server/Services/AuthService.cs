@@ -47,6 +47,9 @@ public class AuthService(
         if (!result.Succeeded)
             throw new UnauthorizedException("InvalidCredentials");
 
+        // The dashboard shows and saves the links from this response.
+        await dbContext.Entry(user).Collection(u => u.Links).Query().OrderBy(l => l.Order).LoadAsync();
+
         var tokens = await IssueTokensAsync(user, ipAddress);
         return ToAuthResponse(tokens, user);
     }
