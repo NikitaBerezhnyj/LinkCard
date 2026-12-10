@@ -356,5 +356,15 @@
   },
   "Meta": {
     "description": "Crea y comparte tu perfil personal con todos tus enlaces en un solo lugar"
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "text": "No hay nada en esta dirección.",
+    "home": "Volver al inicio"
+  },
+  "ErrorPage": {
+    "title": "Algo salió mal",
+    "text": "No se pudo cargar la página.",
+    "retry": "Reintentar"
   }
 }

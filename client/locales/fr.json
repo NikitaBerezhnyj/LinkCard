@@ -356,5 +356,15 @@
   },
   "Meta": {
     "description": "Crée et partage ton profil personnel avec tous tes liens au même endroit"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "text": "Il n'y a rien à cette adresse.",
+    "home": "Retour à l'accueil"
+  },
+  "ErrorPage": {
+    "title": "Une erreur s'est produite",
+    "text": "La page n'a pas pu être chargée.",
+    "retry": "Réessayer"
   }
 }

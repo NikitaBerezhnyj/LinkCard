@@ -356,5 +356,15 @@
   },
   "Meta": {
     "description": "Create and share your personal profile with all your links in one place"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "There is nothing at this address.",
+    "home": "Back to the home page"
+  },
+  "ErrorPage": {
+    "title": "Something went wrong",
+    "text": "The page could not be loaded.",
+    "retry": "Try again"
   }
 }
