@@ -10,6 +10,7 @@ import { useForm } from "react-hook-form";
 import { useLogin } from "../../hooks/auth/useLogin";
 import styles from "./AuthForm.module.scss";
 import { useApiError } from "@/hooks/useApiError";
+import { useValidationError } from "@/hooks/useValidationError";
 
 export function LoginForm() {
   const {
@@ -19,6 +20,7 @@ export function LoginForm() {
   } = useForm<LoginFormValues>({ resolver: zodResolver(loginSchema) });
   const login = useLogin();
   const apiError = useApiError();
+  const errText = useValidationError();
 
   return (
     <FormCard
@@ -36,7 +38,7 @@ export function LoginForm() {
           type="email"
           label="Email"
           placeholder="you@example.com"
-          error={errors.email?.message}
+          error={errText(errors.email?.message)}
           {...register("email")}
         />
         <TextField
@@ -44,7 +46,7 @@ export function LoginForm() {
           type="password"
           label="Пароль"
           placeholder="••••••••"
-          error={errors.password?.message}
+          error={errText(errors.password?.message)}
           {...register("password")}
         />
         <Link href="/forgot-password" className={styles.forgotLink}>

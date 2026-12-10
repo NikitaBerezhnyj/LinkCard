@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
 import styles from "./AuthForm.module.scss";
 import { useApiError } from "@/hooks/useApiError";
+import { useValidationError } from "@/hooks/useValidationError";
 
 export function ResetPasswordForm({ token, email }: { token: string; email?: string }) {
   const {
@@ -21,6 +22,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
   });
   const resetPassword = useResetPassword(token);
   const apiError = useApiError();
+  const errText = useValidationError();
 
   return (
     <FormCard title="Новий пароль" subtitle="Придумайте новий пароль для акаунту.">
@@ -30,7 +32,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
           type="email"
           label="Email"
           placeholder="you@example.com"
-          error={errors.email?.message}
+          error={errText(errors.email?.message)}
           {...register("email")}
         />
         <TextField
@@ -38,7 +40,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
           type="password"
           label="Новий пароль"
           placeholder="••••••••"
-          error={errors.newPassword?.message}
+          error={errText(errors.newPassword?.message)}
           {...register("newPassword")}
         />
         {resetPassword.isError && (

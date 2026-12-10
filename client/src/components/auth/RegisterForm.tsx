@@ -10,6 +10,7 @@ import { useForm } from "react-hook-form";
 import { useRegister } from "../../hooks/auth/useRegister";
 import styles from "./AuthForm.module.scss";
 import { useApiError } from "@/hooks/useApiError";
+import { useValidationError } from "@/hooks/useValidationError";
 
 export function RegisterForm() {
   const {
@@ -19,6 +20,7 @@ export function RegisterForm() {
   } = useForm<RegisterFormValues>({ resolver: zodResolver(registerSchema) });
   const registerMutation = useRegister();
   const apiError = useApiError();
+  const errText = useValidationError();
 
   return (
     <FormCard
@@ -40,7 +42,7 @@ export function RegisterForm() {
           id="username"
           label="Ім'я користувача"
           placeholder="yourname"
-          error={errors.username?.message}
+          error={errText(errors.username?.message)}
           {...register("username")}
         />
         <TextField
@@ -48,7 +50,7 @@ export function RegisterForm() {
           type="email"
           label="Email"
           placeholder="you@example.com"
-          error={errors.email?.message}
+          error={errText(errors.email?.message)}
           {...register("email")}
         />
         <TextField
@@ -56,7 +58,7 @@ export function RegisterForm() {
           type="password"
           label="Пароль"
           placeholder="••••••••"
-          error={errors.password?.message}
+          error={errText(errors.password?.message)}
           {...register("password")}
         />
         {registerMutation.isError && (

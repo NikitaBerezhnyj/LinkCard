@@ -10,6 +10,7 @@ import { useForm } from "react-hook-form";
 import { useForgotPassword } from "../../hooks/auth/useForgotPassword";
 import styles from "./AuthForm.module.scss";
 import { useApiError } from "@/hooks/useApiError";
+import { useValidationError } from "@/hooks/useValidationError";
 
 export function ForgotPasswordForm() {
   const {
@@ -19,6 +20,7 @@ export function ForgotPasswordForm() {
   } = useForm<ForgotPasswordFormValues>({ resolver: zodResolver(forgotPasswordSchema) });
   const forgotPassword = useForgotPassword();
   const apiError = useApiError();
+  const errText = useValidationError();
 
   if (forgotPassword.isSuccess) {
     return (
@@ -45,7 +47,7 @@ export function ForgotPasswordForm() {
           type="email"
           label="Email"
           placeholder="you@example.com"
-          error={errors.email?.message}
+          error={errText(errors.email?.message)}
           {...register("email")}
         />
         {forgotPassword.isError && (
