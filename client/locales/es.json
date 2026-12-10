@@ -247,6 +247,14 @@
       "styles": "Estilo de la tarjeta actualizado",
       "links": "Enlaces guardados",
       "avatar": "Foto actualizada"
+    },
+    "account": {
+      "title": "Eliminar la cuenta",
+      "description": "Elimina para siempre tu cuenta y tu tarjeta pública.",
+      "delete": "Eliminar cuenta",
+      "confirmTitle": "¿Eliminar tu cuenta?",
+      "confirmText": "Se eliminarán tu tarjeta, tus enlaces y tus imágenes. No se puede deshacer.",
+      "cancel": "Cancelar"
     }
   },
   "Auth": {

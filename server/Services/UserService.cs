@@ -13,7 +13,9 @@ namespace LinkCard.Services;
 public class UserService(
     UserManager<ApplicationUser> userManager,
     AppDbContext dbContext,
-    IMediaUrlService mediaUrlService) : IUserService
+    IMediaUrlService mediaUrlService,
+    IFileStorage fileStorage,
+    ILogger<UserService> logger) : IUserService
 {
     public async Task<UserResponse> GetByUsernameAsync(string username)
     {
@@ -119,6 +121,22 @@ public class UserService(
         var result = await userManager.DeleteAsync(user);
         if (!result.Succeeded)
             throw new ValidationException(result.Errors.Select(e => e.Code));
+
+        // Files go last: a failed database delete must not leave a card with missing images.
+        foreach (var key in new[] { user.AvatarKey, user.Styles.Background.ImageKey })
+        {
+            if (string.IsNullOrEmpty(key))
+                continue;
+
+            try
+            {
+                await fileStorage.DeleteAsync(key);
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Could not delete {Key} of a removed account", key);
+            }
+        }
     }
 
     private static void SyncLinks(ApplicationUser user, AppDbContext dbContext, List<UpdateLinkRequest> incoming)

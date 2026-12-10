@@ -1,0 +1,47 @@
+@use "../../../styles/variables" as *;
+
+.trigger {
+  align-self: flex-start;
+  color: $color-clay;
+}
+
+.dialog {
+  margin: auto;
+  max-width: min(420px, calc(100% - 32px));
+  padding: 28px;
+  border: 1px solid $color-line;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  color: $color-ink;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgba($color-ink, 0.5);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  p {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: $color-ink-soft;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.confirm {
+  background: $color-clay !important;
+  color: $color-surface !important;
+}

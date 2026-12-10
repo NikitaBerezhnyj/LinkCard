@@ -247,6 +247,14 @@
       "styles": "Card style updated",
       "links": "Links saved",
       "avatar": "Photo updated"
+    },
+    "account": {
+      "title": "Delete account",
+      "description": "Remove your account and public card for good.",
+      "delete": "Delete account",
+      "confirmTitle": "Delete your account?",
+      "confirmText": "Your card, links and images will be deleted. This cannot be undone.",
+      "cancel": "Cancel"
     }
   },
   "Auth": {

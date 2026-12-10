@@ -247,6 +247,14 @@
       "styles": "Style de la carte mis à jour",
       "links": "Liens enregistrés",
       "avatar": "Photo mise à jour"
+    },
+    "account": {
+      "title": "Supprimer le compte",
+      "description": "Supprime définitivement ton compte et ta carte publique.",
+      "delete": "Supprimer le compte",
+      "confirmTitle": "Supprimer ton compte ?",
+      "confirmText": "Ta carte, tes liens et tes images seront supprimés. Cette action est irréversible.",
+      "cancel": "Annuler"
     }
   },
   "Auth": {

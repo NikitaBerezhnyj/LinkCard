@@ -1,5 +1,6 @@
 "use client";
 
+import { DeleteAccountSection } from "@/components/dashboard/account/DeleteAccountSection";
 import { LinksSection } from "@/components/dashboard/links/LinksSection";
 import { ProfileSection } from "@/components/dashboard/profile/ProfileSection";
 import { ShareLink } from "@/components/dashboard/share/ShareLink";
@@ -29,6 +30,7 @@ export default function DashboardPage() {
         <ProfileSection user={user} />
         <LinksSection user={user} />
         <StylesSection user={user} />
+        <DeleteAccountSection />
       </div>
     </>
   );

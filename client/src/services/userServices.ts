@@ -15,6 +15,10 @@ export async function getCurrentUser(): Promise<IUser> {
   return data;
 }
 
+export async function deleteCurrentUser(): Promise<void> {
+  await clientApi.delete("/users/me");
+}
+
 export async function updateCurrentUser(payload: IUpdateUserPayload): Promise<IUser> {
   const { data } = await clientApi.patch<IUser>("/users/me", payload);
   return data;
