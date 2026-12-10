@@ -9,6 +9,8 @@ public static class ValidationRules
     private const string CssLengthPattern = @"^-?\d{1,4}(\.\d+)?(px|rem|em|%)$";
     private const string CssAnglePattern = @"^-?\d{1,3}(\.\d+)?deg$";
     private const string UsernamePattern = "^[a-zA-Z0-9_.-]{3,32}$";
+    // Taken by the /users/me and /users/search routes.
+    private static readonly string[] ReservedUsernames = ["me", "search"];
     private static readonly string[] AllowedLinkSchemes =
         [Uri.UriSchemeHttp, Uri.UriSchemeHttps, Uri.UriSchemeMailto, "tel"];
     private static readonly Regex EmailLocalPartPattern =
@@ -30,7 +32,9 @@ public static class ValidationRules
 
     public static IRuleBuilderOptions<T, string> IsUsername<T>(this IRuleBuilder<T, string> rule) =>
         rule.Matches(UsernamePattern)
-            .WithMessage("Username must be 3-32 characters: letters, digits, underscore, dot or hyphen.");
+            .WithMessage("Username must be 3-32 characters: letters, digits, underscore, dot or hyphen.")
+            .Must(name => !ReservedUsernames.Contains(name, StringComparer.OrdinalIgnoreCase))
+            .WithMessage("This username is reserved.");
 
     public static IRuleBuilderOptions<T, string> IsLinkUrl<T>(this IRuleBuilder<T, string> rule) =>
         rule.Must(BeAValidLinkUrl)
