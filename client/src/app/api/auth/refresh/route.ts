@@ -10,12 +10,16 @@ export async function POST() {
     return NextResponse.json({ message: "No refresh token" }, { status: 401 });
   }
 
-  const { data, ok } = await serverApi.post<IAuthResponse>("/auth/refresh", { refreshToken });
+  const { data, status, ok } = await serverApi.post<IAuthResponse>("/auth/refresh", {
+    refreshToken
+  });
 
   if (!ok) {
-    await clearRefreshCookie();
+    if (status === 401) {
+      await clearRefreshCookie();
+    }
 
-    return NextResponse.json({ message: "Refresh failed" }, { status: 401 });
+    return NextResponse.json({ message: "Refresh failed" }, { status });
   }
 
   await setRefreshCookie(data.refreshToken);
