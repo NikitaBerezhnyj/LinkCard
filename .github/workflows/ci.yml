@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [dev, main]
+    branches: [main]
   pull_request:
-    branches: [dev, main]
+    branches: [main]
 
 permissions:
   contents: read
@@ -21,7 +21,6 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet build
-      # The integration tests start their own containers on the runner's Docker.
       - run: dotnet test --no-build
       - run: dotnet tool restore
       - run: dotnet ef migrations has-pending-model-changes --project app --no-build
