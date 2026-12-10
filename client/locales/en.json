@@ -235,6 +235,12 @@
       "choose": "Choose an image",
       "change": "Change image",
       "uploading": "Uploading..."
+    },
+    "toasts": {
+      "profile": "Profile updated",
+      "styles": "Card style updated",
+      "links": "Links saved",
+      "avatar": "Photo updated"
     }
   },
   "Auth": {
@@ -279,5 +285,11 @@
     "cancel": "Cancel",
     "apply": "Apply",
     "processing": "Processing..."
+  },
+  "Footer": {
+    "tagline": "One card for all your links.",
+    "legalNav": "Legal information",
+    "privacy": "Privacy Policy",
+    "rights": "© {year} LinkCard. All rights reserved."
   }
 }

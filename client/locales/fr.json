@@ -235,6 +235,12 @@
       "choose": "Choisis une image",
       "change": "Changer l'image",
       "uploading": "Envoi en cours..."
+    },
+    "toasts": {
+      "profile": "Profil mis à jour",
+      "styles": "Style de la carte mis à jour",
+      "links": "Liens enregistrés",
+      "avatar": "Photo mise à jour"
     }
   },
   "Auth": {
@@ -279,5 +285,11 @@
     "cancel": "Annuler",
     "apply": "Appliquer",
     "processing": "Traitement..."
+  },
+  "Footer": {
+    "tagline": "Une carte pour tous tes liens.",
+    "legalNav": "Informations légales",
+    "privacy": "Politique de confidentialité",
+    "rights": "© {year} LinkCard. Tous droits réservés."
   }
 }

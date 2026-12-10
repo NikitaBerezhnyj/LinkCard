@@ -235,6 +235,12 @@
       "choose": "Elige una imagen",
       "change": "Cambiar imagen",
       "uploading": "Subiendo..."
+    },
+    "toasts": {
+      "profile": "Perfil actualizado",
+      "styles": "Estilo de la tarjeta actualizado",
+      "links": "Enlaces guardados",
+      "avatar": "Foto actualizada"
     }
   },
   "Auth": {
@@ -279,5 +285,11 @@
     "cancel": "Cancelar",
     "apply": "Aplicar",
     "processing": "Procesando..."
+  },
+  "Footer": {
+    "tagline": "Una tarjeta para todos tus enlaces.",
+    "legalNav": "Información legal",
+    "privacy": "Política de privacidad",
+    "rights": "© {year} LinkCard. Todos los derechos reservados."
   }
 }

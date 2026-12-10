@@ -14,7 +14,7 @@ export async function getPublicUser(username: string): Promise<IUser | null> {
   }
 
   if (!ok) {
-    throw new Error("Не вдалося завантажити картку");
+    throw new Error("Failed to load the card");
   }
 
   return data;

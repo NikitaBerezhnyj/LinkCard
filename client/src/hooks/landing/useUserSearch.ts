@@ -38,7 +38,7 @@ export function useUserSearch(): UseUserSearchResult {
         return [];
       }
 
-      const searchError = error instanceof Error ? error : new Error("Не вдалося виконати пошук");
+      const searchError = error instanceof Error ? error : new Error("User search failed");
 
       setResults([]);
       setError(searchError);

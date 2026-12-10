@@ -1,6 +1,7 @@
 import { updateCurrentUser } from "@/services/userServices";
 import { IUpdateUserPayload, IUser } from "@/types/user";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useApiError } from "@/hooks/useApiError";
 
@@ -8,6 +9,7 @@ type UpdateProfilePayload = Pick<IUpdateUserPayload, "username" | "email" | "bio
 
 export function useUpdateProfile() {
   const apiError = useApiError();
+  const t = useTranslations("Dashboard.toasts");
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -15,7 +17,7 @@ export function useUpdateProfile() {
 
     onSuccess: user => {
       queryClient.setQueryData<IUser>(["currentUser"], user);
-      toast.success("Профіль оновлено");
+      toast.success(t("profile"));
     },
 
     onError: error => {
