@@ -5,7 +5,7 @@ LinkCard is a link-in-bio service: users register, build a public card with link
 ## Stack and layout
 
 - `client/`: Next.js 16 (App Router), React 19, TypeScript, SCSS modules, TanStack Query, Zustand, react-hook-form with Zod, next-intl.
-- `server/`: ASP.NET Core on .NET 10, EF Core with PostgreSQL, ASP.NET Identity with JWT, FluentValidation, Mapster, S3 storage for images (SeaweedFS locally).
+- `server/`: the API in `app/`, its tests in `test/`. ASP.NET Core on .NET 10, EF Core with PostgreSQL, ASP.NET Identity with JWT, FluentValidation, Mapster, S3 storage for images (SeaweedFS locally).
 - `docker-compose.dev.yaml`: development with hot reload. Variables live in `.env`; `.example.env` lists them.
 - `docker-compose.prod.yaml`: production behind Caddy (`Caddyfile`). Variables live in `.env.prod`; `.example.env.prod` lists them. The domain is set only in `ORIGIN_WEBSITE`.
 
@@ -19,7 +19,7 @@ LinkCard is a link-in-bio service: users register, build a public card with link
 | Lint client     | `npm run lint` in `client/`                    |
 | Format client   | `npm run format` in `client/`                  |
 | Build server    | `dotnet build` in `server/`                    |
-| Add a migration | `dotnet ef migrations add <Name>` in `server/` |
+| Add a migration | `dotnet ef migrations add <Name>` in `server/app/` |
 
 There are no automated tests yet. Verify changes with the builds, the lint and a manual run.
 
@@ -34,8 +34,8 @@ There are no automated tests yet. Verify changes with the builds, the lint and a
 ## Conventions
 
 - **Translations:** no UI text in components. Add keys to all four files in `client/locales/` (`en`, `uk`, `es`, `fr`). The locale comes from a cookie, not from the URL. Zod messages are keys in the `Validation` namespace, rendered through `hooks/useValidationError.ts`.
-- **API input:** unknown JSON fields are rejected, so a new field needs a DTO property. Enums are serialized as strings. Validators live in `server/Validation/` and run through `ValidationFilter`.
-- **API errors:** throw the exceptions from `server/Common/Exceptions/`; `ExceptionHandlingMiddleware` maps them to status codes.
+- **API input:** unknown JSON fields are rejected, so a new field needs a DTO property. Enums are serialized as strings. Validators live in `server/app/Validation/` and run through `ValidationFilter`.
+- **API errors:** throw the exceptions from `server/app/Common/Exceptions/`; `ExceptionHandlingMiddleware` maps them to status codes.
 - **Styles:** colors, radii and breakpoints come from `client/src/styles/_variables.scss`.
 - **Code size:** write only what the task needs. Reuse project code, the standard library and existing dependencies before adding anything.
 - **Comments:** none by default. Explain only a non-obvious reason; no TODO comments or commented-out code.

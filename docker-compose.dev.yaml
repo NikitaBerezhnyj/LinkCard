@@ -22,13 +22,13 @@ services:
 
   server:
     build:
-      context: ./server
+      context: ./server/app
       dockerfile: Dockerfile.dev
     container_name: linkcard_server
     ports:
       - "${SERVER_PORT}:8080"
     volumes:
-      - ./server:/app
+      - ./server/app:/app
       - /app/bin
       - /app/obj
     env_file:
