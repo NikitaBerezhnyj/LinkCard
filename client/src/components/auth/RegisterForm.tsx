@@ -5,6 +5,7 @@ import { FormCard } from "@/components/ui/FormCard/FormCard";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { RegisterFormValues, registerSchema } from "@/schemas/registerSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useRegister } from "../../hooks/auth/useRegister";
@@ -21,15 +22,17 @@ export function RegisterForm() {
   const registerMutation = useRegister();
   const apiError = useApiError();
   const errText = useValidationError();
+  const t = useTranslations("Auth.register");
+  const tAuth = useTranslations("Auth");
 
   return (
     <FormCard
-      title="Створити картку"
-      subtitle="Займе менше хвилини."
+      title={t("title")}
+      subtitle={t("subtitle")}
       footer={
         <>
           <p>
-            Вже є акаунт? <Link href="/login">Увійти</Link>
+            {t("haveAccount")} <Link href="/login">{t("login")}</Link>
           </p>
         </>
       }
@@ -40,7 +43,7 @@ export function RegisterForm() {
       >
         <TextField
           id="username"
-          label="Ім'я користувача"
+          label={t("username")}
           placeholder="yourname"
           error={errText(errors.username?.message)}
           {...register("username")}
@@ -48,7 +51,7 @@ export function RegisterForm() {
         <TextField
           id="email"
           type="email"
-          label="Email"
+          label={tAuth("email")}
           placeholder="you@example.com"
           error={errText(errors.email?.message)}
           {...register("email")}
@@ -56,7 +59,7 @@ export function RegisterForm() {
         <TextField
           id="password"
           type="password"
-          label="Пароль"
+          label={tAuth("password")}
           placeholder="••••••••"
           error={errText(errors.password?.message)}
           {...register("password")}
@@ -65,14 +68,17 @@ export function RegisterForm() {
           <p className={styles.formError}>{apiError(registerMutation.error)}</p>
         )}
         <Button type="submit" fullWidth disabled={registerMutation.isPending}>
-          {registerMutation.isPending ? "Реєстрація..." : "Зареєструватись"}
+          {registerMutation.isPending ? t("pending") : t("submit")}
         </Button>
 
         <p className={styles.consent}>
-          Реєструючись, ви погоджуєтесь з{" "}
-          <Link href="/privacy" target="_blank">
-            Політикою конфіденційності
-          </Link>
+          {t.rich("consent", {
+            link: chunks => (
+              <Link href="/privacy" target="_blank">
+                {chunks}
+              </Link>
+            )
+          })}
         </p>
       </form>
     </FormCard>

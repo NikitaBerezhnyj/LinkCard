@@ -5,6 +5,7 @@ import { FormCard } from "@/components/ui/FormCard/FormCard";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { ForgotPasswordFormValues, forgotPasswordSchema } from "@/schemas/forgotPasswordSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useForgotPassword } from "../../hooks/auth/useForgotPassword";
@@ -21,22 +22,22 @@ export function ForgotPasswordForm() {
   const forgotPassword = useForgotPassword();
   const apiError = useApiError();
   const errText = useValidationError();
+  const t = useTranslations("Auth.forgot");
+  const tAuth = useTranslations("Auth");
 
   if (forgotPassword.isSuccess) {
     return (
-      <FormCard title="Перевірте пошту" footer={<Link href="/login">Повернутись до входу</Link>}>
-        <p className={styles.success}>
-          Ми надіслали лист для відновлення паролю. Перейдіть за посиланням у листі, щоб продовжити.
-        </p>
+      <FormCard title={t("sentTitle")} footer={<Link href="/login">{tAuth("backToLogin")}</Link>}>
+        <p className={styles.success}>{t("sentText")}</p>
       </FormCard>
     );
   }
 
   return (
     <FormCard
-      title="Відновити пароль"
-      subtitle="Вкажіть email, і ми надішлемо посилання для скидання."
-      footer={<Link href="/login">Повернутись до входу</Link>}
+      title={t("title")}
+      subtitle={t("subtitle")}
+      footer={<Link href="/login">{tAuth("backToLogin")}</Link>}
     >
       <form
         className={styles.form}
@@ -45,7 +46,7 @@ export function ForgotPasswordForm() {
         <TextField
           id="email"
           type="email"
-          label="Email"
+          label={tAuth("email")}
           placeholder="you@example.com"
           error={errText(errors.email?.message)}
           {...register("email")}
@@ -54,7 +55,7 @@ export function ForgotPasswordForm() {
           <p className={styles.formError}>{apiError(forgotPassword.error)}</p>
         )}
         <Button type="submit" fullWidth disabled={forgotPassword.isPending}>
-          {forgotPassword.isPending ? "Надсилання..." : "Надіслати"}
+          {forgotPassword.isPending ? t("pending") : t("submit")}
         </Button>
       </form>
     </FormCard>

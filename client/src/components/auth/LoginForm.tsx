@@ -5,6 +5,7 @@ import { FormCard } from "@/components/ui/FormCard/FormCard";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { LoginFormValues, loginSchema } from "@/schemas/loginSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useLogin } from "../../hooks/auth/useLogin";
@@ -21,14 +22,16 @@ export function LoginForm() {
   const login = useLogin();
   const apiError = useApiError();
   const errText = useValidationError();
+  const t = useTranslations("Auth.login");
+  const tAuth = useTranslations("Auth");
 
   return (
     <FormCard
-      title="Увійти"
-      subtitle="Раді бачити знову. Введіть дані свого акаунту."
+      title={t("title")}
+      subtitle={t("subtitle")}
       footer={
         <>
-          Немає акаунту? <Link href="/register">Зареєструватись</Link>
+          {t("noAccount")} <Link href="/register">{t("register")}</Link>
         </>
       }
     >
@@ -36,7 +39,7 @@ export function LoginForm() {
         <TextField
           id="email"
           type="email"
-          label="Email"
+          label={tAuth("email")}
           placeholder="you@example.com"
           error={errText(errors.email?.message)}
           {...register("email")}
@@ -44,17 +47,17 @@ export function LoginForm() {
         <TextField
           id="password"
           type="password"
-          label="Пароль"
+          label={tAuth("password")}
           placeholder="••••••••"
           error={errText(errors.password?.message)}
           {...register("password")}
         />
         <Link href="/forgot-password" className={styles.forgotLink}>
-          Забули пароль?
+          {t("forgot")}
         </Link>
         {login.isError && <p className={styles.formError}>{apiError(login.error)}</p>}
         <Button type="submit" fullWidth disabled={login.isPending}>
-          {login.isPending ? "Вхід..." : "Увійти"}
+          {login.isPending ? t("pending") : t("submit")}
         </Button>
       </form>
     </FormCard>

@@ -5,6 +5,7 @@ import { FormCard } from "@/components/ui/FormCard/FormCard";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { ResetPasswordFormValues, resetPasswordSchema } from "@/schemas/resetPasswordSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
 import styles from "./AuthForm.module.scss";
@@ -23,14 +24,17 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
   const resetPassword = useResetPassword(token);
   const apiError = useApiError();
   const errText = useValidationError();
+  const t = useTranslations("Auth.reset");
+  const tAuth = useTranslations("Auth");
+  const tCommon = useTranslations("Common");
 
   return (
-    <FormCard title="Новий пароль" subtitle="Придумайте новий пароль для акаунту.">
+    <FormCard title={t("title")} subtitle={t("subtitle")}>
       <form className={styles.form} onSubmit={handleSubmit(values => resetPassword.mutate(values))}>
         <TextField
           id="email"
           type="email"
-          label="Email"
+          label={tAuth("email")}
           placeholder="you@example.com"
           error={errText(errors.email?.message)}
           {...register("email")}
@@ -38,7 +42,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
         <TextField
           id="newPassword"
           type="password"
-          label="Новий пароль"
+          label={t("title")}
           placeholder="••••••••"
           error={errText(errors.newPassword?.message)}
           {...register("newPassword")}
@@ -47,7 +51,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
           <p className={styles.formError}>{apiError(resetPassword.error)}</p>
         )}
         <Button type="submit" fullWidth disabled={resetPassword.isPending}>
-          {resetPassword.isPending ? "Збереження..." : "Зберегти новий пароль"}
+          {resetPassword.isPending ? tCommon("saving") : t("submit")}
         </Button>
       </form>
     </FormCard>

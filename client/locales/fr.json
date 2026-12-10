@@ -224,5 +224,42 @@
       "change": "Changer l'image",
       "uploading": "Envoi en cours..."
     }
+  },
+  "Auth": {
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "backToLogin": "Retour à la connexion",
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Content de te revoir. Saisis les informations de ton compte.",
+      "noAccount": "Pas encore de compte ?",
+      "register": "S'inscrire",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "pending": "Connexion..."
+    },
+    "register": {
+      "title": "Crée ta carte",
+      "subtitle": "Ça prend moins d'une minute.",
+      "haveAccount": "Tu as déjà un compte ?",
+      "login": "Se connecter",
+      "username": "Nom d'utilisateur",
+      "submit": "S'inscrire",
+      "pending": "Inscription...",
+      "consent": "En t'inscrivant, tu acceptes la <link>Politique de confidentialité</link>"
+    },
+    "forgot": {
+      "title": "Réinitialiser le mot de passe",
+      "subtitle": "Indique ton e-mail et nous t'enverrons un lien de réinitialisation.",
+      "submit": "Envoyer",
+      "pending": "Envoi...",
+      "sentTitle": "Consulte ta boîte mail",
+      "sentText": "Nous t'avons envoyé un e-mail pour réinitialiser ton mot de passe. Suis le lien pour continuer."
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "subtitle": "Choisis un nouveau mot de passe pour ton compte.",
+      "submit": "Enregistrer le mot de passe"
+    }
   }
 }

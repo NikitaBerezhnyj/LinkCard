@@ -224,5 +224,42 @@
       "change": "Change image",
       "uploading": "Uploading..."
     }
+  },
+  "Auth": {
+    "email": "Email",
+    "password": "Password",
+    "backToLogin": "Back to log in",
+    "login": {
+      "title": "Log in",
+      "subtitle": "Good to see you again. Enter your account details.",
+      "noAccount": "No account yet?",
+      "register": "Sign up",
+      "forgot": "Forgot your password?",
+      "submit": "Log in",
+      "pending": "Logging in..."
+    },
+    "register": {
+      "title": "Create your card",
+      "subtitle": "It takes less than a minute.",
+      "haveAccount": "Already have an account?",
+      "login": "Log in",
+      "username": "Username",
+      "submit": "Sign up",
+      "pending": "Signing up...",
+      "consent": "By signing up you agree to the <link>Privacy Policy</link>"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we will send you a reset link.",
+      "submit": "Send",
+      "pending": "Sending...",
+      "sentTitle": "Check your inbox",
+      "sentText": "We sent you an email to reset your password. Follow the link in it to continue."
+    },
+    "reset": {
+      "title": "New password",
+      "subtitle": "Choose a new password for your account.",
+      "submit": "Save new password"
+    }
   }
 }

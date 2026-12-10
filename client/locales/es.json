@@ -224,5 +224,42 @@
       "change": "Cambiar imagen",
       "uploading": "Subiendo..."
     }
+  },
+  "Auth": {
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "backToLogin": "Volver a iniciar sesión",
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Qué bien verte de nuevo. Introduce los datos de tu cuenta.",
+      "noAccount": "¿No tienes cuenta?",
+      "register": "Regístrate",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "submit": "Entrar",
+      "pending": "Entrando..."
+    },
+    "register": {
+      "title": "Crea tu tarjeta",
+      "subtitle": "Te llevará menos de un minuto.",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "login": "Inicia sesión",
+      "username": "Nombre de usuario",
+      "submit": "Registrarse",
+      "pending": "Registrando...",
+      "consent": "Al registrarte aceptas la <link>Política de privacidad</link>"
+    },
+    "forgot": {
+      "title": "Recupera tu contraseña",
+      "subtitle": "Indica tu correo y te enviaremos un enlace para restablecerla.",
+      "submit": "Enviar",
+      "pending": "Enviando...",
+      "sentTitle": "Revisa tu correo",
+      "sentText": "Te hemos enviado un correo para restablecer tu contraseña. Sigue el enlace para continuar."
+    },
+    "reset": {
+      "title": "Nueva contraseña",
+      "subtitle": "Elige una nueva contraseña para tu cuenta.",
+      "submit": "Guardar nueva contraseña"
+    }
   }
 }
