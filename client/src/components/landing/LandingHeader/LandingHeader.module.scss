@@ -12,6 +12,8 @@
 
 .inner {
   @include flex-between;
+  flex-wrap: wrap;
+  gap: 8px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 14px 24px;
@@ -24,5 +26,8 @@
 .actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 12px;
+  margin-left: auto;
 }
