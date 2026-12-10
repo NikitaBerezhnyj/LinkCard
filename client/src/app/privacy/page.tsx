@@ -1,3 +1,4 @@
+import { Logo } from "@/components/ui/Logo/Logo";
 import styles from "./PrivacyPage.module.scss";
 
 export default function PrivacyPage() {
@@ -5,7 +6,9 @@ export default function PrivacyPage() {
     <main className={styles.page}>
       <article className={styles.container}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>LinkCard</p>
+          <div className={styles.brand}>
+            <Logo />
+          </div>
 
           <h1>Політика конфіденційності</h1>
 
