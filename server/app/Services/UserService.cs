@@ -50,10 +50,11 @@ public class UserService(
                 .ToListAsync();
         }
 
-        username = username.Trim();
+        // "_" and "%" are valid things to search for, not wildcards.
+        username = username.Trim().Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_");
 
         return await query
-            .Where(u => EF.Functions.ILike(u.UserName!, $"%{username}%"))
+            .Where(u => EF.Functions.ILike(u.UserName!, $"%{username}%", @"\"))
             .OrderBy(u => u.UserName)
             .Take(5)
             .Select(u => new UserSearchResponse

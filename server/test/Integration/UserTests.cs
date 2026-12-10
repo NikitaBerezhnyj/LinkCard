@@ -134,6 +134,19 @@ public class UserTests(ApiFactory api) : IntegrationTest(api)
         Assert.Equal(HttpStatusCode.NotFound, (await Client.GetAsync("/users/alice2")).StatusCode);
     }
 
+    [Theory]
+    [InlineData("a_b", "a_b_user")]
+    [InlineData("%25", "")]
+    public async Task Search_treats_wildcard_characters_literally(string query, string expected)
+    {
+        await RegisterAsync("a_b_user");
+        await RegisterAsync("axbyuser");
+
+        var found = await ReadAsync(await Client.GetAsync($"/users/search?username={query}"));
+
+        Assert.Equal(expected.Split(' ', StringSplitOptions.RemoveEmptyEntries), Strings(found, "username"));
+    }
+
     private static async Task<JsonElement> UpdateAsync(Account account, object changes) =>
         await ReadAsync(await account.Client.PatchAsJsonAsync("/users/me", changes));
 }
