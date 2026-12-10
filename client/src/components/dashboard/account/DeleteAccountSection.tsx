@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/Button/Button";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
 import { useDeleteAccount } from "@/hooks/dashboard/useDeleteAccount";
+import { useApiError } from "@/hooks/useApiError";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import styles from "./DeleteAccountSection.module.scss";
@@ -11,6 +12,7 @@ export function DeleteAccountSection() {
   const t = useTranslations("Dashboard.account");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const deleteAccount = useDeleteAccount();
+  const apiError = useApiError();
 
   return (
     <SectionCard title={t("title")} description={t("description")}>
@@ -26,6 +28,11 @@ export function DeleteAccountSection() {
       <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="delete-account-title">
         <h2 id="delete-account-title">{t("confirmTitle")}</h2>
         <p>{t("confirmText")}</p>
+        {deleteAccount.isError && (
+          <p className={styles.error} role="alert">
+            {apiError(deleteAccount.error)}
+          </p>
+        )}
         <form method="dialog" className={styles.actions}>
           <Button variant="ghost" autoFocus>
             {t("cancel")}

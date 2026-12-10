@@ -33,6 +33,10 @@
   }
 }
 
+.dialog .error {
+  color: $color-clay;
+}
+
 .actions {
   display: flex;
   justify-content: flex-end;
