@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/Button/Button";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { MAX_LINKS } from "@/constants/constants";
 import { useUpdateLinks } from "@/hooks/dashboard/useUpdateLinks";
 import { IEditableLink } from "@/types/links";
 import { IUser } from "@/types/user";
@@ -121,9 +122,13 @@ export function LinksSection({ user }: { user: IUser }) {
           </div>
         )}
 
-        <button type="button" className={styles.addButton} onClick={handleAdd}>
-          <FaPlus /> {t("add")}
-        </button>
+        {links.length < MAX_LINKS ? (
+          <button type="button" className={styles.addButton} onClick={handleAdd}>
+            <FaPlus /> {t("add")}
+          </button>
+        ) : (
+          <p className={styles.emptyText}>{t("limit", { count: MAX_LINKS })}</p>
+        )}
       </div>
     </SectionCard>
   );

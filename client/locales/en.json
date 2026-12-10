@@ -204,7 +204,8 @@
       "titleLabel": "Title",
       "urlLabel": "Link",
       "dragAria": "Drag to reorder",
-      "removeAria": "Remove link"
+      "removeAria": "Remove link",
+      "limit": "You can add up to {count} links"
     },
     "styles": {
       "title": "Card style",

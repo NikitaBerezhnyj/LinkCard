@@ -204,7 +204,8 @@
       "titleLabel": "Titre",
       "urlLabel": "Lien",
       "dragAria": "Faire glisser pour réorganiser",
-      "removeAria": "Supprimer le lien"
+      "removeAria": "Supprimer le lien",
+      "limit": "Tu peux ajouter jusqu'à {count} liens"
     },
     "styles": {
       "title": "Style de la carte",

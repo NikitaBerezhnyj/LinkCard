@@ -204,7 +204,8 @@
       "titleLabel": "Título",
       "urlLabel": "Enlace",
       "dragAria": "Arrastrar para reordenar",
-      "removeAria": "Eliminar enlace"
+      "removeAria": "Eliminar enlace",
+      "limit": "Puedes añadir hasta {count} enlaces"
     },
     "styles": {
       "title": "Estilo de la tarjeta",
