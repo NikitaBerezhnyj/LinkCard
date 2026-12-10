@@ -33,7 +33,7 @@ public class ApplicationUser : IdentityUser<Guid>
 
 public class UserStyles
 {
-    public string Font { get; set; } = "Piazzolla, serif";
+    public string Font { get; set; } = "var(--font-piazzolla), serif";
     public string AccentColor { get; set; } = "#2c5f4a";
     public BackgroundStyle Background { get; set; } = new();
 }
