@@ -320,7 +320,7 @@
       "account": "<b>Données du compte :</b> l'e-mail et le mot de passe nécessaires à la création et à l'authentification du compte.",
       "profile": "<b>Données du profil :</b> nom d'utilisateur, avatar, biographie et autres informations que l'utilisateur ajoute à sa carte.",
       "links": "<b>Liens :</b> les adresses URL et les titres des liens ajoutés par l'utilisateur.",
-      "settings": "<b>Réglages de la carte :</b> couleurs, typographie, style des boutons, arrière-plan et autres options d'apparence.",
+      "settings": "<b>Réglages de la carte :</b> couleurs, typographie, arrière-plan et autres options d'apparence.",
       "images": "<b>Images :</b> les avatars et les images d'arrière-plan importés par l'utilisateur."
     },
     "purpose": {

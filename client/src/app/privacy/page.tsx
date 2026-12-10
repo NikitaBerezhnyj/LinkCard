@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import styles from "./PrivacyPage.module.scss";
 
-const LAST_UPDATED = new Date("2026-09-13");
+const LAST_UPDATED = new Date("2026-12-10");
 
 const DATA_ITEMS = ["account", "profile", "links", "settings", "images"] as const;
 const PURPOSES = ["account", "security", "card", "settings", "search", "recovery"] as const;

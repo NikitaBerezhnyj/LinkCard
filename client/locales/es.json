@@ -320,7 +320,7 @@
       "account": "<b>Datos de la cuenta:</b> el correo y la contraseña necesarios para crear y autenticar una cuenta.",
       "profile": "<b>Datos del perfil:</b> nombre de usuario, avatar, biografía y otra información que el usuario añade a su tarjeta.",
       "links": "<b>Enlaces:</b> las direcciones URL y los títulos de los enlaces añadidos por el usuario.",
-      "settings": "<b>Ajustes de la tarjeta:</b> colores, tipografía, estilo de los botones, fondo y otras opciones de apariencia.",
+      "settings": "<b>Ajustes de la tarjeta:</b> colores, tipografía, fondo y otras opciones de apariencia.",
       "images": "<b>Imágenes:</b> avatares e imágenes de fondo subidos por el usuario."
     },
     "purpose": {
