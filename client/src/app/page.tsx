@@ -10,7 +10,7 @@ import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-const siteUrl = "https://linkcard.example.com"; // TODO: реальний домен
+const siteUrl = process.env.ORIGIN_WEBSITE;
 
 const OG_LOCALES: Record<Locale, string> = {
   en: "en_US",
