@@ -11,7 +11,8 @@ export function ShareLink({ username }: { username: string }) {
   const [copied, setCopied] = useState(false);
 
   const path = `/users/${username}`;
-  const cardUrl = `${process.env.ORIGIN_WEBSITE}${path}`;
+  // The dashboard renders this only in the browser, after the user has been fetched.
+  const cardUrl = `${window.location.origin}${path}`;
 
   async function handleCopy() {
     try {
