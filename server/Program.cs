@@ -230,7 +230,7 @@ builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
 
 builder.Services.AddScoped<IFileStorage, S3FileStorage>();
 builder.Services.AddScoped<IMediaUrlService, MediaUrlService>();
-builder.Services.AddScoped<IImageProcessor, ImageSharpProcessor>();
+builder.Services.AddScoped<IImageProcessor, SkiaImageProcessor>();
 builder.Services.AddScoped<IUploadService, UploadService>();
 
 builder.Services.AddHostedService<S3BucketInitializer>();
