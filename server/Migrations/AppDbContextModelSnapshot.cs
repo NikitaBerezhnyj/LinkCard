@@ -340,6 +340,8 @@ namespace LinkCard.Migrations
 
                                     b2.Property<string>("Color");
 
+                                    b2.Property<string>("GradientColor");
+
                                     b2.Property<string>("ImageKey");
 
                                     b2.Property<int>("Type");
