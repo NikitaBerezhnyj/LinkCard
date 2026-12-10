@@ -5,14 +5,20 @@ import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { Textarea } from "@/components/ui/Textarea/Textarea";
 import { useUpdateProfile } from "@/hooks/dashboard/useUpdateProfile";
+import { useValidationError } from "@/hooks/useValidationError";
 import { ProfileFormValues, profileSchema } from "@/schemas/profileSchema";
 import { IUser } from "@/types/user";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { AvatarUploader } from "./AvatarUploader";
 import styles from "./ProfileSection.module.scss";
 
 export function ProfileSection({ user }: { user: IUser }) {
+  const t = useTranslations("Dashboard.profile");
+  const tCommon = useTranslations("Common");
+  const errText = useValidationError();
+
   const {
     register,
     handleSubmit,
@@ -29,12 +35,12 @@ export function ProfileSection({ user }: { user: IUser }) {
 
   return (
     <SectionCard
-      title="Профіль"
-      description="Основна інформація про вас та вашу картку."
-      hint={isDirty ? "Є незбережені зміни" : undefined}
+      title={t("title")}
+      description={t("description")}
+      hint={isDirty ? tCommon("unsaved") : undefined}
       footer={
         <Button type="submit" form="profile-form" disabled={!isDirty || updateProfile.isPending}>
-          {updateProfile.isPending ? "Збереження..." : "Зберегти зміни"}
+          {updateProfile.isPending ? tCommon("saving") : t("save")}
         </Button>
       }
     >
@@ -55,25 +61,25 @@ export function ProfileSection({ user }: { user: IUser }) {
         <div className={styles.row}>
           <TextField
             id="username"
-            label="Ім'я користувача"
-            error={errors.username?.message}
+            label={t("username")}
+            error={errText(errors.username?.message)}
             {...register("username")}
           />
           <TextField
             id="email"
             type="email"
-            label="Email"
-            error={errors.email?.message}
+            label={t("email")}
+            error={errText(errors.email?.message)}
             {...register("email")}
           />
         </div>
 
         <Textarea
           id="bio"
-          label="Про себе"
-          placeholder="Коротко про вас — з'явиться на вашій картці"
+          label={t("bio")}
+          placeholder={t("bioPlaceholder")}
           rows={3}
-          error={errors.bio?.message}
+          error={errText(errors.bio?.message)}
           {...register("bio")}
         />
       </form>

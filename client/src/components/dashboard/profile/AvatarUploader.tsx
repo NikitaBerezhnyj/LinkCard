@@ -3,11 +3,13 @@
 import { AvatarPlaceholder } from "@/components/ui/AvatarPlaceholder/AvatarPlaceholder";
 import { CropModal } from "@/components/ui/CropModal/CropModal";
 import { useUploadAvatar } from "@/hooks/dashboard/useUploadAvatar";
+import { useTranslations } from "next-intl";
 import { ChangeEvent, useRef, useState } from "react";
 import { FaCamera } from "react-icons/fa6";
 import styles from "./AvatarUploader.module.scss";
 
 export function AvatarUploader({ avatarUrl, username }: { avatarUrl?: string; username: string }) {
+  const t = useTranslations("Dashboard.avatar");
   const inputRef = useRef<HTMLInputElement>(null);
   const uploadAvatar = useUploadAvatar();
   const [pendingImageSrc, setPendingImageSrc] = useState<string | null>(null);
@@ -30,18 +32,6 @@ export function AvatarUploader({ avatarUrl, username }: { avatarUrl?: string; us
   }
 
   const openPicker = () => inputRef.current?.click();
-
-  const getUploadButtonText = () => {
-    if (avatarUrl) {
-      return "Змінити фото";
-    }
-
-    if (uploadAvatar.isPending) {
-      return "Завантаження...";
-    }
-
-    return "Завантажити фото";
-  };
 
   return (
     <div className={styles.wrapper}>
@@ -67,15 +57,15 @@ export function AvatarUploader({ avatarUrl, username }: { avatarUrl?: string; us
       </button>
 
       <div className={styles.info}>
-        <p className={styles.name}>Фото профілю</p>
-        <p className={styles.hint}>Оберіть зображення — перед збереженням його можна обрізати.</p>
+        <p className={styles.name}>{t("title")}</p>
+        <p className={styles.hint}>{t("hint")}</p>
         <button
           type="button"
           className={styles.changeButton}
           onClick={openPicker}
           disabled={uploadAvatar.isPending}
         >
-          {getUploadButtonText()}
+          {uploadAvatar.isPending ? t("uploading") : avatarUrl ? t("change") : t("upload")}
         </button>
       </div>
 
