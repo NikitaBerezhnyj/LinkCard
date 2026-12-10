@@ -1,4 +1,5 @@
 import { serverApi } from "@/lib/serverApi";
+import { clearRefreshCookie } from "@/utils/cookies";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(
@@ -8,7 +9,11 @@ export async function POST(
   const { token } = await params;
   const body = await request.json();
 
-  const { data, status } = await serverApi.post(`/auth/password/reset/${token}`, body);
+  const { data, status, ok } = await serverApi.post(`/auth/password/reset/${token}`, body);
+
+  if (ok) {
+    await clearRefreshCookie();
+  }
 
   return NextResponse.json(data, { status });
 }

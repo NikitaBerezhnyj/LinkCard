@@ -101,6 +101,10 @@ public class AuthService(
         var result = await userManager.ResetPasswordAsync(user, decodedToken, request.NewPassword);
         if (!result.Succeeded)
             throw new ValidationException(result.Errors.Select(e => e.Description));
+
+        await dbContext.RefreshTokens
+            .Where(rt => rt.UserId == user.Id && rt.RevokedAt == null)
+            .ExecuteUpdateAsync(s => s.SetProperty(rt => rt.RevokedAt, DateTime.UtcNow));
     }
 
     public async Task LogoutAsync(string refreshToken)
