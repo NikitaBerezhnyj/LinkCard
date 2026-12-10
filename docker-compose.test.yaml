@@ -1,0 +1,30 @@
+# Regression stand: the production stack with throwaway data. Run it with `node e2e/run.mjs`.
+name: linkcard-test
+
+services:
+  caddy:
+    # Nothing is published: the tests run inside Caddy's network, so the site is http://localhost for them.
+    ports: !reset []
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://localhost/privacy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  server:
+    env_file: !override
+      - e2e/stand.env
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+
+  e2e:
+    build: ./e2e
+    network_mode: service:caddy
+    volumes:
+      - ./e2e/test-results:/e2e/test-results
+    depends_on:
+      caddy:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
