@@ -8,9 +8,9 @@
 }
 
 .header {
-  @include respond-to($breakpoint-sm) {
-    display: none;
-  }
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .hero,

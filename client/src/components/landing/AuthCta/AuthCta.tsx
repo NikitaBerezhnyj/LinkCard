@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@/components/ui/Button/Button";
+import { ButtonLink } from "@/components/ui/Button/ButtonLink";
 import { useCurrentUser } from "@/hooks/dashboard/useCurrentUser";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import styles from "./AuthCta.module.scss";
 
 interface AuthCtaProps {
@@ -16,31 +16,35 @@ const BUTTON_VARIANTS = {
 } as const;
 
 export function AuthCta({ variant = "hero" }: AuthCtaProps) {
+  const t = useTranslations("Landing.auth");
   const { data: user, isLoading } = useCurrentUser();
   const isAuthenticated = !isLoading && !!user;
   const buttons = BUTTON_VARIANTS[variant];
+  const size = variant === "header" ? "sm" : "md";
 
   if (isAuthenticated) {
     return (
       <div className={`${styles.wrapper} ${styles[variant]}`}>
-        <Link href="/dashboard">
-          <Button variant={buttons.primary}>Перейти в Dashboard</Button>
-        </Link>
-        <Link href={`/users/${user.username}`}>
-          <Button variant={buttons.secondary}>Моя картка</Button>
-        </Link>
+        <ButtonLink href="/dashboard" variant={buttons.primary} size={size}>
+          {t("goToDashboard")}
+        </ButtonLink>
+        {variant !== "header" && (
+          <ButtonLink href={`/users/${user.username}`} variant={buttons.secondary}>
+            {t("myCard")}
+          </ButtonLink>
+        )}
       </div>
     );
   }
 
   return (
     <div className={`${styles.wrapper} ${styles[variant]}`}>
-      <Link href="/register">
-        <Button variant={buttons.primary}>Створити картку</Button>
-      </Link>
-      <Link href="/login">
-        <Button variant={buttons.secondary}>Увійти</Button>
-      </Link>
+      <ButtonLink href="/register" variant={buttons.primary} size={size}>
+        {t("createCard")}
+      </ButtonLink>
+      <ButtonLink href="/login" variant={buttons.secondary} size={size}>
+        {t("login")}
+      </ButtonLink>
     </div>
   );
 }

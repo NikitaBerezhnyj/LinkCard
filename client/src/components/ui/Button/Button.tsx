@@ -1,15 +1,34 @@
 import { ButtonHTMLAttributes } from "react";
 import styles from "./Button.module.scss";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonStyleProps {
   variant?: "primary" | "ghost" | "invertedPrimary" | "invertedGhost";
+  size?: "md" | "sm";
   fullWidth?: boolean;
+  className?: string;
 }
 
-export function Button({ variant = "primary", fullWidth, className, ...rest }: ButtonProps) {
-  const classes = [styles.button, styles[variant], fullWidth ? styles.fullWidth : "", className]
+export function getButtonClassName({
+  variant = "primary",
+  size = "md",
+  fullWidth,
+  className
+}: ButtonStyleProps) {
+  return [
+    styles.button,
+    styles[variant],
+    size === "sm" ? styles.sm : "",
+    fullWidth ? styles.fullWidth : "",
+    className
+  ]
     .filter(Boolean)
     .join(" ");
+}
 
-  return <button className={classes} {...rest} />;
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, ButtonStyleProps {}
+
+export function Button({ variant, size, fullWidth, className, ...rest }: ButtonProps) {
+  return (
+    <button className={getButtonClassName({ variant, size, fullWidth, className })} {...rest} />
+  );
 }

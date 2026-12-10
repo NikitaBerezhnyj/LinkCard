@@ -15,4 +15,14 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 14px 24px;
+
+  @include respond-to($breakpoint-sm) {
+    padding: 14px 16px;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
