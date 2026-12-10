@@ -159,6 +159,11 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.KnownProxies.Clear();
 });
 
+// Requests per minute. The end-to-end stand raises them: all its tests share one address.
+var globalLimit = configuration.GetValue("RATE_LIMIT_GLOBAL", 120);
+var sensitiveLimit = configuration.GetValue("RATE_LIMIT_SENSITIVE", 5);
+var uploadLimit = configuration.GetValue("RATE_LIMIT_UPLOAD", 10);
+
 builder.Services.AddRateLimiter(options =>
 {
     options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
@@ -166,7 +171,7 @@ builder.Services.AddRateLimiter(options =>
             partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             factory: _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = 120,
+                PermitLimit = globalLimit,
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0
             }));
@@ -176,7 +181,7 @@ builder.Services.AddRateLimiter(options =>
             partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             factory: _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = 5,
+                PermitLimit = sensitiveLimit,
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0
             }));
@@ -188,7 +193,7 @@ builder.Services.AddRateLimiter(options =>
                 ?? "unknown",
             factory: _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = 10,
+                PermitLimit = uploadLimit,
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0
             }));
