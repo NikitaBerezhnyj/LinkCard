@@ -21,7 +21,12 @@
     "passwordDigit": "Додайте цифру",
     "passwordSymbol": "Додайте спеціальний символ, наприклад ! або #",
     "usernameChars": "Лише латинські літери, цифри, крапка, дефіс і підкреслення",
-    "usernameReserved": "Це ім'я зарезервоване"
+    "usernameReserved": "Це ім'я зарезервоване",
+    "linkTitleRequired": "Введіть назву",
+    "linkTitleMax": "Максимум 100 символів",
+    "linkUrlRequired": "Введіть посилання",
+    "linkUrlInvalid": "Введіть адресу сайту, email або номер телефону",
+    "linkUrlMax": "Посилання задовге"
   },
   "Errors": {
     "InvalidCredentials": "Невірний email або пароль",

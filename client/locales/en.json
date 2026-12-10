@@ -21,7 +21,12 @@
     "passwordDigit": "Add a digit",
     "passwordSymbol": "Add a symbol, for example ! or #",
     "usernameChars": "Only Latin letters, digits, dot, hyphen and underscore",
-    "usernameReserved": "This username is reserved"
+    "usernameReserved": "This username is reserved",
+    "linkTitleRequired": "Enter a title",
+    "linkTitleMax": "Maximum 100 characters",
+    "linkUrlRequired": "Enter a link",
+    "linkUrlInvalid": "Enter a web address, email or phone number",
+    "linkUrlMax": "The link is too long"
   },
   "Errors": {
     "InvalidCredentials": "Wrong email or password",

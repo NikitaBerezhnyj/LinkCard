@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button/Button";
 import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
 import { MAX_LINKS } from "@/constants/constants";
 import { useUpdateLinks } from "@/hooks/dashboard/useUpdateLinks";
+import { linkSchema } from "@/schemas/linkSchema";
 import { IEditableLink } from "@/types/links";
 import { IUser } from "@/types/user";
 import { normalizeLinkUrl } from "@/utils/linkNormalize";
@@ -24,11 +25,7 @@ import { LinkRow } from "./LinkRow";
 import styles from "./LinksSection.module.scss";
 
 function toSnapshot(items: { title: string; url: string }[]) {
-  return JSON.stringify(
-    items
-      .filter(item => item.title.trim() && item.url.trim())
-      .map(item => [item.title.trim(), normalizeLinkUrl(item.url.trim())])
-  );
+  return JSON.stringify(items.map(item => [item.title.trim(), normalizeLinkUrl(item.url.trim())]));
 }
 
 export function LinksSection({ user }: { user: IUser }) {
@@ -37,6 +34,7 @@ export function LinksSection({ user }: { user: IUser }) {
   const [links, setLinks] = useState<IEditableLink[]>(() => toEditableLinks(user.links));
   const [savedSnapshot, setSavedSnapshot] = useState(() => toSnapshot(toEditableLinks(user.links)));
   const updateLinks = useUpdateLinks();
+  const [showErrors, setShowErrors] = useState(false);
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
@@ -64,19 +62,23 @@ export function LinksSection({ user }: { user: IUser }) {
   }
 
   function handleSave() {
-    const payload = links
-      .filter(link => link.title.trim() && link.url.trim())
-      .map(link => ({
-        id: link.id,
-        title: link.title.trim(),
-        url: normalizeLinkUrl(link.url.trim())
-      }));
+    const payload = [];
+
+    for (const link of links) {
+      const result = linkSchema.safeParse(link);
+      if (!result.success) {
+        setShowErrors(true);
+        return;
+      }
+      payload.push({ id: link.id, ...result.data });
+    }
 
     updateLinks.mutate(payload, {
       onSuccess: updatedUser => {
         const next = toEditableLinks(updatedUser.links);
         setLinks(next);
         setSavedSnapshot(toSnapshot(next));
+        setShowErrors(false);
       }
     });
   }
@@ -108,6 +110,7 @@ export function LinksSection({ user }: { user: IUser }) {
                     key={link.key}
                     dragId={link.key}
                     link={link}
+                    showErrors={showErrors}
                     onChange={patch => handleChange(link.key, patch)}
                     onRemove={() => handleRemove(link.key)}
                   />

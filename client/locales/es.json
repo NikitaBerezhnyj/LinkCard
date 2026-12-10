@@ -21,7 +21,12 @@
     "passwordDigit": "Añade un número",
     "passwordSymbol": "Añade un símbolo, por ejemplo ! o #",
     "usernameChars": "Solo letras latinas, números, punto, guion y guion bajo",
-    "usernameReserved": "Este nombre de usuario está reservado"
+    "usernameReserved": "Este nombre de usuario está reservado",
+    "linkTitleRequired": "Escribe un título",
+    "linkTitleMax": "Máximo 100 caracteres",
+    "linkUrlRequired": "Escribe un enlace",
+    "linkUrlInvalid": "Escribe una dirección web, un correo o un teléfono",
+    "linkUrlMax": "El enlace es demasiado largo"
   },
   "Errors": {
     "InvalidCredentials": "Correo o contraseña incorrectos",
