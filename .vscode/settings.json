@@ -1,0 +1,25 @@
+{
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit",
+        "source.sortMembers": "explicit"
+    },
+    "cSpell.words": [
+        "ASPNETCORE",
+        "devnotes",
+        "healthcheck",
+        "Hmac",
+        "Hsts",
+        "linkcard",
+        "Mapster",
+        "Npgsql",
+        "pgadmin",
+        "piazzolla",
+        "qrcode",
+        "rrggbb",
+        "rrggbbaa",
+        "turbopack",
+        "WATCHPACK",
+        "youtu"
+    ]
+}

@@ -36,10 +36,11 @@ coverage/
 
 # IDE and editor settings
 .vs/
-.vscode/
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+.devnotes/
 
 # OS
 .DS_Store
