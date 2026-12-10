@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { IUserStyles } from "@/types/styles";
+import { buildCardStyle } from "./buildCardStyle";
+
+const base: IUserStyles = {
+  font: "serif",
+  accentColor: "#000000",
+  background: { type: "color", color: "#f6f1e6" }
+};
+
+describe("buildCardStyle", () => {
+  it("uses the background color", () => {
+    expect(buildCardStyle(base)).toMatchObject({
+      "--card-font-family": "serif",
+      "--card-accent-contrast": "#ffffff",
+      "--page-bg-color": "#f6f1e6",
+      "--page-bg-image": "none"
+    });
+  });
+
+  it("builds a gradient around its color", () => {
+    const style = buildCardStyle({
+      ...base,
+      background: { type: "gradient", gradientColor: "#000000" }
+    });
+
+    expect(style).toMatchObject({
+      "--page-bg-image": "linear-gradient(135deg, #8c8c8c, #000000)"
+    });
+  });
+
+  it("shows the uploaded image", () => {
+    const style = buildCardStyle({
+      ...base,
+      background: { type: "image", image: "https://example.com/a.png" }
+    });
+
+    expect(style).toMatchObject({ "--page-bg-image": "url(https://example.com/a.png)" });
+  });
+
+  it("has defaults for a card without styles", () => {
+    expect(buildCardStyle(null)).toMatchObject({ "--card-accent-color": "#2c5f4a" });
+  });
+});
