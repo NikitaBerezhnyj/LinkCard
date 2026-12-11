@@ -1,6 +1,6 @@
 import { CARD_THEMES } from "@/constants/cardThemes";
 import { expect, it } from "vitest";
-import { blendsIntoCard } from "./color";
+import { blendsIntoCard, contrastRatio, fixAccent } from "./color";
 import { buildPalettes } from "./palette";
 
 const digits = "0369cf";
@@ -20,4 +20,12 @@ it("does not warn about a ready theme", () => {
   const blended = CARD_THEMES.filter(theme => blendsIntoCard(theme.accentColor, theme.cardColor));
 
   expect(blended).toEqual([]);
+});
+
+it("fixes any blending button color to a visible one", () => {
+  const stillWeak = colors.flatMap(card =>
+    colors.filter(accent => contrastRatio(fixAccent(accent, card), card) < 3)
+  );
+
+  expect(stillWeak).toEqual([]);
 });

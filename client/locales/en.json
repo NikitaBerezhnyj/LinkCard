@@ -236,7 +236,9 @@
         "unbounded": "bold"
       },
       "cardColor": "Card color",
-      "badColor": "Check the color codes"
+      "badColor": "Check the color codes",
+      "blends": "Buttons blend into the card",
+      "fix": "Fix"
     },
     "background": {
       "type": "Background type",

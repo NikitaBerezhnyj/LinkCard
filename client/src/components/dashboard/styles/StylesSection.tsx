@@ -10,7 +10,7 @@ import { useUploadBackground } from "@/hooks/dashboard/useUploadBackground";
 import { keepIfChanged, setBackgroundImage, useDraftStore } from "@/stores/draftStore";
 import { IBackground, IUserStyles } from "@/types/styles";
 import { IUser } from "@/types/user";
-import { isValidHex } from "@/utils/color";
+import { blendsIntoCard, fixAccent, isValidHex } from "@/utils/color";
 import { getObjectDiff } from "@/utils/diff";
 import { useTranslations } from "next-intl";
 import { BackgroundControls } from "./controls/BackgroundControls";
@@ -80,6 +80,24 @@ export function StylesSection({ user }: { user: IUser }) {
       hint={hint}
       footer={
         <>
+          {!hasBadColor && blendsIntoCard(current.accentColor, current.cardColor) && (
+            <div className={styles.warning} role="status">
+              <span>{t("blends")}</span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() =>
+                  update({
+                    ...current,
+                    accentColor: fixAccent(current.accentColor, current.cardColor)
+                  })
+                }
+              >
+                {t("fix")}
+              </Button>
+            </div>
+          )}
           <Button type="button" variant="ghost" onClick={handleCancel} disabled={!isDirty}>
             {t("cancel")}
           </Button>

@@ -7,6 +7,14 @@
   min-width: 0;
 }
 
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: $color-action-deep;
+}
+
 .field {
   min-width: 0;
   border: 0;

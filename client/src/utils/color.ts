@@ -83,3 +83,12 @@ export function hslToHex(hue: number, saturation: number, lightness: number): st
 export function blendsIntoCard(accent: string, card: string): boolean {
   return contrastRatio(accent, card) < 1.5;
 }
+
+export function fixAccent(accent: string, card: string): string {
+  const direction = textColorOn(card) === "#000000" ? -1 : 1;
+  let fixed = accent;
+  for (let step = 5; step <= 100 && contrastRatio(fixed, card) < 3; step += 5) {
+    fixed = shade(accent, direction * step);
+  }
+  return fixed;
+}

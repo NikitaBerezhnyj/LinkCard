@@ -236,7 +236,9 @@
         "unbounded": "audacieux"
       },
       "cardColor": "Couleur de la carte",
-      "badColor": "Vérifiez les codes couleur"
+      "badColor": "Vérifiez les codes couleur",
+      "blends": "Les boutons se fondent dans la carte",
+      "fix": "Corriger"
     },
     "background": {
       "type": "Type d'arrière-plan",

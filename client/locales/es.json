@@ -236,7 +236,9 @@
         "unbounded": "atrevido"
       },
       "cardColor": "Color de la tarjeta",
-      "badColor": "Revisa los códigos de color"
+      "badColor": "Revisa los códigos de color",
+      "blends": "Los botones se confunden con la tarjeta",
+      "fix": "Corregir"
     },
     "background": {
       "type": "Tipo de fondo",
