@@ -4,10 +4,11 @@ The owner can make a card look like their own. Text stays readable whatever they
 
 ## Editor
 
-1. **Themes:** ready combinations; one tap gives a finished card. A theme fills in the fields below and sets the layout. The colors are client data; the server stores only the layout id. The editor has no separate layout control, and changing a color or the font keeps the layout.
-2. **Own colors:** background (color, gradient or image), card color, button color, font.
-3. **Palette from one color:** folded away until opened. The owner picks a color and gets about four ready palettes shown as small card swatches. Tapping one fills in the colors. The palettes use color harmony rules (monochrome, complementary, triad), but the editor does not name them.
-4. **Warning:** appears next to "Save" only when there is a problem, with a "Fix" button. Saving stays possible.
+1. **Helpers:** "Themes" and "Palettes from one color", folded away; opening one closes the other. They only fill in the fields below, so everything they set can also be set by hand.
+2. **Themes:** ready combinations of shape, font and colors; one tap gives a finished card.
+3. **Palette from one color:** the owner picks a color and gets about four ready palettes shown as small card swatches. Tapping one fills in the colors. The palettes use color harmony rules (monochrome, complementary, triad), but the editor does not name them.
+4. **Own settings:** card shape (six, drawn in the owner's colors), font, card color, button color, background (color, gradient or image). The shape is one setting; its corners, frame, photo and link style are not set separately.
+5. **Warning:** appears next to "Save" only when there is a problem, with a "Fix" button. Saving stays possible.
 
 ## What the editor checks
 
@@ -25,7 +26,7 @@ The owner can make a card look like their own. Text stays readable whatever they
 | `accentColor`           | unchanged, used as the color of the name cell and the buttons                            |
 | `background.*`          | unchanged                                                                                |
 | `cardColor`             | new: the color of the card surface; without it a dark card is impossible                 |
-| `layout`                | new: the id of the theme whose shape the card has; `draft` by default                    |
+| `layout`                | new: the card shape; `draft` by default                                                  |
 | `displayName` (on user) | new, optional, up to 64 characters                                                       |
 
 There are no real users, so old values are replaced with the defaults. A second migration fills `layout` from the font.
@@ -43,7 +44,7 @@ There are no real users, so old values are replaced with the defaults. A second 
 
 `draft` is the default. The four fonts are Fira Sans Condensed, Piazzolla, Shantell Sans and Unbounded; they replace the six in `constants/cardFonts.ts`.
 
-Each theme has its own layout. The font changes only the typeface.
+There are six shapes, one for each theme. The font changes only the typeface.
 
 | Layout     | Treatment                                                                          |
 | ---------- | ---------------------------------------------------------------------------------- |
@@ -60,4 +61,4 @@ Reference render: `.impeccable/mocks/themes.html`.
 
 ## Left out
 
-Free text color, separate button text color, custom gradients with several stops, video, stickers, a layout control separate from the themes, custom CSS. Add one only when users ask for it.
+Free text color, separate button text color, custom gradients with several stops, video, stickers, separate controls for corners, frames, photo shape or link style, custom CSS. Add one only when users ask for it.
