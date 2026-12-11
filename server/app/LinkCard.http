@@ -169,30 +169,6 @@ Authorization: Bearer {{accessToken}}
   }
 }
 
-### Upload avatar
-PUT {{apiUrl}}/users/me/avatar
-Authorization: Bearer {{accessToken}}
-Content-Type: multipart/form-data; boundary=boundary
-
---boundary
-Content-Disposition: form-data; name="file"; filename="avatar.jpg"
-Content-Type: image/jpeg
-
-< ../../client/public/images/avatar.jpg
---boundary--
-
-### Upload background
-PUT {{apiUrl}}/users/me/background
-Authorization: Bearer {{accessToken}}
-Content-Type: multipart/form-data; boundary=boundary
-
---boundary
-Content-Disposition: form-data; name="file"; filename="background.jpg"
-Content-Type: image/jpeg
-
-< ../../client/public/images/avatar.jpg
---boundary--
-
 ### Delete current user
 DELETE {{apiUrl}}/users/me
 Authorization: Bearer {{accessToken}}
