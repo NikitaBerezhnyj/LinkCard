@@ -78,6 +78,14 @@ public class ValidatorTests
         Assert.Equal(valid, IsValid(new() { Styles = new() { Font = font } }));
 
     [Theory]
+    [InlineData("draft", true)]
+    [InlineData("neon", true)]
+    [InlineData("grunge", false)]
+    [InlineData("", false)]
+    public void Only_card_layouts_are_accepted(string layout, bool valid) =>
+        Assert.Equal(valid, IsValid(new() { Styles = new() { Layout = layout } }));
+
+    [Theory]
     [InlineData(64, true)]
     [InlineData(65, false)]
     public void Display_name_is_limited(int length, bool valid) =>

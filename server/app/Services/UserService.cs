@@ -184,6 +184,7 @@ public class UserService(
 
     private static void ApplyStylesUpdate(UserStyles target, UpdateStylesRequest update)
     {
+        if (update.Layout is { } layout) target.Layout = layout;
         if (update.Font is { } font) target.Font = font;
         if (update.AccentColor is { } accentColor) target.AccentColor = accentColor;
         if (update.CardColor is { } cardColor) target.CardColor = cardColor;

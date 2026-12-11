@@ -95,12 +95,13 @@ public class UserTests(ApiFactory api) : IntegrationTest(api)
 
         await UpdateAsync(account, new
         {
-            styles = new { accentColor = "#112233", cardColor = "#17141f", background = new { type = "gradient", gradientColor = "#445566" } }
+            styles = new { layout = "neon", accentColor = "#112233", cardColor = "#17141f", background = new { type = "gradient", gradientColor = "#445566" } }
         });
 
         var styles = (await ReadAsync(await Client.GetAsync("/users/alice"))).GetProperty("styles");
         Assert.Equal("#112233", styles.GetProperty("accentColor").GetString());
         Assert.Equal("#17141f", styles.GetProperty("cardColor").GetString());
+        Assert.Equal("neon", styles.GetProperty("layout").GetString());
         Assert.Equal("fira", styles.GetProperty("font").GetString());
         var background = styles.GetProperty("background");
         Assert.Equal("Gradient", background.GetProperty("type").GetString(), ignoreCase: true);

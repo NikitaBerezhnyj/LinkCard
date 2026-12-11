@@ -8,8 +8,15 @@ public class UpdateStylesRequestValidator : AbstractValidator<UpdateStylesReques
 {
     private static readonly string[] Fonts = ["fira", "piazzolla", "shantell", "unbounded"];
 
+    private static readonly string[] Layouts = ["draft", "office", "comic", "party", "midnight", "neon"];
+
     public UpdateStylesRequestValidator()
     {
+        When(x => x.Layout is not null, () =>
+            RuleFor(x => x.Layout!)
+                .Must(layout => Layouts.Contains(layout))
+                .WithMessage($"Layout must be one of: {string.Join(", ", Layouts)}."));
+
         When(x => x.Font is not null, () =>
             RuleFor(x => x.Font!)
                 .Must(font => Fonts.Contains(font))

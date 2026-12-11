@@ -34,6 +34,7 @@ public class ApplicationUser : IdentityUser<Guid>
 
 public class UserStyles
 {
+    public string Layout { get; set; } = "draft";
     public string Font { get; set; } = "fira";
     public string AccentColor { get; set; } = "#12211c";
     public string CardColor { get; set; } = "#ffffff";

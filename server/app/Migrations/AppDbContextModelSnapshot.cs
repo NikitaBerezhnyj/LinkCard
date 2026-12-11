@@ -330,6 +330,9 @@ namespace LinkCard.Migrations
                             b1.Property<string>("Font")
                                 .IsRequired();
 
+                            b1.Property<string>("Layout")
+                                .IsRequired();
+
                             b1.HasKey("ApplicationUserId");
 
                             b1.ToTable("AspNetUsers");
