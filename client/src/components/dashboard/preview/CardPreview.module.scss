@@ -2,12 +2,19 @@
 
 .dialog {
   padding: 0;
+}
+
+.preview {
   height: min(720px, calc(100% - 32px));
 
   &[open] {
     display: flex;
     flex-direction: column;
   }
+}
+
+.qr {
+  padding: 24px;
 }
 
 .bar {

@@ -63,7 +63,7 @@ Tokens in `styles/` are split in two: app tokens (fixed) and card variables (`--
 - Phone: bottom tab bar, with the preview one tap away.
 - The preview is the real `PublicCard` and shows unsaved changes.
 - Unsaved drafts live in a store, so switching sections loses nothing; only closing the tab warns.
-- "Copy link" and "Show my QR" are reachable from every section. "Show my QR" opens the card already flipped.
+- "Copy link" and "Show my QR" are reachable from every section. "Show my QR" opens a window with the QR code alone.
 
 ### Public card
 

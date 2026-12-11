@@ -20,18 +20,11 @@ interface PublicCardProps {
   cardUrl: string;
   header?: ReactNode;
   heading?: "h1" | "h2";
-  defaultFlipped?: boolean;
 }
 
-export function PublicCard({
-  user,
-  cardUrl,
-  header,
-  heading: Heading = "h2",
-  defaultFlipped = false
-}: PublicCardProps) {
+export function PublicCard({ user, cardUrl, header, heading: Heading = "h2" }: PublicCardProps) {
   const t = useTranslations("Card");
-  const [isFlipped, setIsFlipped] = useState(defaultFlipped);
+  const [isFlipped, setIsFlipped] = useState(false);
   const showQrButton = useRef<HTMLButtonElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
   const name = getCardName(user);

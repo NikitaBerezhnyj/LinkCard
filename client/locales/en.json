@@ -169,7 +169,8 @@
       "My little corner",
       "All my links",
       "The good stuff"
-    ]
+    ],
+    "qrAria": "QR code of the card"
   },
   "Dashboard": {
     "preview": {

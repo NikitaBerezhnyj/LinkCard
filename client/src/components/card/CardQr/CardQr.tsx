@@ -17,7 +17,14 @@ export function CardQr({ value }: { value: string }) {
   return (
     <div className={styles.wrapper}>
       <div className={styles.frame}>
-        <QRCodeSVG value={value} size={176} bgColor="#ffffff" fgColor="#22201b" level="M" />
+        <QRCodeSVG
+          aria-label={t("qrAria")}
+          value={value}
+          size={176}
+          bgColor="#ffffff"
+          fgColor="#22201b"
+          level="M"
+        />
       </div>
       <p className={styles.caption}>{caption}</p>
     </div>

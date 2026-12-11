@@ -1,6 +1,10 @@
 "use client";
 
-import { CardPreview, CardPreviewDialog } from "@/components/dashboard/preview/CardPreview";
+import {
+  CardPreview,
+  CardPreviewDialog,
+  QrDialog
+} from "@/components/dashboard/preview/CardPreview";
 import { DashboardNav } from "@/components/dashboard/nav/DashboardNav";
 import { ShareLink } from "@/components/dashboard/share/ShareLink";
 import { AppHeader } from "@/components/ui/AppHeader/AppHeader";
@@ -70,9 +74,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <CardPreview user={user} />
         </aside>
       </main>
-      {dialog && (
-        <CardPreviewDialog user={user} flipped={dialog === "qr"} onClose={() => setDialog(null)} />
-      )}
+      {dialog === "preview" && <CardPreviewDialog user={user} onClose={() => setDialog(null)} />}
+      {dialog === "qr" && <QrDialog user={user} onClose={() => setDialog(null)} />}
     </div>
   );
 }

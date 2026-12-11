@@ -66,7 +66,7 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
 
   await page.getByRole("button", { name: "Show my QR" }).click();
   await expect(
-    page.getByRole("dialog").getByRole("button", { name: "Back to card" })
+    page.getByRole("dialog").getByRole("img", { name: "QR code of the card" })
   ).toBeVisible();
   await page.getByRole("button", { name: "Close" }).click();
 
