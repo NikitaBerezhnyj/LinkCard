@@ -34,6 +34,7 @@ export interface IUpdateLinkPayload {
 export interface IUpdateUserPayload {
   username?: string;
   email?: string;
+  locale?: string;
   bio?: string;
   displayName?: string;
   links?: IUpdateLinkPayload[];
