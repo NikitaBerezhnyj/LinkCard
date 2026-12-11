@@ -1,6 +1,15 @@
 @use "../../../styles/variables" as *;
 
-.select {
+.trigger,
+.option {
+  font-family: var(--font-fira);
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-ink-soft;
+  cursor: pointer;
+}
+
+.trigger {
   flex-shrink: 0;
   height: 44px;
   padding: 0 30px 0 14px;
@@ -9,18 +18,9 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23706a5c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 11px center;
-  color: $color-ink-soft;
-  font-family: var(--font-fira);
-  font-size: 13px;
-  font-weight: 600;
-  appearance: none;
-  cursor: pointer;
-  transition:
-    border-color 0.15s,
-    color 0.15s;
+  transition: color 0.15s;
 
   &:hover:not(:disabled) {
-    border-color: $color-ink;
     color: $color-ink;
   }
 
@@ -35,55 +35,43 @@
   }
 }
 
-@supports (appearance: base-select) {
-  .select,
-  .select::picker(select) {
-    appearance: base-select;
+.menu {
+  padding: 4px;
+  border: 1px solid $color-ink;
+  background: $color-sheet;
+
+  &:popover-open {
+    display: grid;
   }
 
-  .select {
-    align-items: center;
-    border-radius: 0;
-  }
-
-  .select::picker-icon {
-    display: none;
-  }
-
-  .select::picker(select) {
+  @supports (position-area: block-end) {
+    inset: auto;
+    margin: 4px 0;
     min-width: anchor-size(width);
-    margin-block: 4px;
-    padding: 4px;
-    border: 1px solid $color-ink;
-    background: $color-sheet;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+  }
+}
+
+.option {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+
+  &:hover,
+  &:focus-visible {
+    background: $color-tint;
+    color: $color-ink;
   }
 
-  .select option {
-    justify-content: center;
-    min-height: 36px;
-    padding: 0 12px;
-    color: $color-ink-soft;
-    border-radius: 0;
-    cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid $color-ink;
+    outline-offset: -2px;
+  }
 
-    &::checkmark {
-      display: none;
-    }
-
-    &:hover,
-    &:focus-visible {
-      background: $color-tint;
-      color: $color-ink;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $color-ink;
-      outline-offset: -2px;
-    }
-
-    &:checked {
-      background: $color-ink;
-      color: $color-sheet;
-    }
+  &[aria-current] {
+    background: $color-ink;
+    color: $color-sheet;
   }
 }
