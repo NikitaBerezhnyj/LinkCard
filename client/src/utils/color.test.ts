@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { isLightColor, shade } from "./color";
+import { contrastRatio, shade, textColorOn } from "./color";
 
 it.each([
   ["#000000", 50, "#808080"],
@@ -14,10 +14,25 @@ it("falls back to the default accent for an invalid color", () => {
 });
 
 it.each([
-  ["#ffffff", true],
-  ["#f6f1e6", true],
-  ["#000000", false],
-  ["#2c5f4a", false]
-])("knows whether %s is light", (color, light) => {
-  expect(isLightColor(color)).toBe(light);
+  ["#ffffff", "#000000"],
+  ["#f6f1e6", "#000000"],
+  ["#ff0000", "#000000"],
+  ["#2c5f4a", "#ffffff"],
+  ["#000000", "#ffffff"]
+])("writes on %s in %s", (surface, text) => {
+  expect(textColorOn(surface)).toBe(text);
+});
+
+it("keeps text readable on any solid color", () => {
+  const digits = "0123456789abcdef";
+  let worst = Infinity;
+
+  for (const r of digits)
+    for (const g of digits)
+      for (const b of digits) {
+        const surface = `#${r}${g}${b}`;
+        worst = Math.min(worst, contrastRatio(surface, textColorOn(surface)));
+      }
+
+  expect(worst).toBeGreaterThanOrEqual(4.5);
 });
