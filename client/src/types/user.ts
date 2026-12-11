@@ -15,6 +15,7 @@ export interface IUser {
   bio?: string;
   createdAt: string;
   links: IUserLink[];
+  displayName?: string;
   styles: IUserStyles;
 }
 

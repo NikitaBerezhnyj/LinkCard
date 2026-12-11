@@ -1,18 +1,16 @@
-import { DEFAULT_CARD_FONT } from "@/constants/cardFonts";
+import { getCardFont } from "@/constants/cardFonts";
 import { IUserStyles } from "@/types/styles";
 import { isLightColor, shade } from "@/utils/color";
 import { CSSProperties } from "react";
 
-const DEFAULT_FONT = DEFAULT_CARD_FONT;
-const DEFAULT_ACCENT = "#2c5f4a";
+const DEFAULT_ACCENT = "#12211c";
 
 export function buildCardStyle(styles: IUserStyles | undefined | null): CSSProperties {
-  const font = styles?.font ?? DEFAULT_FONT;
   const accentColor = styles?.accentColor ?? DEFAULT_ACCENT;
   const background = styles?.background ?? { type: "color" as const };
 
   const vars: Record<string, string> = {
-    "--card-font-family": font,
+    "--card-font-family": getCardFont(styles?.font).family,
     "--card-accent-color": accentColor,
     "--card-accent-contrast": isLightColor(accentColor) ? "#1a1a1a" : "#ffffff",
     "--page-bg-color": accentColor,

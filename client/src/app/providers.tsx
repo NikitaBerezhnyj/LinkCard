@@ -12,7 +12,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         position="bottom-right"
         toastOptions={{
           style: {
-            fontFamily: "var(--font-manrope)",
+            fontFamily: "var(--font-fira)",
             background: "#ffffff",
             border: "1px solid #e4dcc9",
             color: "#22201b"

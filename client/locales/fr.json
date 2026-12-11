@@ -221,12 +221,10 @@
       "cancel": "Annuler",
       "save": "Enregistrer le style",
       "fonts": {
-        "manrope": "moderne",
+        "fira": "technique",
         "piazzolla": "élégant",
-        "jetbrains": "technique",
-        "unbounded": "audacieux",
-        "caveat": "manuscrit",
-        "rubik": "convivial"
+        "shantell": "ludique",
+        "unbounded": "audacieux"
       }
     },
     "background": {

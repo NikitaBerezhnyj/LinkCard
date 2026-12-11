@@ -10,7 +10,7 @@ it.each([
 });
 
 it("falls back to the default accent for an invalid color", () => {
-  expect(shade("tomato", 0)).toBe("#2c5f4a");
+  expect(shade("tomato", 0)).toBe("#12211c");
 });
 
 it.each([

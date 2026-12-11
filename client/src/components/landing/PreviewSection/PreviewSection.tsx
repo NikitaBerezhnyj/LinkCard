@@ -5,11 +5,12 @@ import { getTranslations } from "next-intl/server";
 import styles from "./PreviewSection.module.scss";
 
 const demoStyles: IUserStyles = {
-  font: "var(--font-manrope)",
-  accentColor: "#2c5f4a",
+  font: "fira",
+  accentColor: "#12211c",
+  cardColor: "#ffffff",
   background: {
     type: "color",
-    color: "#f6f1e6"
+    color: "#bfd8cc"
   }
 };
 

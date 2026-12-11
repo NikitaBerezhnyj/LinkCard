@@ -3,15 +3,16 @@ import { IUserStyles } from "@/types/styles";
 import { buildCardStyle } from "./buildCardStyle";
 
 const base: IUserStyles = {
-  font: "serif",
+  font: "piazzolla",
   accentColor: "#000000",
+  cardColor: "#ffffff",
   background: { type: "color", color: "#f6f1e6" }
 };
 
 describe("buildCardStyle", () => {
   it("uses the background color", () => {
     expect(buildCardStyle(base)).toMatchObject({
-      "--card-font-family": "serif",
+      "--card-font-family": "var(--font-piazzolla), serif",
       "--card-accent-contrast": "#ffffff",
       "--page-bg-color": "#f6f1e6",
       "--page-bg-image": "none"
@@ -39,6 +40,9 @@ describe("buildCardStyle", () => {
   });
 
   it("has defaults for a card without styles", () => {
-    expect(buildCardStyle(null)).toMatchObject({ "--card-accent-color": "#2c5f4a" });
+    expect(buildCardStyle(null)).toMatchObject({
+      "--card-accent-color": "#12211c",
+      "--card-font-family": "var(--font-fira), sans-serif"
+    });
   });
 });

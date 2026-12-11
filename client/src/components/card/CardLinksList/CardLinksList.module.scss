@@ -17,7 +17,7 @@
   border-radius: 8px;
   color: var(--card-accent-contrast, #{$color-sheet});
   background: var(--card-accent-color, #{$color-ink});
-  font-family: var(--card-font-family, var(--font-manrope));
+  font-family: var(--card-font-family, var(--font-fira));
   transition: filter 0.15s ease;
 
   &:hover {

@@ -2,15 +2,7 @@ import "@/styles/globals.scss";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import {
-  Caveat,
-  Fira_Sans_Condensed,
-  JetBrains_Mono,
-  Manrope,
-  Piazzolla,
-  Rubik,
-  Unbounded
-} from "next/font/google";
+import { Fira_Sans_Condensed, Piazzolla, Shantell_Sans, Unbounded } from "next/font/google";
 import { Providers } from "./providers";
 
 const fira = Fira_Sans_Condensed({
@@ -26,33 +18,15 @@ const piazzolla = Piazzolla({
   display: "swap"
 });
 
-const manrope = Manrope({
+const shantell = Shantell_Sans({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  variable: "--font-manrope",
-  display: "swap"
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-shantell",
   display: "swap"
 });
 
 const unbounded = Unbounded({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   variable: "--font-unbounded",
-  display: "swap"
-});
-
-const caveat = Caveat({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  variable: "--font-caveat",
-  display: "swap"
-});
-
-const rubik = Rubik({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  variable: "--font-rubik",
   display: "swap"
 });
 
@@ -67,12 +41,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const fontVariables = [
   piazzolla.variable,
-  manrope.variable,
   fira.variable,
-  jetbrainsMono.variable,
-  unbounded.variable,
-  caveat.variable,
-  rubik.variable
+  shantell.variable,
+  unbounded.variable
 ].join(" ");
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

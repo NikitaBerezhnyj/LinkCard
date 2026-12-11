@@ -1,3 +1,5 @@
+import { ICardFont } from "@/constants/cardFonts";
+
 export type IBackgroundType = "color" | "gradient" | "image";
 
 export interface IBackground {
@@ -8,7 +10,8 @@ export interface IBackground {
 }
 
 export interface IUserStyles {
-  font: string;
+  font: ICardFont;
   accentColor: string;
+  cardColor: string;
   background: IBackground;
 }

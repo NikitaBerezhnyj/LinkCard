@@ -222,12 +222,10 @@
       "cancel": "Скасувати",
       "save": "Зберегти стилі",
       "fonts": {
-        "manrope": "сучасний",
+        "fira": "технічний",
         "piazzolla": "елегантний",
-        "jetbrains": "технічний",
-        "unbounded": "сміливий",
-        "caveat": "рукописний",
-        "rubik": "дружній"
+        "shantell": "жартівливий",
+        "unbounded": "сміливий"
       }
     },
     "background": {

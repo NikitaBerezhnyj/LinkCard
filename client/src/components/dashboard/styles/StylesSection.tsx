@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/Button/Button";
 import { ColorField } from "@/components/ui/ColorField/ColorField";
 import { Panel } from "@/components/ui/Panel/Panel";
-import { CARD_FONT_OPTIONS } from "@/constants/cardFonts";
+import { CARD_FONT_OPTIONS, getCardFont, ICardFont } from "@/constants/cardFonts";
 import { ACCENT_COLOR_PRESETS } from "@/constants/colorPresets";
 import { useUpdateStyles } from "@/hooks/dashboard/useUpdateStyles";
 import { useUploadBackground } from "@/hooks/dashboard/useUploadBackground";
@@ -29,7 +29,7 @@ export function StylesSection({ user }: { user: IUser }) {
   const updateStyles = useUpdateStyles();
   const uploadBackground = useUploadBackground();
 
-  function updateFont(font: string) {
+  function updateFont(font: ICardFont) {
     setDraft(prev => ({ ...prev, font }));
   }
 
@@ -77,7 +77,6 @@ export function StylesSection({ user }: { user: IUser }) {
     setDraft(saved);
   }
 
-  const selectedFont = CARD_FONT_OPTIONS.find(option => option.value === draft.font);
   const isDirty = pendingImage !== null || JSON.stringify(draft) !== JSON.stringify(user.styles);
   const isSaving = updateStyles.isPending || uploadBackground.isPending;
 
@@ -112,15 +111,11 @@ export function StylesSection({ user }: { user: IUser }) {
               id="card-font"
               className={styles.select}
               value={draft.font}
-              onChange={e => updateFont(e.target.value)}
-              style={{ fontFamily: selectedFont?.previewFamily }}
+              onChange={e => updateFont(e.target.value as ICardFont)}
+              style={{ fontFamily: getCardFont(draft.font).family }}
             >
               {CARD_FONT_OPTIONS.map(option => (
-                <option
-                  key={option.value}
-                  value={option.value}
-                  style={{ fontFamily: option.previewFamily }}
-                >
+                <option key={option.id} value={option.id} style={{ fontFamily: option.family }}>
                   {option.name} — {t(`fonts.${option.id}`)}
                 </option>
               ))}

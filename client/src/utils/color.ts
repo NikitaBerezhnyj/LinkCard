@@ -1,4 +1,4 @@
-const FALLBACK_COLOR = "#2c5f4a";
+const FALLBACK_COLOR = "#12211c";
 
 function hexToRgb(hex: string | undefined | null): [number, number, number] {
   const value = isValidHex(hex) ? hex! : FALLBACK_COLOR;

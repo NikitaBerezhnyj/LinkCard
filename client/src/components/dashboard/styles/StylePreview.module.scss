@@ -25,14 +25,14 @@
   border-radius: 16px;
   background-color: $color-sheet;
   color: $color-ink;
-  font-family: var(--card-font-family, var(--font-manrope));
+  font-family: var(--card-font-family, var(--font-fira));
   text-align: center;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
 }
 
 .avatar {
   --avatar-color: var(--card-accent-color);
-  --avatar-font: var(--card-font-family, var(--font-piazzolla));
+  --avatar-font: var(--card-font-family, var(--font-fira));
   --avatar-radius: 50%;
   width: 84px;
   height: 84px;
