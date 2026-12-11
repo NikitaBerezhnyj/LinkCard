@@ -2,7 +2,7 @@
   "Common": {
     "loading": "Chargement...",
     "saving": "Enregistrement...",
-    "unsaved": "Tu as des modifications non enregistrées",
+    "unsaved": "Vous avez des modifications non enregistrées",
     "language": "Langue",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
@@ -14,18 +14,18 @@
     "usernameMax": "Maximum 32 caractères",
     "emailInvalid": "E-mail invalide",
     "bioMax": "Maximum 280 caractères",
-    "passwordRequired": "Saisis ton mot de passe",
+    "passwordRequired": "Saisissez votre mot de passe",
     "passwordMin": "Minimum 8 caractères",
-    "passwordUpper": "Ajoute une lettre latine majuscule",
-    "passwordLower": "Ajoute une lettre latine minuscule",
-    "passwordDigit": "Ajoute un chiffre",
-    "passwordSymbol": "Ajoute un symbole, par exemple ! ou #",
+    "passwordUpper": "Ajoutez une lettre latine majuscule",
+    "passwordLower": "Ajoutez une lettre latine minuscule",
+    "passwordDigit": "Ajoutez un chiffre",
+    "passwordSymbol": "Ajoutez un symbole, par exemple ! ou #",
     "usernameChars": "Lettres latines, chiffres, point, tiret et tiret bas uniquement",
     "usernameReserved": "Ce nom d'utilisateur est réservé",
-    "linkTitleRequired": "Saisis un titre",
+    "linkTitleRequired": "Saisissez un titre",
     "linkTitleMax": "Maximum 100 caractères",
-    "linkUrlRequired": "Saisis un lien",
-    "linkUrlInvalid": "Saisis une adresse web, un e-mail ou un numéro de téléphone",
+    "linkUrlRequired": "Saisissez un lien",
+    "linkUrlInvalid": "Saisissez une adresse web, un e-mail ou un numéro de téléphone",
     "linkUrlMax": "Le lien est trop long",
     "displayNameMax": "Le nom affiché ne peut pas dépasser 64 caractères"
   },
@@ -35,18 +35,18 @@
     "DuplicateEmail": "Cet e-mail est déjà inscrit",
     "DuplicateUserName": "Ce nom d'utilisateur est déjà pris",
     "InvalidToken": "Le lien de réinitialisation est invalide ou a expiré",
-    "UnsupportedImage": "Utilise une image JPEG, PNG, WebP ou GIF",
+    "UnsupportedImage": "Utilisez une image JPEG, PNG, WebP ou GIF",
     "ImageTooSmall": "L'image est trop petite : au moins 100×100 pour la photo, 400×200 pour le fond",
     "ImageTooLarge": "L'image est trop grande : 8000×8000 au maximum",
     "FileTooLarge": "Le fichier dépasse 10 Mo",
-    "InvalidData": "Vérifie les données saisies",
-    "TooManyRequests": "Trop de tentatives. Réessaie dans une minute",
-    "Unknown": "Une erreur s'est produite. Réessaie"
+    "InvalidData": "Vérifiez les données saisies",
+    "TooManyRequests": "Trop de tentatives. Réessayez dans une minute",
+    "Unknown": "Une erreur s'est produite. Réessayez"
   },
   "Landing": {
     "meta": {
       "title": "LinkCard",
-      "description": "Crée une carte personnelle de liens : rassemble tous tes liens, réseaux sociaux et contacts au même endroit, personnalise son apparence et partage-la avec un QR code.",
+      "description": "Créez une carte personnelle de liens : rassemblez tous vos liens, réseaux sociaux et contacts au même endroit, personnalisez son apparence et partagez-la avec un QR code.",
       "keywords": [
         "link in bio",
         "carte de visite numérique",
@@ -54,9 +54,9 @@
         "profil avec QR code",
         "linkcard"
       ],
-      "ogDescription": "Une carte personnelle de liens avec tes liens, ton style et un QR code.",
+      "ogDescription": "Une carte personnelle de liens avec vos liens, votre style et un QR code.",
       "twitterDescription": "Une carte personnelle de liens avec un style sur mesure et un QR code.",
-      "jsonLdDescription": "LinkCard est un service pour créer une carte personnelle de liens avec tes liens, un style sur mesure et un QR code."
+      "jsonLdDescription": "LinkCard est un service pour créer une carte personnelle de liens avec vos liens, un style sur mesure et un QR code."
     },
     "auth": {
       "goToDashboard": "Aller au tableau de bord",
@@ -65,8 +65,8 @@
       "login": "Se connecter"
     },
     "hero": {
-      "title": "Qui tu es, ce que tu fais et comment te joindre",
-      "subtitle": "Une carte de visite à ton adresse : une photo, quelques mots et tes contacts. Retourne-la pour montrer le QR code.",
+      "title": "Qui vous êtes, ce que vous faites et comment vous joindre",
+      "subtitle": "Une carte de visite à votre adresse : une photo, quelques mots et vos contacts. Retournez-la pour montrer le QR code.",
       "find": "Trouver la carte de quelqu'un"
     },
     "search": {
@@ -74,36 +74,36 @@
       "placeholder": "Par exemple, olena",
       "loading": "Recherche...",
       "empty": "Aucun utilisateur trouvé",
-      "title": "Tu cherches quelqu'un ?",
-      "subtitle": "Saisis son nom d'utilisateur."
+      "title": "Vous cherchez quelqu'un ?",
+      "subtitle": "Saisissez son nom d'utilisateur."
     },
     "howItWorks": {
-      "title": "De l'inscription à ta carte terminée en trois étapes",
+      "title": "De l'inscription à votre carte terminée en trois étapes",
       "steps": {
         "account": {
-          "title": "Crée un compte",
-          "description": "L'inscription prend une minute : il te suffit d'un e-mail et d'un mot de passe."
+          "title": "Créez un compte",
+          "description": "L'inscription prend une minute : il vous suffit d'un e-mail et d'un mot de passe."
         },
         "setup": {
-          "title": "Personnalise ta carte",
-          "description": "Ajoute des liens, un avatar et une bio, puis choisis le style qui te correspond."
+          "title": "Personnalisez votre carte",
+          "description": "Ajoutez des liens, un avatar et une bio, puis choisissez le style qui vous correspond."
         },
         "share": {
-          "title": "Partage-la",
-          "description": "Envoie ton lien personnel ou montre le QR code directement depuis la carte."
+          "title": "Partagez-la",
+          "description": "Envoyez votre lien personnel ou montrez le QR code directement depuis la carte."
         }
       }
     },
     "finalCta": {
-      "title": "Prêt à créer ta carte ?",
+      "title": "Prêt à créer votre carte ?",
       "subtitle": "C'est gratuit et ça ne prend que quelques minutes."
     },
     "example": {
-      "themes": "Essaie un autre thème",
+      "themes": "Essayez un autre thème",
       "demoBio": "Développeur • Je partage mes projets et mes liens",
       "demoPortfolio": "Portfolio",
       "title": "Exemple de carte",
-      "description": "Choisis un thème pour voir la différence. Tu pourras ensuite changer les couleurs, la police et la forme. Le bouton QR retourne la carte."
+      "description": "Choisissez un thème pour voir la différence. Vous pourrez ensuite changer les couleurs, la police et la forme. Le bouton QR retourne la carte."
     }
   },
   "Card": {
@@ -113,27 +113,27 @@
     "showQrAria": "Afficher le QR code",
     "backAria": "Retour à la carte",
     "qrCaptions": [
-      "Scanne-moi",
-      "Scanne ça",
-      "Touche et découvre",
-      "Regarde un peu",
-      "Trouve-moi",
-      "Dis bonjour",
+      "Scannez-moi",
+      "Scannez ça",
+      "Touchez et découvrez",
+      "Regardez un peu",
+      "Trouvez-moi",
+      "Dites bonjour",
       "Me voici",
-      "Allez, scanne-moi",
-      "Tu sais quoi faire",
+      "Allez, scannez-moi",
+      "Vous savez quoi faire",
       "Un petit scan ?",
-      "Scanne et dis bonjour",
+      "Scannez et dites bonjour",
       "Curieux ?",
       "Qu'y a-t-il là-dedans ?",
-      "Vas-y, fais-le",
-      "Jette un œil à l'intérieur",
-      "Essaie-moi",
+      "Allez-y, faites-le",
+      "Jetez un œil à l'intérieur",
+      "Essayez-moi",
       "Un tout petit scan",
-      "Rencontre-moi en ligne",
+      "Rencontrez-moi en ligne",
       "En savoir plus sur moi",
       "Restons en contact",
-      "Trouve-moi sur le web",
+      "Trouvez-moi sur le web",
       "Mon petit coin",
       "Tous mes liens",
       "Le meilleur"
@@ -164,37 +164,37 @@
     },
     "profile": {
       "title": "Profil",
-      "description": "Informations de base sur toi et ta carte.",
+      "description": "Informations de base sur vous et votre carte.",
       "username": "Nom d'utilisateur",
       "email": "E-mail",
-      "bio": "À propos de toi",
-      "bioPlaceholder": "Quelques mots sur toi : ils apparaîtront sur ta carte",
+      "bio": "À propos de vous",
+      "bioPlaceholder": "Quelques mots sur vous : ils apparaîtront sur votre carte",
       "save": "Enregistrer les modifications",
       "displayName": "Nom affiché"
     },
     "avatar": {
       "title": "Photo de profil",
-      "hint": "Choisis une image : tu pourras la recadrer avant l'enregistrement.",
+      "hint": "Choisissez une image : vous pourrez la recadrer avant l'enregistrement.",
       "upload": "Importer une photo",
       "change": "Changer de photo",
       "uploading": "Envoi en cours..."
     },
     "links": {
       "title": "Liens",
-      "description": "Fais glisser pour changer l'ordre sur ta carte.",
+      "description": "Faites glisser pour changer l'ordre sur votre carte.",
       "emptyTitle": "Aucun lien pour l'instant",
-      "emptyText": "Ajoute tes réseaux sociaux, un site ou tout ce que tu veux partager.",
+      "emptyText": "Ajoutez vos réseaux sociaux, un site ou tout ce que vous voulez partager.",
       "add": "Ajouter un lien",
       "save": "Enregistrer les liens",
       "titleLabel": "Titre",
       "urlLabel": "Lien",
       "dragAria": "Faire glisser pour réorganiser",
       "removeAria": "Supprimer le lien",
-      "limit": "Tu peux ajouter jusqu'à {count} liens"
+      "limit": "Vous pouvez ajouter jusqu'à {count} liens"
     },
     "styles": {
       "title": "Style de la carte",
-      "description": "Personnalise l'apparence de ta carte publique.",
+      "description": "Personnalisez l'apparence de votre carte publique.",
       "font": "Police",
       "accent": "Couleur des boutons",
       "cancel": "Annuler",
@@ -220,7 +220,7 @@
       "gradientLabel": "Couleur de base du dégradé",
       "pickAria": "Choisir une image d'arrière-plan",
       "imageAlt": "Arrière-plan de la carte",
-      "choose": "Choisis une image",
+      "choose": "Choisissez une image",
       "change": "Changer l'image",
       "uploading": "Envoi en cours..."
     },
@@ -232,10 +232,10 @@
     },
     "account": {
       "title": "Supprimer le compte",
-      "description": "Supprime définitivement ton compte et ta carte publique.",
+      "description": "Supprimez définitivement votre compte et votre carte publique.",
       "delete": "Supprimer le compte",
-      "confirmTitle": "Supprimer ton compte ?",
-      "confirmText": "Ta carte, tes liens et tes images seront supprimés. Cette action est irréversible.",
+      "confirmTitle": "Supprimer votre compte ?",
+      "confirmText": "Votre carte, vos liens et vos images seront supprimés. Cette action est irréversible.",
       "cancel": "Annuler"
     },
     "themes": {
@@ -259,7 +259,7 @@
     "backToLogin": "Retour à la connexion",
     "login": {
       "title": "Connexion",
-      "subtitle": "Content de te revoir. Saisis les informations de ton compte.",
+      "subtitle": "Content de vous revoir. Saisissez les informations de votre compte.",
       "noAccount": "Pas encore de compte ?",
       "register": "S'inscrire",
       "forgot": "Mot de passe oublié ?",
@@ -267,26 +267,26 @@
       "pending": "Connexion..."
     },
     "register": {
-      "title": "Crée ta carte",
+      "title": "Créez votre carte",
       "subtitle": "Ça prend moins d'une minute.",
-      "haveAccount": "Tu as déjà un compte ?",
+      "haveAccount": "Vous avez déjà un compte ?",
       "login": "Se connecter",
       "username": "Nom d'utilisateur",
       "submit": "S'inscrire",
       "pending": "Inscription...",
-      "consent": "En t'inscrivant, tu acceptes la <link>Politique de confidentialité</link>"
+      "consent": "En vous inscrivant, vous acceptez la <link>Politique de confidentialité</link>"
     },
     "forgot": {
       "title": "Réinitialiser le mot de passe",
-      "subtitle": "Indique ton e-mail et nous t'enverrons un lien de réinitialisation.",
+      "subtitle": "Indiquez votre e-mail et nous vous enverrons un lien de réinitialisation.",
       "submit": "Envoyer",
       "pending": "Envoi...",
-      "sentTitle": "Consulte ta boîte mail",
-      "sentText": "Nous t'avons envoyé un e-mail pour réinitialiser ton mot de passe. Suis le lien pour continuer."
+      "sentTitle": "Consultez votre boîte mail",
+      "sentText": "Nous vous avons envoyé un e-mail pour réinitialiser votre mot de passe. Suivez le lien pour continuer."
     },
     "reset": {
       "title": "Nouveau mot de passe",
-      "subtitle": "Choisis un nouveau mot de passe pour ton compte.",
+      "subtitle": "Choisissez un nouveau mot de passe pour votre compte.",
       "submit": "Enregistrer le mot de passe"
     }
   },
@@ -298,7 +298,7 @@
     "processing": "Traitement..."
   },
   "Footer": {
-    "tagline": "Une carte pour tous tes liens.",
+    "tagline": "Une carte pour tous vos liens.",
     "legalNav": "Informations légales",
     "privacy": "Politique de confidentialité",
     "rights": "© {year} LinkCard. Tous droits réservés."
@@ -366,7 +366,7 @@
     }
   },
   "Meta": {
-    "description": "Crée et partage ton profil personnel avec tous tes liens au même endroit"
+    "description": "Créez et partagez votre profil personnel avec tous vos liens au même endroit"
   },
   "NotFound": {
     "title": "Page introuvable",
