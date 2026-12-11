@@ -3,6 +3,7 @@
 
 .footer {
   --focus-color: #{$color-sheet};
+  --logo-color: #{$color-sheet};
   background: $color-ink;
   color: rgba($color-sheet, 0.7);
   padding: 56px 24px 28px;

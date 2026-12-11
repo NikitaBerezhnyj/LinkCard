@@ -12,6 +12,9 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px 0;
+  --logo-color: var(--page-ink);
+  --logo-shadow: var(--page-ink-shadow);
+  --focus-color: var(--page-ink);
 }
 
 .cta {

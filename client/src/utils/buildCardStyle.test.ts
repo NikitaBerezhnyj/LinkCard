@@ -47,6 +47,18 @@ describe("buildCardStyle", () => {
     expect(style).toMatchObject({ "--page-bg-image": "url(https://example.com/a.png)" });
   });
 
+  it.each([
+    [{ type: "color", color: "#0b0a0f" }, "#ffffff", "none"],
+    [{ type: "color", color: "#ffd23f" }, "#000000", "none"],
+    [{ type: "gradient", gradientColor: "#000000" }, "#000000", "none"],
+    [{ type: "image", image: "a.png" }, "#ffffff", "0 0 4px #000000, 0 0 2px #000000"]
+  ] as const)("keeps text on the page readable over %o", (background, ink, shadow) => {
+    expect(buildCardStyle({ ...base, background })).toMatchObject({
+      "--page-ink": ink,
+      "--page-ink-shadow": shadow
+    });
+  });
+
   it("has defaults for a card without styles", () => {
     expect(buildCardStyle(null)).toMatchObject({
       "--card-accent-color": "#12211c",

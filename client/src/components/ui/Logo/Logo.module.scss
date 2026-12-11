@@ -5,8 +5,8 @@
   align-items: center;
   gap: 10px;
   padding: 4px 8px 4px 4px;
-  background: $color-sheet;
-  color: $color-ink;
+  color: var(--logo-color, #{$color-ink});
+  text-shadow: var(--logo-shadow, none);
   font-family: var(--font-fira);
   font-size: 24px;
   font-weight: 800;
