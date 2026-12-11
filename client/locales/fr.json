@@ -138,6 +138,7 @@
     }
   },
   "Card": {
+    "saveContact": "Enregistrer le contact",
     "bioLabel": "À propos",
     "createOwn": "Créez votre carte",
     "showQrAria": "Afficher le QR code",

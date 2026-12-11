@@ -139,6 +139,7 @@
     }
   },
   "Card": {
+    "saveContact": "Зберегти контакт",
     "bioLabel": "Про себе",
     "createOwn": "Створити свою картку",
     "showQrAria": "Показати QR-код",

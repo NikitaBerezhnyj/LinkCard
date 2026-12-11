@@ -143,7 +143,6 @@
 .actions {
   display: flex;
   flex-shrink: 0;
-  justify-content: flex-end;
   border-top: var(--line);
 }
 
@@ -165,6 +164,30 @@
 
   &:hover {
     background: color-mix(in srgb, var(--card-ink) 12%, transparent);
+  }
+}
+
+.save {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 8px 12px;
+  border-right: var(--line);
+  background: var(--card-accent-color);
+  color: var(--card-accent-contrast);
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+  --focus-color: var(--card-accent-contrast);
+
+  &:focus-visible {
+    outline-offset: -4px;
+  }
+
+  &:hover {
+    text-decoration: underline;
   }
 }
 

@@ -5,6 +5,7 @@ import { getCardFont } from "@/constants/cardFonts";
 import { IUser } from "@/types/user";
 import { buildCardStyle } from "@/utils/buildCardStyle";
 import { getCardName } from "@/utils/cardName";
+import { buildVCard } from "@/utils/vcard";
 import { useTranslations } from "next-intl";
 import { ReactNode, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -74,6 +75,13 @@ export function PublicCard({ user, cardUrl, header, heading: Heading = "h2" }: P
             </div>
 
             <div className={styles.actions}>
+              <a
+                className={styles.save}
+                href={`data:text/vcard;charset=utf-8,${encodeURIComponent(buildVCard(user, cardUrl))}`}
+                download={`${user.username}.vcf`}
+              >
+                {t("saveContact")}
+              </a>
               <button
                 type="button"
                 className={styles.action}

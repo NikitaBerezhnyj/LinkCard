@@ -1,4 +1,5 @@
 import { expect, Page, test } from "@playwright/test";
+import { text } from "node:stream/consumers";
 import { crc32, deflateSync } from "node:zlib";
 import { signUp } from "./helpers";
 
@@ -35,7 +36,7 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
   const { username } = await signUp(page);
   await page.goto("/dashboard");
 
-  await page.getByLabel("About you").fill("Written by a test");
+  await page.getByLabel("About you").fill(`Written by a test ${"x".repeat(120)}`);
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByText("Profile updated")).toBeVisible();
 
@@ -76,6 +77,15 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
     return url ? (await fetch(url)).status : null;
   });
   expect(background).toBe(200);
+  const download = visitor.waitForEvent("download");
+  await visitor.getByRole("link", { name: "Save contact" }).click();
+  expect((await download).suggestedFilename()).toBe(`${username}.vcf`);
+  expect(await text(await (await download).createReadStream())).toContain(`FN:${username}`);
+
+  await visitor.setViewportSize({ width: 320, height: 568 });
+  expect(
+    await visitor.getByText("Written by a test").evaluate(bio => bio.scrollWidth - bio.clientWidth)
+  ).toBe(0);
   await visitor.close();
 });
 

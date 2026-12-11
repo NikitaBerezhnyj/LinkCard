@@ -138,6 +138,7 @@
     }
   },
   "Card": {
+    "saveContact": "Save contact",
     "bioLabel": "About",
     "createOwn": "Create your own card",
     "showQrAria": "Show QR code",
