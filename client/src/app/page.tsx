@@ -1,14 +1,12 @@
-import { FeaturesSection } from "@/components/landing/FeaturesSection/FeaturesSection";
 import { FinalCtaSection } from "@/components/landing/FinalCtaSection/FinalCtaSection";
 import { HeroSection } from "@/components/landing/HeroSection/HeroSection";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection/HowItWorksSection";
 import { LandingFooter } from "@/components/landing/LandingFooter/LandingFooter";
-import { PreviewSection } from "@/components/landing/PreviewSection/PreviewSection";
-import { SearchSection } from "@/components/landing/SearchSection/SearchSection";
 import { SiteHeader } from "@/components/ui/AppHeader/SiteHeader";
 import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import styles from "./page.module.scss";
 
 const siteUrl = process.env.ORIGIN_WEBSITE;
 
@@ -65,13 +63,12 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeader />
-      <main>
-        <HeroSection />
-        <HowItWorksSection />
-        <PreviewSection />
-        <SearchSection />
-        <FeaturesSection />
-        <FinalCtaSection />
+      <main className={styles.main}>
+        <div className={styles.sheet}>
+          <HeroSection />
+          <HowItWorksSection />
+          <FinalCtaSection />
+        </div>
       </main>
       <LandingFooter />
     </>

@@ -1,53 +1,25 @@
 @use "../../../styles/variables" as *;
 @use "../../../styles/mixins" as *;
 
-.section {
-  @include full-screen-section;
-  background: $color-sheet;
-}
-
-.inner {
-  max-width: 620px;
-  @include flex-center;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.title {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  color: $color-ink;
-}
-
-.subtitle {
-  color: $color-ink-soft;
-}
-
 .form {
   position: relative;
-  display: flex;
-  gap: 12px;
-  width: 100%;
-  margin-top: 8px;
+  max-width: 440px;
+}
 
-  @include respond-to($breakpoint-sm) {
-    flex-direction: column;
-  }
+.label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
 }
 
 .inputWrapper {
-  @include surface-card;
-  flex: 1;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 16px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  border-bottom: 3px solid $color-ink;
 
   &:focus-within {
-    border-color: $color-ink;
-    box-shadow: 0 0 0 3px rgba($color-ink, 0.15);
+    border-bottom-color: $color-action;
   }
 }
 
@@ -61,8 +33,9 @@
   border: none;
   outline: none;
   background: transparent;
+  min-width: 0;
   height: 48px;
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: $color-ink;
   font-family: var(--font-fira), sans-serif;
 }
@@ -103,22 +76,11 @@
   }
 }
 
-.avatar,
-.avatarPlaceholder {
+.avatar {
   width: 36px;
   height: 36px;
   flex-shrink: 0;
-}
-
-.avatar {
   object-fit: cover;
-}
-
-.avatarPlaceholder {
-  @include flex-center;
-  background: $color-sheet;
-  color: $color-ink-soft;
-  font-weight: 600;
 }
 
 .username {
@@ -131,12 +93,4 @@
   padding: 12px;
   color: $color-ink-soft;
   text-align: center;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
 }

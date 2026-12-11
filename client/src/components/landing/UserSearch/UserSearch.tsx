@@ -8,12 +8,12 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import { toast } from "sonner";
-import styles from "./SearchSection.module.scss";
+import styles from "./UserSearch.module.scss";
 import { useApiError } from "@/hooks/useApiError";
 
 const SEARCH_DEBOUNCE_MS = 300;
 
-export function SearchSection() {
+export function UserSearch() {
   const apiError = useApiError();
   const t = useTranslations("Landing.search");
   const [query, setQuery] = useState("");
@@ -112,7 +112,7 @@ export function SearchSection() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.avatar} alt="" className={styles.avatar} />
         ) : (
-          <AvatarPlaceholder username={user.username} size={84} className={styles.avatar} />
+          <AvatarPlaceholder username={user.username} size={36} className={styles.avatar} />
         )}
 
         <span className={styles.username}>{user.username}</span>
@@ -121,39 +121,29 @@ export function SearchSection() {
   }
 
   return (
-    <section id="search" className={styles.section} aria-labelledby="search-title">
-      <div className={styles.inner}>
-        <h2 id="search-title" className={styles.title}>
-          {t("title")}
-        </h2>
+    <form className={styles.form} onSubmit={handleSubmit} role="search">
+      <label htmlFor="user-search" className={styles.label}>
+        {t("label")}
+      </label>
 
-        <p className={styles.subtitle}>{t("subtitle")}</p>
+      <div className={styles.inputWrapper}>
+        <FiSearch className={styles.icon} aria-hidden="true" />
 
-        <form className={styles.form} onSubmit={handleSubmit} role="search">
-          <label htmlFor="user-search" className={styles.srOnly}>
-            {t("label")}
-          </label>
-
-          <div className={styles.inputWrapper}>
-            <FiSearch className={styles.icon} aria-hidden="true" />
-
-            <input
-              id="user-search"
-              type="search"
-              name="q"
-              placeholder={t("placeholder")}
-              className={styles.input}
-              value={query}
-              onChange={event => handleChange(event.target.value)}
-              onFocus={handleFocus}
-              onBlur={handleBlur}
-              autoComplete="off"
-            />
-          </div>
-
-          {showResults && <div className={styles.results}>{resultsContent}</div>}
-        </form>
+        <input
+          id="user-search"
+          type="search"
+          name="q"
+          placeholder={t("placeholder")}
+          className={styles.input}
+          value={query}
+          onChange={event => handleChange(event.target.value)}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          autoComplete="off"
+        />
       </div>
-    </section>
+
+      {showResults && <div className={styles.results}>{resultsContent}</div>}
+    </form>
   );
 }

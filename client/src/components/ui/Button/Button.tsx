@@ -2,7 +2,7 @@ import { ButtonHTMLAttributes } from "react";
 import styles from "./Button.module.scss";
 
 export interface ButtonStyleProps {
-  variant?: "primary" | "ghost" | "invertedPrimary" | "invertedGhost";
+  variant?: "primary" | "ghost";
   size?: "md" | "sm";
   fullWidth?: boolean;
   className?: string;

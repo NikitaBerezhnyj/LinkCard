@@ -65,51 +65,16 @@
       "login": "Se connecter"
     },
     "hero": {
-      "title": "Une carte. Tous tes liens. Un seul QR code.",
-      "subtitle": "LinkCard rassemble tes réseaux sociaux, sites et contacts sur une seule page personnelle, facile à personnaliser et à partager instantanément grâce à un QR code.",
-      "scrollAria": "Faire défiler vers le bas",
-      "scrollHint": "Continue de défiler"
+      "title": "Qui tu es, ce que tu fais et comment te joindre",
+      "subtitle": "Une carte de visite à ton adresse : une photo, quelques mots et tes contacts. Retourne-la pour montrer le QR code."
     },
     "search": {
-      "title": "Trouve la carte de n'importe quel utilisateur",
-      "subtitle": "Saisis un nom d'utilisateur pour trouver sa carte publique sur LinkCard.",
       "label": "Rechercher un utilisateur",
-      "placeholder": "Par exemple, TestUser123",
+      "placeholder": "Par exemple, olena",
       "loading": "Recherche...",
       "empty": "Aucun utilisateur trouvé"
     },
-    "features": {
-      "eyebrow": "Fonctionnalités",
-      "title": "Tout ce qu'il faut pour ta carte personnelle",
-      "items": {
-        "links": {
-          "title": "Tous tes liens au même endroit",
-          "description": "Ajoute autant de liens que tu veux et gère leur ordre."
-        },
-        "style": {
-          "title": "Style de carte personnalisé",
-          "description": "Choisis les couleurs et l'apparence qui correspondent à ta marque ou à ton humeur, sans écrire de code."
-        },
-        "qr": {
-          "title": "QR code pour un partage instantané",
-          "description": "Retourne la carte et montre un QR code qui mène directement à ton profil."
-        },
-        "profile": {
-          "title": "Un profil qui a du caractère",
-          "description": "Un avatar, un nom d'utilisateur et une courte bio, visibles dès le premier coup d'œil."
-        },
-        "background": {
-          "title": "Ton propre arrière-plan",
-          "description": "Importe ta propre image ou texture pour l'arrière-plan de la carte."
-        },
-        "fast": {
-          "title": "Rapide et simple",
-          "description": "Créer et modifier une carte ne prend que quelques minutes."
-        }
-      }
-    },
     "howItWorks": {
-      "eyebrow": "Comment ça marche",
       "title": "De l'inscription à ta carte terminée en trois étapes",
       "steps": {
         "account": {
@@ -126,16 +91,15 @@
         }
       }
     },
-    "preview": {
-      "eyebrow": "Exemple en direct",
-      "title": "Voici à quoi ressemble une carte terminée",
-      "subtitle": "Touche l'icône QR pour voir la carte se retourner : c'est exactement ce que verront tes abonnés.",
-      "demoBio": "Développeur • Je partage mes projets et mes liens",
-      "demoPortfolio": "Portfolio"
-    },
     "finalCta": {
       "title": "Prêt à créer ta carte ?",
       "subtitle": "C'est gratuit et ça ne prend que quelques minutes."
+    },
+    "example": {
+      "caption": "Exemple de carte",
+      "themes": "Thème de l'exemple",
+      "demoBio": "Développeur • Je partage mes projets et mes liens",
+      "demoPortfolio": "Portfolio"
     }
   },
   "Card": {

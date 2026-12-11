@@ -65,51 +65,16 @@
       "login": "Log in"
     },
     "hero": {
-      "title": "One card. All your links. One QR code.",
-      "subtitle": "LinkCard brings your socials, websites and contacts together on one personal page that's easy to customize and instantly shareable with a QR code.",
-      "scrollAria": "Scroll down",
-      "scrollHint": "Keep scrolling"
+      "title": "Who you are, what you do and how to reach you",
+      "subtitle": "A business card at your own link: a photo, a few words and your contacts. Flip it to show the QR code."
     },
     "search": {
-      "title": "Find anyone's card",
-      "subtitle": "Enter a username to find their public card on LinkCard.",
       "label": "Search users",
-      "placeholder": "For example, TestUser123",
+      "placeholder": "For example, olena",
       "loading": "Searching...",
       "empty": "No users found"
     },
-    "features": {
-      "eyebrow": "Features",
-      "title": "Everything you need for a personal card",
-      "items": {
-        "links": {
-          "title": "All your links in one place",
-          "description": "Add as many links as you like and control their order."
-        },
-        "style": {
-          "title": "Custom card style",
-          "description": "Pick colors and a look that fit your brand or mood — no code needed."
-        },
-        "qr": {
-          "title": "QR code for instant sharing",
-          "description": "Flip the card to show a QR code that leads straight to your profile."
-        },
-        "profile": {
-          "title": "A profile with character",
-          "description": "An avatar, a username and a short bio, all at first glance."
-        },
-        "background": {
-          "title": "Your own background",
-          "description": "Upload your own image or texture for the card background."
-        },
-        "fast": {
-          "title": "Quick and simple",
-          "description": "Creating and editing a card takes just a few minutes."
-        }
-      }
-    },
     "howItWorks": {
-      "eyebrow": "How it works",
       "title": "From sign-up to a finished card in three steps",
       "steps": {
         "account": {
@@ -126,16 +91,15 @@
         }
       }
     },
-    "preview": {
-      "eyebrow": "Live example",
-      "title": "Here's what a finished card looks like",
-      "subtitle": "Tap the QR icon to see the card flip — that's exactly how your followers will see it.",
-      "demoBio": "Developer • Sharing projects and links",
-      "demoPortfolio": "Portfolio"
-    },
     "finalCta": {
       "title": "Ready to build your card?",
       "subtitle": "It's free and takes just a few minutes."
+    },
+    "example": {
+      "caption": "Example card",
+      "themes": "Example theme",
+      "demoBio": "Developer • Sharing projects and links",
+      "demoPortfolio": "Portfolio"
     }
   },
   "Card": {

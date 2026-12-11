@@ -22,18 +22,3 @@
   background: $color-sheet;
   border: $rule;
 }
-
-@mixin full-screen-section {
-  min-height: 100dvh;
-  width: 100%;
-  @include flex-center;
-  flex-direction: column;
-  gap: 24px;
-  padding: 96px 24px;
-  position: relative;
-  text-align: center;
-
-  @include respond-to($breakpoint-md) {
-    padding: 64px 20px;
-  }
-}

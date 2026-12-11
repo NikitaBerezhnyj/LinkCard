@@ -54,30 +54,6 @@
   }
 }
 
-.invertedPrimary {
-  background: $color-sheet;
-  color: $color-ink;
-
-  &:hover:not(:disabled) {
-    background: $color-tint;
-  }
-}
-
-.invertedGhost {
-  background: transparent;
-  border-color: rgba($color-sheet, 0.4);
-  color: $color-sheet;
-
-  &:hover:not(:disabled) {
-    border-color: $color-sheet;
-    background: rgba($color-sheet, 0.08);
-  }
-
-  &:focus-visible {
-    outline-color: $color-sheet;
-  }
-}
-
 .fullWidth {
   width: 100%;
 }

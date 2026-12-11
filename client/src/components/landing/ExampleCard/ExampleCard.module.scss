@@ -1,0 +1,55 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.example {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.caption {
+  padding: 10px 16px;
+  border-bottom: $rule;
+  font-size: 0.9rem;
+  color: $color-ink-soft;
+}
+
+.card {
+  display: flex;
+  height: clamp(500px, 78svh, 640px);
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  border: 0;
+  border-top: $rule;
+  background: $color-ink;
+}
+
+.theme {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px;
+  background: $color-sheet;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-tint;
+  }
+
+  &:has(:checked) {
+    background: $color-ink;
+    color: $color-sheet;
+  }
+
+  &:has(:focus-visible) {
+    outline: 3px solid $color-action;
+    outline-offset: -3px;
+  }
+}

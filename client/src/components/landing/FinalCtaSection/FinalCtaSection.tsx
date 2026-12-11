@@ -7,13 +7,11 @@ export async function FinalCtaSection() {
 
   return (
     <section className={styles.section} aria-labelledby="final-cta-title">
-      <div className={styles.inner}>
-        <h2 id="final-cta-title" className={styles.title}>
-          {t("title")}
-        </h2>
-        <p className={styles.subtitle}>{t("subtitle")}</p>
-        <AuthCta variant="final" />
-      </div>
+      <h2 id="final-cta-title" className={styles.title}>
+        {t("title")}
+      </h2>
+      <p className={styles.subtitle}>{t("subtitle")}</p>
+      <AuthCta />
     </section>
   );
 }

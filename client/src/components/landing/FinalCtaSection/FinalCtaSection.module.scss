@@ -2,23 +2,26 @@
 @use "../../../styles/mixins" as *;
 
 .section {
-  @include full-screen-section;
-  background: $color-ink;
-  --focus-color: #{$color-sheet};
-}
-
-.inner {
-  @include flex-center;
+  display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 16px;
-  max-width: 560px;
+  padding: 64px 24px;
+  border-top: $rule;
+  background: $color-tint;
+  text-align: center;
+
+  @include respond-to($breakpoint-sm) {
+    align-items: stretch;
+    padding: 40px 16px;
+  }
 }
 
 .title {
-  color: $color-sheet;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
+  text-wrap: balance;
 }
 
 .subtitle {
-  color: rgba($color-sheet, 0.75);
+  color: $color-ink-soft;
 }

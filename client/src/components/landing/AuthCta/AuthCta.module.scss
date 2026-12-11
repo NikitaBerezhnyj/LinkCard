@@ -3,20 +3,11 @@
 
 .wrapper {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
-}
-
-.hero,
-.final {
-  @include flex-center;
+  gap: 12px;
 
   @include respond-to($breakpoint-sm) {
     flex-direction: column;
-    width: 100%;
-
-    a {
-      width: 100%;
-    }
+    align-self: stretch;
   }
 }

@@ -2,31 +2,42 @@
 @use "../../../styles/mixins" as *;
 
 .section {
-  @include full-screen-section;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+
+  @media (max-width: ($breakpoint-lg - 1px)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.inner {
-  max-width: 720px;
-  @include flex-center;
+.intro {
+  display: flex;
   flex-direction: column;
-  gap: 20px;
-}
+  justify-content: center;
+  gap: 24px;
+  padding: 56px 48px;
+  border-right: $rule;
 
-.eyebrowLine {
-  display: block;
-  width: 64px;
-  height: 4px;
-  background: $color-ink;
+  @media (max-width: ($breakpoint-lg - 1px)) {
+    padding: 40px 32px;
+    border-right: 0;
+    border-bottom: $rule;
+  }
+
+  @include respond-to($breakpoint-sm) {
+    padding: 28px 16px;
+  }
 }
 
 .title {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  line-height: 1.1;
-  color: $color-ink;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
 .subtitle {
-  font-size: 1.1rem;
+  max-width: 44ch;
+  font-size: 1.2rem;
   color: $color-ink-soft;
-  max-width: 56ch;
 }

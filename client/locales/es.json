@@ -65,51 +65,16 @@
       "login": "Iniciar sesión"
     },
     "hero": {
-      "title": "Una tarjeta. Todos tus enlaces. Un solo código QR.",
-      "subtitle": "LinkCard reúne tus redes sociales, sitios web y contactos en una sola página personal, fácil de personalizar y que puedes compartir al instante con un código QR.",
-      "scrollAria": "Desplazarse hacia abajo",
-      "scrollHint": "Sigue bajando"
+      "title": "Quién eres, qué haces y cómo contactarte",
+      "subtitle": "Una tarjeta de presentación en tu propio enlace: foto, unas palabras y tus contactos. Dale la vuelta para mostrar el código QR."
     },
     "search": {
-      "title": "Encuentra la tarjeta de cualquier usuario",
-      "subtitle": "Escribe un nombre de usuario para encontrar su tarjeta pública en LinkCard.",
       "label": "Buscar usuario",
-      "placeholder": "Por ejemplo, TestUser123",
+      "placeholder": "Por ejemplo, olena",
       "loading": "Buscando...",
       "empty": "No se encontró a nadie"
     },
-    "features": {
-      "eyebrow": "Funciones",
-      "title": "Todo lo que necesitas para tu tarjeta personal",
-      "items": {
-        "links": {
-          "title": "Todos tus enlaces en un solo lugar",
-          "description": "Añade todos los enlaces que quieras y controla su orden."
-        },
-        "style": {
-          "title": "Estilo de tarjeta personalizado",
-          "description": "Elige colores y un aspecto que encajen con tu marca o tu estado de ánimo, sin escribir código."
-        },
-        "qr": {
-          "title": "Código QR para compartir al instante",
-          "description": "Da la vuelta a la tarjeta y muestra un código QR que lleva directo a tu perfil."
-        },
-        "profile": {
-          "title": "Un perfil con personalidad",
-          "description": "Avatar, nombre de usuario y una biografía breve, todo a primera vista."
-        },
-        "background": {
-          "title": "Tu propio fondo",
-          "description": "Sube tu propia imagen o textura para el fondo de la tarjeta."
-        },
-        "fast": {
-          "title": "Rápido y sencillo",
-          "description": "Crear y editar una tarjeta lleva solo unos minutos."
-        }
-      }
-    },
     "howItWorks": {
-      "eyebrow": "Cómo funciona",
       "title": "Del registro a tu tarjeta lista en tres pasos",
       "steps": {
         "account": {
@@ -126,16 +91,15 @@
         }
       }
     },
-    "preview": {
-      "eyebrow": "Ejemplo en vivo",
-      "title": "Así se ve una tarjeta terminada",
-      "subtitle": "Toca el icono QR para ver cómo se da la vuelta la tarjeta: así la verán tus seguidores.",
-      "demoBio": "Desarrollador • Comparto proyectos y enlaces",
-      "demoPortfolio": "Portafolio"
-    },
     "finalCta": {
       "title": "¿Listo para crear tu tarjeta?",
       "subtitle": "Es gratis y solo lleva unos minutos."
+    },
+    "example": {
+      "caption": "Tarjeta de ejemplo",
+      "themes": "Tema del ejemplo",
+      "demoBio": "Desarrollador • Comparto proyectos y enlaces",
+      "demoPortfolio": "Portafolio"
     }
   },
   "Card": {
