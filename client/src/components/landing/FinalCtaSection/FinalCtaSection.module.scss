@@ -3,7 +3,7 @@
 
 .section {
   @include full-screen-section;
-  background: $color-pine-deep;
+  background: $color-ink;
 }
 
 .inner {
@@ -14,10 +14,10 @@
 }
 
 .title {
-  color: $color-paper;
+  color: $color-sheet;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
 }
 
 .subtitle {
-  color: rgba($color-paper, 0.75);
+  color: rgba($color-sheet, 0.75);
 }

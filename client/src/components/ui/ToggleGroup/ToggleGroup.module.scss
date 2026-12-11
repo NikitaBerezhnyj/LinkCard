@@ -2,8 +2,7 @@
 
 .group {
   display: inline-flex;
-  border: 1px solid $color-line;
-  border-radius: $radius-sm;
+  border: 1px solid $color-ink;
   overflow: hidden;
 }
 
@@ -15,10 +14,10 @@
   height: 36px;
   padding: 0 12px;
   border: none;
-  border-right: 1px solid $color-line;
-  background: $color-surface;
+  border-right: 1px solid $color-ink;
+  background: $color-sheet;
   color: $color-ink-soft;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
   cursor: pointer;
 
@@ -32,6 +31,6 @@
 }
 
 .active {
-  background: $color-pine;
-  color: $color-paper;
+  background: $color-ink;
+  color: $color-sheet;
 }

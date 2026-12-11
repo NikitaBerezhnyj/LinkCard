@@ -12,11 +12,11 @@
 }
 
 .eyebrow {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-fira), monospace;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.8rem;
-  color: $color-pine;
+  color: $color-ink;
 }
 
 .title {
@@ -46,7 +46,7 @@
 
 .icon {
   font-size: 1.6rem;
-  color: $color-pine;
+  color: $color-ink;
   margin-bottom: 12px;
 }
 

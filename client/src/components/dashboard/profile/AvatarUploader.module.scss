@@ -22,7 +22,7 @@
   }
 
   &:hover:not(:disabled) .avatar {
-    box-shadow: 0 0 0 4px rgba($color-pine, 0.12);
+    box-shadow: 0 0 0 4px rgba($color-ink, 0.12);
   }
 }
 
@@ -32,10 +32,10 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  border: 1px solid $color-line;
+  border: 1px solid $color-ink;
   border-radius: 50%;
   overflow: hidden;
-  background: $color-paper;
+  background: $color-tint;
   transition: box-shadow 0.15s;
 }
 
@@ -55,10 +55,10 @@
   justify-content: center;
   width: 30px;
   height: 30px;
-  border: 2px solid $color-surface;
+  border: 2px solid $color-sheet;
   border-radius: 50%;
-  background: $color-pine;
-  color: $color-paper;
+  background: $color-ink;
+  color: $color-sheet;
   font-size: 12px;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .name {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 14px;
   font-weight: 600;
 }
@@ -92,7 +92,7 @@
 .hint {
   margin: 2px 0 10px;
   max-width: 320px;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
   line-height: 1.45;
   color: $color-ink-soft;
@@ -101,10 +101,9 @@
 .changeButton {
   height: 34px;
   padding: 0 14px;
-  border: 1px solid $color-line;
-  border-radius: $radius-sm;
-  background: $color-surface;
-  font-family: var(--font-manrope);
+  border: 1px solid $color-ink;
+  background: $color-sheet;
+  font-family: var(--font-fira);
   font-size: 13px;
   font-weight: 600;
   color: $color-ink;
@@ -114,8 +113,8 @@
     color 0.15s;
 
   &:hover:not(:disabled) {
-    border-color: $color-pine;
-    color: $color-pine;
+    border-color: $color-ink;
+    color: $color-ink;
   }
 
   &:disabled {
@@ -124,7 +123,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $color-pine;
+    outline: 2px solid $color-ink;
     outline-offset: 2px;
   }
 }

@@ -14,9 +14,9 @@
   gap: 12px;
   width: 100%;
   padding: 12px 16px;
-  border-radius: $radius-sm;
-  color: var(--card-accent-contrast, #{$color-paper});
-  background: var(--card-accent-color, #{$color-pine});
+  border-radius: 8px;
+  color: var(--card-accent-contrast, #{$color-sheet});
+  background: var(--card-accent-color, #{$color-ink});
   font-family: var(--card-font-family, var(--font-manrope));
   transition: filter 0.15s ease;
 

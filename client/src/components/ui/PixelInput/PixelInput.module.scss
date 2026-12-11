@@ -7,7 +7,7 @@
 }
 
 .label {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
   font-weight: 600;
   color: $color-ink-soft;
@@ -21,11 +21,11 @@
 
 .slider {
   flex: 1;
-  accent-color: $color-pine;
+  accent-color: $color-ink;
 }
 
 .value {
-  font-family: var(--font-space-mono);
+  font-family: var(--font-fira);
   font-size: 13px;
   color: $color-ink;
   min-width: 46px;

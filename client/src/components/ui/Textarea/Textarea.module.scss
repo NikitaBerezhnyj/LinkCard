@@ -9,7 +9,7 @@
 }
 
 .label {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
   font-weight: 600;
   color: $color-ink-soft;
@@ -18,11 +18,10 @@
 .textarea {
   min-height: 96px;
   padding: 12px 14px;
-  border: 1px solid $color-line;
-  border-radius: $radius-sm;
-  background: $color-surface;
+  border: 1px solid $color-ink;
+  background: $color-sheet;
   color: $color-ink;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 15px;
   resize: vertical;
 
@@ -31,18 +30,17 @@
   }
 
   &:focus-visible {
-    outline: none;
-    border-color: $color-pine;
-    box-shadow: 0 0 0 3px rgba(44, 95, 74, 0.14);
+    outline: 2px solid $color-ink;
+    outline-offset: 1px;
   }
 }
 
 .textareaError {
-  border-color: $color-clay;
+  border-color: $color-action-deep;
 }
 
 .error {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
-  color: $color-clay;
+  color: $color-action-deep;
 }

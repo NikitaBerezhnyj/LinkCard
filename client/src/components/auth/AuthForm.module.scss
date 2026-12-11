@@ -8,9 +8,9 @@
 
 .forgotLink {
   align-self: flex-end;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
-  color: $color-pine;
+  color: $color-ink;
   margin-top: -8px;
 
   &:hover {
@@ -21,14 +21,14 @@
 .consent {
   margin: 0;
   padding: 4px 8px 12px;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 12px;
   line-height: 1.6;
   text-align: center;
   color: $color-ink-soft;
 
   a {
-    color: $color-pine;
+    color: $color-ink;
     font-weight: 600;
     text-decoration: none;
 
@@ -39,14 +39,14 @@
 }
 
 .formError {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
-  color: $color-clay;
+  color: $color-action-deep;
   margin: 0;
 }
 
 .success {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 15px;
   line-height: 1.6;
   color: $color-ink;

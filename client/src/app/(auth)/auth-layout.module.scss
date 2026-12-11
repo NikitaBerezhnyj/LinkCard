@@ -5,13 +5,13 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: $color-paper;
+  background: $color-mat;
 }
 
 .header {
   @include flex-between;
   padding: 24px 32px;
-  border-bottom: 1px solid $color-line;
+  border-bottom: 1px solid $color-ink;
 }
 
 .main {

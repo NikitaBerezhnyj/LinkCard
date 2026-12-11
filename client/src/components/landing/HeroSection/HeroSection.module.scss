@@ -15,7 +15,8 @@
 .eyebrowLine {
   display: block;
   width: 64px;
-  @include ticket-stub($color-gold);
+  height: 4px;
+  background: $color-ink;
 }
 
 .title {

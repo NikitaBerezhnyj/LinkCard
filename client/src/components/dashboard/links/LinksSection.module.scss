@@ -10,20 +10,19 @@
 .empty {
   padding: 28px 20px;
   text-align: center;
-  border: 1px dashed rgba($color-ink-soft, 0.35);
-  border-radius: $radius-md;
-  background: rgba($color-paper, 0.5);
+  border: 1px dashed $color-ink-soft;
+  background: $color-tint;
 }
 
 .emptyTitle {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 14px;
   font-weight: 600;
 }
 
 .emptyText {
   margin-top: 4px;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
   color: $color-ink-soft;
 }
@@ -34,10 +33,9 @@
   justify-content: center;
   gap: 8px;
   height: 46px;
-  border: 1px dashed rgba($color-ink-soft, 0.35);
-  border-radius: $radius-md;
+  border: 1px dashed $color-ink-soft;
   background: transparent;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 14px;
   font-weight: 600;
   color: $color-ink-soft;
@@ -48,13 +46,13 @@
     background 0.15s;
 
   &:hover {
-    border-color: $color-pine;
-    color: $color-pine;
-    background: rgba($color-pine, 0.05);
+    border-color: $color-ink;
+    color: $color-ink;
+    background: rgba($color-ink, 0.05);
   }
 
   &:focus-visible {
-    outline: 2px solid $color-pine;
+    outline: 2px solid $color-ink;
     outline-offset: 2px;
   }
 }

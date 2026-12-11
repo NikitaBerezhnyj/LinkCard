@@ -6,9 +6,8 @@
   flex-wrap: wrap;
   gap: 12px 16px;
   padding: 16px 20px;
-  border: 1px solid $color-line;
-  border-radius: $radius-md;
-  background: $color-surface;
+  border: 1px solid $color-ink;
+  background: $color-sheet;
 }
 
 .info {
@@ -20,7 +19,7 @@
 }
 
 .label {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
   font-weight: 600;
   color: $color-ink-soft;
@@ -30,7 +29,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-family: var(--font-space-mono);
+  font-family: var(--font-fira);
   font-size: 14px;
   color: $color-ink;
 }
@@ -47,11 +46,10 @@
   gap: 8px;
   height: 36px;
   padding: 0 14px;
-  border: 1px solid $color-pine;
-  border-radius: 999px;
+  border: 1px solid $color-ink;
   background: transparent;
-  color: $color-pine;
-  font-family: var(--font-manrope);
+  color: $color-ink;
+  font-family: var(--font-fira);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -60,22 +58,22 @@
     color 0.15s;
 
   &:hover {
-    background: $color-pine;
-    color: $color-paper;
+    background: $color-ink;
+    color: $color-sheet;
   }
 
   &:focus-visible {
-    outline: 2px solid $color-pine;
+    outline: 2px solid $color-ink;
     outline-offset: 2px;
   }
 }
 
 .primary {
-  background: $color-pine;
-  color: $color-paper;
+  background: $color-action;
+  color: $color-sheet;
 
   &:hover {
-    background: $color-pine-deep;
-    border-color: $color-pine-deep;
+    background: $color-action-deep;
+    border-color: $color-action-deep;
   }
 }

@@ -7,9 +7,8 @@
   height: 48px;
   padding: 0 24px;
   gap: 8px;
-  border-radius: $radius-sm;
   border: 1px solid transparent;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -24,7 +23,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $color-pine;
+    outline: 2px solid $color-ink;
     outline-offset: 2px;
   }
 }
@@ -36,46 +35,46 @@
 }
 
 .primary {
-  background: $color-pine;
-  color: $color-paper;
+  background: $color-action;
+  color: $color-sheet;
 
   &:hover:not(:disabled) {
-    background: $color-pine-deep;
+    background: $color-action-deep;
   }
 }
 
 .ghost {
   background: transparent;
-  border-color: $color-line;
+  border-color: $color-ink;
   color: $color-ink;
 
   &:hover:not(:disabled) {
-    border-color: $color-pine;
-    color: $color-pine;
+    border-color: $color-ink;
+    color: $color-ink;
   }
 }
 
 .invertedPrimary {
-  background: $color-line;
+  background: $color-ink;
   color: $color-ink;
 
   &:hover:not(:disabled) {
-    background: $color-paper;
+    background: $color-tint;
   }
 }
 
 .invertedGhost {
   background: transparent;
-  border-color: rgba($color-paper, 0.4);
-  color: $color-paper;
+  border-color: rgba($color-sheet, 0.4);
+  color: $color-sheet;
 
   &:hover:not(:disabled) {
-    border-color: $color-paper;
-    background: rgba($color-paper, 0.08);
+    border-color: $color-sheet;
+    background: rgba($color-sheet, 0.08);
   }
 
   &:focus-visible {
-    outline-color: $color-paper;
+    outline-color: $color-sheet;
   }
 }
 

@@ -2,16 +2,15 @@
 
 .trigger {
   align-self: flex-start;
-  color: $color-clay;
+  color: $color-action-deep;
 }
 
 .dialog {
   margin: auto;
   max-width: min(420px, calc(100% - 32px));
   padding: 28px;
-  border: 1px solid $color-line;
-  border-radius: $radius-lg;
-  background: $color-surface;
+  border: 1px solid $color-ink;
+  background: $color-sheet;
   color: $color-ink;
   overscroll-behavior: contain;
 
@@ -34,7 +33,7 @@
 }
 
 .dialog .error {
-  color: $color-clay;
+  color: $color-action-deep;
 }
 
 .actions {
@@ -46,6 +45,6 @@
 }
 
 .confirm {
-  background: $color-clay !important;
-  color: $color-surface !important;
+  background: $color-action-deep !important;
+  color: $color-sheet !important;
 }

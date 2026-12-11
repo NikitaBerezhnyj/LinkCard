@@ -8,7 +8,7 @@
   justify-content: center;
   padding: 24px;
 
-  background-color: var(--page-bg-color, #{$color-paper});
+  background-color: var(--page-bg-color, #{$color-sheet});
   background-image: var(--page-bg-image, none);
   background-repeat: no-repeat;
   background-size: cover;
@@ -43,10 +43,10 @@
   height: 36px;
   padding: 0 14px;
 
-  border: 1px solid $color-line;
+  border: 1px solid $color-ink;
   border-radius: 999px;
 
-  background: $color-surface;
+  background: $color-sheet;
   color: $color-ink;
 
   font-family: var(--font-manrope);
@@ -59,12 +59,12 @@
     color 0.15s ease;
 
   &:hover {
-    background: var(--card-accent-color, #{$color-pine});
-    color: var(--card-accent-contrast, #{$color-paper});
+    background: var(--card-accent-color, #{$color-ink});
+    color: var(--card-accent-contrast, #{$color-sheet});
   }
 
   &:focus-visible {
-    outline: 2px solid $color-pine;
+    outline: 2px solid $color-ink;
     outline-offset: 2px;
   }
 }
@@ -97,10 +97,10 @@
   flex-direction: column;
   align-items: center;
 
-  border: 1px solid $color-line;
+  border: 1px solid $color-ink;
   border-radius: 16px;
 
-  background-color: $color-surface;
+  background-color: $color-sheet;
   color: $color-ink;
 
   font-family: var(--card-font-family, var(--font-manrope));
@@ -135,10 +135,10 @@
   align-items: center;
   justify-content: center;
 
-  border: 1px solid $color-line;
+  border: 1px solid $color-ink;
   border-radius: 50%;
 
-  background: $color-surface;
+  background: $color-sheet;
   color: $color-ink;
 
   font-size: 15px;
@@ -151,12 +151,12 @@
   flex-shrink: 0;
 
   &:hover {
-    background: var(--card-accent-color, #{$color-pine});
-    color: var(--card-accent-contrast, #{$color-paper});
+    background: var(--card-accent-color, #{$color-ink});
+    color: var(--card-accent-contrast, #{$color-sheet});
   }
 
   &:focus-visible {
-    outline: 2px solid $color-pine;
+    outline: 2px solid $color-ink;
     outline-offset: 2px;
   }
 }
@@ -175,7 +175,7 @@
   width: 84px;
   height: 84px;
 
-  border: 1px solid $color-line;
+  border: 1px solid $color-ink;
   border-radius: 50%;
 
   object-fit: cover;
@@ -207,14 +207,14 @@
   padding-right: 4px;
 
   scrollbar-width: thin;
-  scrollbar-color: $color-line transparent;
+  scrollbar-color: $color-ink transparent;
 
   &::-webkit-scrollbar {
     width: 4px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background: $color-line;
+    background: $color-ink;
     border-radius: 4px;
   }
 }

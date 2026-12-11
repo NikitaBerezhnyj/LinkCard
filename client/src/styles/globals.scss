@@ -11,22 +11,27 @@ html {
 }
 
 body {
-  background: $color-paper;
+  background: $color-mat;
   color: $color-ink;
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-fira), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: $color-gold;
-  color: $color-ink;
+  background: $color-ink;
+  color: $color-sheet;
   text-shadow: none;
 }
 
 ::-moz-selection {
-  background: $color-gold;
-  color: $color-ink;
+  background: $color-ink;
+  color: $color-sheet;
   text-shadow: none;
+}
+
+:focus-visible {
+  outline: 2px solid $color-ink;
+  outline-offset: 2px;
 }
 
 a {
@@ -37,8 +42,9 @@ a {
 h1,
 h2,
 h3 {
-  font-family: var(--font-piazzolla), serif;
-  font-weight: 600;
+  font-family: var(--font-fira), sans-serif;
+  font-weight: 800;
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: reduce) {

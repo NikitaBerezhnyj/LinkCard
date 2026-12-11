@@ -4,10 +4,10 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba($color-paper, 0.85);
+  background: rgba($color-sheet, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid $color-line;
+  border-bottom: 1px solid $color-ink;
 }
 
 .inner {
@@ -33,14 +33,13 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  border: 1px solid $color-line;
-  background: $color-surface;
+  border: 1px solid $color-ink;
+  background: $color-sheet;
   color: $color-ink-soft;
   cursor: pointer;
 
   &:hover {
-    border-color: $color-clay;
-    color: $color-clay;
+    border-color: $color-action-deep;
+    color: $color-action-deep;
   }
 }

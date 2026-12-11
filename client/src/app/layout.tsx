@@ -4,14 +4,21 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import {
   Caveat,
+  Fira_Sans_Condensed,
   JetBrains_Mono,
   Manrope,
   Piazzolla,
   Rubik,
-  Space_Mono,
   Unbounded
 } from "next/font/google";
 import { Providers } from "./providers";
+
+const fira = Fira_Sans_Condensed({
+  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-fira",
+  display: "swap"
+});
 
 const piazzolla = Piazzolla({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
@@ -22,13 +29,6 @@ const piazzolla = Piazzolla({
 const manrope = Manrope({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   variable: "--font-manrope",
-  display: "swap"
-});
-
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
   display: "swap"
 });
 
@@ -68,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const fontVariables = [
   piazzolla.variable,
   manrope.variable,
-  spaceMono.variable,
+  fira.variable,
   jetbrainsMono.variable,
   unbounded.variable,
   caveat.variable,

@@ -2,7 +2,7 @@
 
 .page {
   min-height: 100vh;
-  background: $color-paper;
+  background: $color-mat;
 }
 
 .loading {
@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 14px;
   color: $color-ink-soft;
 }
@@ -20,8 +20,8 @@
 .spinner {
   width: 28px;
   height: 28px;
-  border: 2px solid $color-line;
-  border-top-color: $color-pine;
+  border: 2px solid $color-ink;
+  border-top-color: $color-ink;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }

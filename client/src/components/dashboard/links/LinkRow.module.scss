@@ -5,21 +5,20 @@
   align-items: center;
   gap: 10px;
   padding: 10px 10px 10px 4px;
-  border: 1px solid $color-line;
-  border-radius: $radius-md;
-  background: $color-surface;
+  border: 1px solid $color-ink;
+  background: $color-sheet;
   transition: border-color 0.15s;
 
   &:hover,
   &:focus-within {
-    border-color: rgba($color-ink-soft, 0.4);
+    border-color: $color-ink-soft;
   }
 }
 
 .dragging {
   position: relative;
   z-index: 2;
-  border-color: $color-pine;
+  border-color: $color-ink;
   box-shadow: 0 12px 28px -12px rgba(34, 32, 27, 0.35);
 }
 
@@ -31,7 +30,7 @@
   height: 40px;
   border: none;
   background: transparent;
-  color: rgba($color-ink-soft, 0.6);
+  color: $color-ink-soft;
   cursor: grab;
   touch-action: none;
   flex-shrink: 0;
@@ -51,8 +50,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: $radius-sm;
-  background: $color-paper;
+  background: $color-tint;
   font-size: 18px;
   color: $color-ink;
   flex-shrink: 0;
@@ -82,7 +80,6 @@
   width: 36px;
   height: 36px;
   border: none;
-  border-radius: $radius-sm;
   background: transparent;
   color: $color-ink-soft;
   cursor: pointer;
@@ -92,8 +89,8 @@
     background 0.15s;
 
   &:hover {
-    color: $color-clay;
-    background: rgba($color-clay, 0.08);
+    color: $color-action-deep;
+    background: rgba($color-action-deep, 0.08);
   }
 }
 

@@ -4,14 +4,14 @@
 .card {
   width: 100%;
   max-width: 400px;
-  background: $color-surface;
-  border: 1px solid $color-line;
-  border-radius: $radius-lg;
+  background: $color-sheet;
+  border: 1px solid $color-ink;
   overflow: hidden;
 }
 
 .stub {
-  @include ticket-stub;
+  height: 8px;
+  background: $color-ink;
 }
 
 .content {
@@ -28,7 +28,7 @@
 }
 
 .subtitle {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 14px;
   color: $color-ink-soft;
   margin: -12px 0 0;
@@ -36,12 +36,12 @@
 
 .footer {
   margin-top: 4px;
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 14px;
   color: $color-ink-soft;
 
   a {
-    color: $color-pine;
+    color: $color-ink;
     font-weight: 600;
 
     &:hover {

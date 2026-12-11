@@ -8,7 +8,7 @@
 }
 
 .label {
-  font-family: var(--font-manrope);
+  font-family: var(--font-fira);
   font-size: 13px;
   font-weight: 600;
   color: $color-ink-soft;
@@ -23,8 +23,7 @@
 .swatch {
   width: 32px;
   height: 32px;
-  border-radius: $radius-sm;
-  border: 1px solid $color-line;
+  border: 1px solid $color-ink;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -33,16 +32,15 @@
   width: 100px;
   height: 32px;
   padding: 0 10px;
-  border: 1px solid $color-line;
-  border-radius: $radius-sm;
-  background: $color-surface;
+  border: 1px solid $color-ink;
+  background: $color-sheet;
   color: $color-ink;
-  font-family: var(--font-space-mono);
+  font-family: var(--font-fira);
   font-size: 13px;
 
   &:focus-visible {
     outline: none;
-    border-color: $color-pine;
+    border-color: $color-ink;
   }
 }
 
@@ -56,8 +54,7 @@
 .presetSwatch {
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  border: 1px solid $color-line;
+  border: 1px solid $color-ink;
   cursor: pointer;
   padding: 0;
   transition:
@@ -71,8 +68,8 @@
 
 .presetActive {
   box-shadow:
-    0 0 0 2px $color-surface,
-    0 0 0 4px $color-pine;
+    0 0 0 2px $color-sheet,
+    0 0 0 4px $color-ink;
 }
 
 .popover {
@@ -81,8 +78,7 @@
   left: 0;
   z-index: 10;
   padding: 12px;
-  background: $color-surface;
-  border: 1px solid $color-line;
-  border-radius: $radius-sm;
+  background: $color-sheet;
+  border: 1px solid $color-ink;
   box-shadow: 0 8px 24px rgba(34, 32, 27, 0.12);
 }

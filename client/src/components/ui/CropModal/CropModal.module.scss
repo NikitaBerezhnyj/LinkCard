@@ -16,8 +16,7 @@
   max-width: 420px;
   display: flex;
   flex-direction: column;
-  background: $color-surface;
-  border-radius: $radius-md;
+  background: $color-sheet;
   overflow: hidden;
 }
 
@@ -37,7 +36,7 @@
 
 .zoomSlider {
   width: 100%;
-  accent-color: $color-pine;
+  accent-color: $color-ink;
 }
 
 .actions {

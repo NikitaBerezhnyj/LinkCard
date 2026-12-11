@@ -19,25 +19,8 @@
 }
 
 @mixin surface-card {
-  background: $color-surface;
-  border: 1px solid $color-line;
-  border-radius: $radius-md;
-}
-
-@mixin ticket-stub($color: $color-gold) {
-  height: 6px;
-  background-image: repeating-linear-gradient(
-    90deg,
-    $color 0,
-    $color 10px,
-    transparent 10px,
-    transparent 20px
-  );
-}
-
-@mixin focus-ring {
-  outline: 2px solid $color-pine;
-  outline-offset: 2px;
+  background: $color-sheet;
+  border: $rule;
 }
 
 @mixin full-screen-section {

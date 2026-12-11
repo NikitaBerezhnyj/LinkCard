@@ -3,7 +3,7 @@
 
 .section {
   @include full-screen-section;
-  background: $color-surface;
+  background: $color-sheet;
 }
 
 .inner {
@@ -46,8 +46,8 @@
     box-shadow 0.2s ease;
 
   &:focus-within {
-    border-color: $color-pine;
-    box-shadow: 0 0 0 3px rgba($color-pine, 0.15);
+    border-color: $color-ink;
+    box-shadow: 0 0 0 3px rgba($color-ink, 0.15);
   }
 }
 
@@ -64,7 +64,7 @@
   height: 48px;
   font-size: 1rem;
   color: $color-ink;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-fira), sans-serif;
 }
 
 .results {
@@ -87,19 +87,18 @@
   gap: 12px;
   padding: 10px;
   border: none;
-  border-radius: 8px;
   background: transparent;
   color: $color-ink;
   text-align: left;
   cursor: pointer;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-fira), sans-serif;
 
   &:hover {
-    background: rgba($color-pine, 0.08);
+    background: rgba($color-ink, 0.08);
   }
 
   &:focus-visible {
-    outline: 2px solid $color-pine;
+    outline: 2px solid $color-ink;
     outline-offset: -2px;
   }
 }
@@ -109,7 +108,6 @@
   width: 36px;
   height: 36px;
   flex-shrink: 0;
-  border-radius: 50%;
 }
 
 .avatar {
@@ -118,7 +116,7 @@
 
 .avatarPlaceholder {
   @include flex-center;
-  background: $color-surface;
+  background: $color-sheet;
   color: $color-ink-soft;
   font-weight: 600;
 }

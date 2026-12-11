@@ -3,7 +3,7 @@
 
 .section {
   @include full-screen-section;
-  background: $color-surface;
+  background: $color-sheet;
 }
 
 .inner {
@@ -12,11 +12,11 @@
 }
 
 .eyebrow {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-fira), monospace;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.8rem;
-  color: $color-pine;
+  color: $color-ink;
 }
 
 .title {
@@ -44,9 +44,9 @@
 }
 
 .number {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-fira), monospace;
   font-size: 1.4rem;
-  color: $color-gold;
+  color: $color-action;
 }
 
 .stepTitle {
