@@ -6,8 +6,8 @@ public static class EmailTemplateRenderer
     {
         ["en"] = "Reset your LinkCard password",
         ["uk"] = "Скидання пароля LinkCard",
-        ["es"] = "Restablece tu contraseña de LinkCard",
-        ["fr"] = "Réinitialise ton mot de passe LinkCard"
+        ["es"] = "Restablezca su contraseña de LinkCard",
+        ["fr"] = "Réinitialisez votre mot de passe LinkCard"
     };
 
     public static string RenderPasswordReset(string locale, string resetLink)
