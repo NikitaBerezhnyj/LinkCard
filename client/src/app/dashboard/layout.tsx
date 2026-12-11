@@ -1,5 +1,7 @@
 "use client";
 
+import { DashboardNav } from "@/components/dashboard/nav/DashboardNav";
+import { ShareLink } from "@/components/dashboard/share/ShareLink";
 import { AppHeader } from "@/components/ui/AppHeader/AppHeader";
 import { IconButton } from "@/components/ui/IconButton/IconButton";
 import { useLogout } from "@/hooks/auth/useLogout";
@@ -41,7 +43,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className={styles.page}>
-      <AppHeader>
+      <AppHeader nav={<DashboardNav />}>
         <IconButton
           onClick={() => logout.mutate()}
           disabled={logout.isPending}
@@ -50,7 +52,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <FaArrowRightFromBracket />
         </IconButton>
       </AppHeader>
-      <main className={styles.main}>{children}</main>
+      <main className={styles.main}>
+        <ShareLink username={user.username} />
+        {children}
+      </main>
     </div>
   );
 }

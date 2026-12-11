@@ -34,7 +34,7 @@ async function chooseImage(page: Page, button: string) {
 
 test("edit the card, then see it as a visitor", async ({ page, browser }) => {
   const { username } = await signUp(page);
-  await page.goto("/dashboard");
+  await page.goto("/dashboard/profile");
 
   await page.getByLabel("About you").fill(`Written by a test ${"x".repeat(120)}`);
   await page.getByRole("button", { name: "Save changes" }).click();
@@ -44,12 +44,14 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
   await page.getByRole("button", { name: "Apply" }).click();
   await expect(page.getByText("Photo updated")).toBeVisible();
 
+  await page.getByRole("link", { name: "Links" }).click();
   await page.getByRole("button", { name: "Add link" }).click();
   await page.getByLabel("Title").last().fill("My site");
   await page.getByLabel("Link", { exact: true }).last().fill("example.com");
   await page.getByRole("button", { name: "Save links" }).click();
   await expect(page.getByText("Links saved")).toBeVisible();
 
+  await page.getByRole("link", { name: "Design" }).click();
   await page.getByRole("button", { name: "Use color #b23b2e" }).click();
   await page.getByRole("radio", { name: "Image" }).click();
   await chooseImage(page, "Choose a background image");

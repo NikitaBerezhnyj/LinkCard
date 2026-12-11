@@ -172,12 +172,12 @@
   },
   "Dashboard": {
     "nav": {
+      "sections": "Sections",
+      "links": "Liens",
+      "design": "Style",
+      "profile": "Profil",
+      "settings": "Compte",
       "logout": "Se déconnecter"
-    },
-    "intro": {
-      "eyebrow": "Tableau de bord",
-      "title": "Ta carte",
-      "subtitle": "Profil, liens et apparence : tout ce que voient tes visiteurs."
     },
     "share": {
       "title": "Lien de votre carte",

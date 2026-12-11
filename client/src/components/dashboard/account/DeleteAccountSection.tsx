@@ -16,7 +16,7 @@ export function DeleteAccountSection() {
   const apiError = useApiError();
 
   return (
-    <Panel title={t("title")} description={t("description")}>
+    <Panel pageTitle title={t("title")} description={t("description")}>
       <Button
         type="button"
         variant="ghost"

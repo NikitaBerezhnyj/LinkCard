@@ -23,4 +23,4 @@ export async function logIn(page: Page, email: string, password = PASSWORD) {
   await page.getByRole("button", { name: "Log in" }).click();
 }
 
-export const dashboard = (page: Page) => page.getByRole("heading", { name: "Your card", exact: true });
+export const dashboard = (page: Page) => page.getByRole("heading", { name: "Links", exact: true, level: 1 });

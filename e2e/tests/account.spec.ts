@@ -56,7 +56,7 @@ test("reset a forgotten password from the email", async ({ page, context }) => {
 
 test("delete the account and its card", async ({ page }) => {
   const { username } = await signUp(page);
-  await page.goto("/dashboard");
+  await page.goto("/dashboard/settings");
 
   await page.getByRole("button", { name: "Delete account" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Delete account" }).click();

@@ -82,6 +82,7 @@ export function StylesSection({ user }: { user: IUser }) {
 
   return (
     <Panel
+      pageTitle
       title={t("title")}
       description={t("description")}
       hint={isDirty ? tCommon("unsaved") : undefined}

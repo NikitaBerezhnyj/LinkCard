@@ -10,6 +10,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       {children}
       <Toaster
         position="bottom-right"
+        mobileOffset={{ bottom: 80 }}
         toastOptions={{
           style: {
             fontFamily: "var(--font-fira)",

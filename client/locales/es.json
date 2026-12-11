@@ -172,12 +172,12 @@
   },
   "Dashboard": {
     "nav": {
+      "sections": "Secciones",
+      "links": "Enlaces",
+      "design": "Diseño",
+      "profile": "Perfil",
+      "settings": "Cuenta",
       "logout": "Cerrar sesión"
-    },
-    "intro": {
-      "eyebrow": "Panel de control",
-      "title": "Tu tarjeta",
-      "subtitle": "Perfil, enlaces y aspecto: todo lo que ven tus visitantes."
     },
     "share": {
       "title": "Enlace de tu tarjeta",

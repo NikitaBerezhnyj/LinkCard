@@ -172,12 +172,12 @@
   },
   "Dashboard": {
     "nav": {
+      "sections": "Sections",
+      "links": "Links",
+      "design": "Design",
+      "profile": "Profile",
+      "settings": "Account",
       "logout": "Log out"
-    },
-    "intro": {
-      "eyebrow": "Dashboard",
-      "title": "Your card",
-      "subtitle": "Profile, links and look — everything your visitors see."
     },
     "share": {
       "title": "Your card link",
