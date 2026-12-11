@@ -1,5 +1,6 @@
 "use client";
 
+import { CardPreview, CardPreviewDialog } from "@/components/dashboard/preview/CardPreview";
 import { DashboardNav } from "@/components/dashboard/nav/DashboardNav";
 import { ShareLink } from "@/components/dashboard/share/ShareLink";
 import { AppHeader } from "@/components/ui/AppHeader/AppHeader";
@@ -7,9 +8,10 @@ import { IconButton } from "@/components/ui/IconButton/IconButton";
 import { useLogout } from "@/hooks/auth/useLogout";
 import { useCurrentUser } from "@/hooks/dashboard/useCurrentUser";
 import { useAuthStore } from "@/stores/authStore";
+import { claimDrafts, resetDrafts } from "@/stores/draftStore";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { FaArrowRightFromBracket } from "react-icons/fa6";
 import styles from "./dashboard-layout.module.scss";
 
@@ -21,8 +23,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const clearAuth = useAuthStore(state => state.clearAuth);
   const { data: user, isLoading, isError } = useCurrentUser();
 
+  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+
+  useEffect(() => {
+    if (user) claimDrafts(user.id);
+  }, [user]);
+
   useEffect(() => {
     if (isError) {
+      resetDrafts();
       clearAuth();
       router.replace("/login");
     }
@@ -43,7 +52,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className={styles.page}>
-      <AppHeader nav={<DashboardNav />}>
+      <AppHeader nav={<DashboardNav onPreview={() => setIsPreviewOpen(true)} />}>
         <IconButton
           onClick={() => logout.mutate()}
           disabled={logout.isPending}
@@ -53,9 +62,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </IconButton>
       </AppHeader>
       <main className={styles.main}>
-        <ShareLink username={user.username} />
-        {children}
+        <div className={styles.editor}>
+          <ShareLink username={user.username} />
+          {children}
+        </div>
+        <aside className={styles.preview}>
+          <CardPreview user={user} />
+        </aside>
       </main>
+      {isPreviewOpen && <CardPreviewDialog user={user} onClose={() => setIsPreviewOpen(false)} />}
     </div>
   );
 }

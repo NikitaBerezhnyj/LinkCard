@@ -6,11 +6,11 @@ import { TextField } from "@/components/ui/TextField/TextField";
 import { Textarea } from "@/components/ui/Textarea/Textarea";
 import { useUpdateProfile } from "@/hooks/dashboard/useUpdateProfile";
 import { useValidationError } from "@/hooks/useValidationError";
-import { ProfileFormValues, profileSchema } from "@/schemas/profileSchema";
+import { profileSchema } from "@/schemas/profileSchema";
+import { IProfileDraft, keepIfChanged, useDraftStore } from "@/stores/draftStore";
 import { IUser } from "@/types/user";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { useForm } from "react-hook-form";
+import { ChangeEvent, FormEvent, useState } from "react";
 import { AvatarUploader } from "./AvatarUploader";
 import styles from "./ProfileSection.module.scss";
 
@@ -19,70 +19,55 @@ export function ProfileSection({ user }: { user: IUser }) {
   const tCommon = useTranslations("Common");
   const errText = useValidationError();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isDirty }
-  } = useForm<ProfileFormValues>({
-    resolver: zodResolver(profileSchema),
-    values: {
-      username: user.username,
-      email: user.email,
-      bio: user.bio ?? ""
-    }
-  });
+  const draft = useDraftStore(state => state.profile);
+  const saved = { username: user.username, email: user.email, bio: user.bio ?? "" };
+  const values = draft ?? saved;
+  const [showErrors, setShowErrors] = useState(false);
   const updateProfile = useUpdateProfile();
+
+  const issues = showErrors ? profileSchema.safeParse(values).error?.issues : undefined;
+  const field = (name: keyof IProfileDraft) => ({
+    id: name,
+    value: values[name],
+    error: errText(issues?.find(issue => issue.path[0] === name)?.message),
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      useDraftStore.setState({
+        profile: keepIfChanged({ ...values, [name]: event.target.value }, saved)
+      })
+  });
+
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    const result = profileSchema.safeParse(values);
+    if (!result.success) {
+      setShowErrors(true);
+      return;
+    }
+    setShowErrors(false);
+    updateProfile.mutate({ ...result.data, bio: values.bio.trim() });
+  }
 
   return (
     <Panel
       pageTitle
       title={t("title")}
       description={t("description")}
-      hint={isDirty ? tCommon("unsaved") : undefined}
+      hint={draft ? tCommon("unsaved") : undefined}
       footer={
-        <Button type="submit" form="profile-form" disabled={!isDirty || updateProfile.isPending}>
+        <Button type="submit" form="profile-form" disabled={!draft || updateProfile.isPending}>
           {updateProfile.isPending ? tCommon("saving") : t("save")}
         </Button>
       }
     >
       <AvatarUploader avatarUrl={user.avatar} username={user.username} />
 
-      <form
-        id="profile-form"
-        className={styles.form}
-        onSubmit={handleSubmit(values => {
-          const payload = {
-            ...values,
-            bio: values.bio?.trim()
-          };
-
-          updateProfile.mutate(payload);
-        })}
-      >
+      <form id="profile-form" className={styles.form} onSubmit={handleSubmit} noValidate>
         <div className={styles.row}>
-          <TextField
-            id="username"
-            label={t("username")}
-            error={errText(errors.username?.message)}
-            {...register("username")}
-          />
-          <TextField
-            id="email"
-            type="email"
-            label={t("email")}
-            error={errText(errors.email?.message)}
-            {...register("email")}
-          />
+          <TextField label={t("username")} {...field("username")} />
+          <TextField type="email" label={t("email")} {...field("email")} />
         </div>
 
-        <Textarea
-          id="bio"
-          label={t("bio")}
-          placeholder={t("bioPlaceholder")}
-          rows={3}
-          error={errText(errors.bio?.message)}
-          {...register("bio")}
-        />
+        <Textarea label={t("bio")} placeholder={t("bioPlaceholder")} rows={3} {...field("bio")} />
       </form>
     </Panel>
   );

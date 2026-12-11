@@ -91,6 +91,21 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
   await visitor.close();
 });
 
+test("keep an unsaved draft while switching sections", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/dashboard/profile");
+
+  await page.getByLabel("About you").fill("Not saved yet");
+  await expect(page.getByRole("complementary").getByText("Not saved yet")).toBeVisible();
+  await page.getByRole("link", { name: "Links" }).click();
+  await page.getByRole("link", { name: "Profile" }).click();
+  await expect(page.getByLabel("About you")).toHaveValue("Not saved yet");
+
+  const warning = page.waitForEvent("dialog");
+  await page.close({ runBeforeUnload: true });
+  expect((await warning).type()).toBe("beforeunload");
+});
+
 test("find a card from the landing page", async ({ page }) => {
   const { username } = await signUp(page);
 

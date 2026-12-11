@@ -5,9 +5,9 @@ import { Panel } from "@/components/ui/Panel/Panel";
 import { MAX_LINKS } from "@/constants/constants";
 import { useUpdateLinks } from "@/hooks/dashboard/useUpdateLinks";
 import { linkSchema } from "@/schemas/linkSchema";
+import { keepIfChanged, useDraftStore } from "@/stores/draftStore";
 import { IEditableLink } from "@/types/links";
 import { IUser } from "@/types/user";
-import { normalizeLinkUrl } from "@/utils/linkNormalize";
 import { createEmptyLink, toEditableLinks } from "@/utils/toEditableLinks";
 import {
   DndContext,
@@ -24,41 +24,38 @@ import { FaPlus } from "react-icons/fa6";
 import { LinkRow } from "./LinkRow";
 import styles from "./LinksSection.module.scss";
 
-function toSnapshot(items: { title: string; url: string }[]) {
-  return JSON.stringify(items.map(item => [item.title.trim(), normalizeLinkUrl(item.url.trim())]));
-}
-
 export function LinksSection({ user }: { user: IUser }) {
   const t = useTranslations("Dashboard.links");
   const tCommon = useTranslations("Common");
-  const [links, setLinks] = useState<IEditableLink[]>(() => toEditableLinks(user.links));
-  const [savedSnapshot, setSavedSnapshot] = useState(() => toSnapshot(toEditableLinks(user.links)));
+  const draft = useDraftStore(state => state.links);
+  const saved = toEditableLinks(user.links);
+  const links = draft ?? saved;
+  const setLinks = (next: IEditableLink[]) =>
+    useDraftStore.setState({ links: keepIfChanged(next, saved) });
   const updateLinks = useUpdateLinks();
   const [showErrors, setShowErrors] = useState(false);
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
   function handleChange(key: string, patch: Partial<IEditableLink>) {
-    setLinks(prev => prev.map(link => (link.key === key ? { ...link, ...patch } : link)));
+    setLinks(links.map(link => (link.key === key ? { ...link, ...patch } : link)));
   }
 
   function handleRemove(key: string) {
-    setLinks(prev => prev.filter(link => link.key !== key));
+    setLinks(links.filter(link => link.key !== key));
   }
 
   function handleAdd() {
-    setLinks(prev => [...prev, createEmptyLink()]);
+    setLinks([...links, createEmptyLink()]);
   }
 
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
 
-    setLinks(prev => {
-      const oldIndex = prev.findIndex(link => link.key === active.id);
-      const newIndex = prev.findIndex(link => link.key === over.id);
-      return arrayMove(prev, oldIndex, newIndex);
-    });
+    const oldIndex = links.findIndex(link => link.key === active.id);
+    const newIndex = links.findIndex(link => link.key === over.id);
+    setLinks(arrayMove(links, oldIndex, newIndex));
   }
 
   function handleSave() {
@@ -73,17 +70,10 @@ export function LinksSection({ user }: { user: IUser }) {
       payload.push({ id: link.id, ...result.data });
     }
 
-    updateLinks.mutate(payload, {
-      onSuccess: updatedUser => {
-        const next = toEditableLinks(updatedUser.links);
-        setLinks(next);
-        setSavedSnapshot(toSnapshot(next));
-        setShowErrors(false);
-      }
-    });
+    updateLinks.mutate(payload, { onSuccess: () => setShowErrors(false) });
   }
 
-  const isDirty = toSnapshot(links) !== savedSnapshot;
+  const isDirty = draft !== null;
 
   return (
     <Panel

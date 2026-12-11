@@ -1,4 +1,5 @@
 import { logoutRequest } from "@/services/authServices";
+import { resetDrafts } from "@/stores/draftStore";
 import { deleteCurrentUser } from "@/services/userServices";
 import { useMutation } from "@tanstack/react-query";
 
@@ -10,6 +11,9 @@ export function useDeleteAccount() {
       await logoutRequest();
     },
     // A full load drops the token and every cached query at once.
-    onSuccess: () => window.location.replace("/")
+    onSuccess: () => {
+      resetDrafts();
+      window.location.replace("/");
+    }
   });
 }

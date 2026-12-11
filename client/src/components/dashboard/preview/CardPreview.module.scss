@@ -1,0 +1,26 @@
+@use "../../../styles/variables" as *;
+
+.dialog {
+  padding: 0;
+  height: min(720px, calc(100% - 32px));
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 4px 16px;
+  border-bottom: $rule;
+  font-weight: 700;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}

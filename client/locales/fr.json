@@ -171,7 +171,13 @@
     ]
   },
   "Dashboard": {
+    "preview": {
+      "title": "Aperçu de la carte",
+      "close": "Fermer"
+    },
     "nav": {
+      "preview": "Aperçu",
+      "unsaved": "Non enregistré",
       "sections": "Sections",
       "links": "Liens",
       "design": "Style",

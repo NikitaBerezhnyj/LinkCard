@@ -171,7 +171,13 @@
     ]
   },
   "Dashboard": {
+    "preview": {
+      "title": "Card preview",
+      "close": "Close"
+    },
     "nav": {
+      "preview": "Preview",
+      "unsaved": "Unsaved",
       "sections": "Sections",
       "links": "Links",
       "design": "Design",

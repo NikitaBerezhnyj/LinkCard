@@ -6,6 +6,7 @@
 }
 
 .item {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -33,7 +34,28 @@
   }
 }
 
+.unsaved {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $color-action;
+}
+
+.preview {
+  display: none;
+}
+
 @media (max-width: ($breakpoint-lg - 1px)) {
+  .preview {
+    display: flex;
+  }
+
+  .unsaved {
+    position: absolute;
+    top: 6px;
+    right: calc(50% - 18px);
+  }
+
   .nav {
     position: fixed;
     inset: auto 0 0;
@@ -58,7 +80,7 @@
       font-size: 1.1rem;
     }
 
-    span {
+    > span:not(.unsaved) {
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;

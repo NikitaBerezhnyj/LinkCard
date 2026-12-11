@@ -1,6 +1,5 @@
 "use client";
 
-import { PublicCard } from "@/components/card/PublicCard/PublicCard";
 import { Button } from "@/components/ui/Button/Button";
 import { ColorField } from "@/components/ui/ColorField/ColorField";
 import { Panel } from "@/components/ui/Panel/Panel";
@@ -8,55 +7,39 @@ import { CARD_FONT_OPTIONS, getCardFont, ICardFont } from "@/constants/cardFonts
 import { ACCENT_COLOR_PRESETS } from "@/constants/colorPresets";
 import { useUpdateStyles } from "@/hooks/dashboard/useUpdateStyles";
 import { useUploadBackground } from "@/hooks/dashboard/useUploadBackground";
-import { IBackground, IBackgroundType, IUserStyles } from "@/types/styles";
+import { keepIfChanged, setBackgroundImage, useDraftStore } from "@/stores/draftStore";
+import { IBackground, IUserStyles } from "@/types/styles";
 import { IUser } from "@/types/user";
 import { getObjectDiff } from "@/utils/diff";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { BackgroundControls } from "./controls/BackgroundControls";
 import styles from "./StylesSection.module.scss";
-
-interface PendingBackgroundImage {
-  file: File;
-  previewUrl: string;
-}
 
 export function StylesSection({ user }: { user: IUser }) {
   const t = useTranslations("Dashboard.styles");
   const tCommon = useTranslations("Common");
-  const [draft, setDraft] = useState<IUserStyles>(user.styles);
-  const [pendingImage, setPendingImage] = useState<PendingBackgroundImage | null>(null);
+  const draft = useDraftStore(state => state.styles);
+  const image = useDraftStore(state => state.image);
+  const current = draft ?? user.styles;
   const updateStyles = useUpdateStyles();
   const uploadBackground = useUploadBackground();
 
-  function updateFont(font: ICardFont) {
-    setDraft(prev => ({ ...prev, font }));
-  }
-
-  function updateAccentColor(accentColor: string) {
-    setDraft(prev => ({ ...prev, accentColor }));
-  }
-
-  function updateBackgroundType(type: IBackgroundType) {
-    setDraft(prev => ({ ...prev, background: { ...prev.background, type } }));
-  }
+  const update = (next: IUserStyles) =>
+    useDraftStore.setState({ styles: keepIfChanged(next, user.styles) });
 
   function updateBackground(patch: Partial<IBackground>) {
-    setDraft(prev => ({ ...prev, background: { ...prev.background, ...patch } }));
+    update({ ...current, background: { ...current.background, ...patch } });
   }
 
   function handleSelectBackgroundImage(file: File) {
-    if (pendingImage) URL.revokeObjectURL(pendingImage.previewUrl);
-
-    const previewUrl = URL.createObjectURL(file);
-    setPendingImage({ file, previewUrl });
-    setDraft(prev => ({ ...prev, background: { ...prev.background, type: "image" } }));
+    setBackgroundImage(file);
+    updateBackground({ type: "image" });
   }
 
   async function handleSave() {
-    if (pendingImage) {
+    if (image) {
       try {
-        await uploadBackground.mutateAsync(pendingImage.file);
+        await uploadBackground.mutateAsync(image.file);
       } catch {
         return;
       }
@@ -65,19 +48,18 @@ export function StylesSection({ user }: { user: IUser }) {
     // The upload has already stored the image, and the API accepts no image field here.
     const diff = getObjectDiff(
       user.styles as unknown as Record<string, unknown>,
-      draft as unknown as Record<string, unknown>
+      current as unknown as Record<string, unknown>
     ) as Partial<IUserStyles>;
 
-    updateStyles.mutate(diff, { onSuccess: updated => handleReset(updated.styles) });
+    updateStyles.mutate(diff);
   }
 
-  function handleReset(saved: IUserStyles) {
-    if (pendingImage) URL.revokeObjectURL(pendingImage.previewUrl);
-    setPendingImage(null);
-    setDraft(saved);
+  function handleCancel() {
+    setBackgroundImage(null);
+    useDraftStore.setState({ styles: null });
   }
 
-  const isDirty = pendingImage !== null || JSON.stringify(draft) !== JSON.stringify(user.styles);
+  const isDirty = draft !== null || image !== null;
   const isSaving = updateStyles.isPending || uploadBackground.isPending;
 
   return (
@@ -88,12 +70,7 @@ export function StylesSection({ user }: { user: IUser }) {
       hint={isDirty ? tCommon("unsaved") : undefined}
       footer={
         <>
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => handleReset(user.styles)}
-            disabled={!isDirty}
-          >
+          <Button type="button" variant="ghost" onClick={handleCancel} disabled={!isDirty}>
             {t("cancel")}
           </Button>
           <Button type="button" onClick={handleSave} disabled={!isDirty || isSaving}>
@@ -102,64 +79,44 @@ export function StylesSection({ user }: { user: IUser }) {
         </>
       }
     >
-      <div className={styles.layout}>
-        <div className={styles.controls}>
-          <div className={styles.field}>
-            <label className={styles.label} htmlFor="card-font">
-              {t("font")}
-            </label>
-            <select
-              id="card-font"
-              className={styles.select}
-              value={draft.font}
-              onChange={e => updateFont(e.target.value as ICardFont)}
-              style={{ fontFamily: getCardFont(draft.font).family }}
-            >
-              {CARD_FONT_OPTIONS.map(option => (
-                <option key={option.id} value={option.id} style={{ fontFamily: option.family }}>
-                  {option.name} — {t(`fonts.${option.id}`)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <ColorField
-            label={t("accent")}
-            value={draft.accentColor}
-            onChange={updateAccentColor}
-            presets={ACCENT_COLOR_PRESETS}
-          />
-
-          <BackgroundControls
-            value={{
-              ...draft.background,
-              image: pendingImage?.previewUrl ?? draft.background.image
-            }}
-            accentColor={draft.accentColor}
-            isUploading={uploadBackground.isPending}
-            onTypeChange={updateBackgroundType}
-            onChange={updateBackground}
-            onSelectImage={handleSelectBackgroundImage}
-          />
+      <div className={styles.controls}>
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="card-font">
+            {t("font")}
+          </label>
+          <select
+            id="card-font"
+            className={styles.select}
+            value={current.font}
+            onChange={e => update({ ...current, font: e.target.value as ICardFont })}
+            style={{ fontFamily: getCardFont(current.font).family }}
+          >
+            {CARD_FONT_OPTIONS.map(option => (
+              <option key={option.id} value={option.id} style={{ fontFamily: option.family }}>
+                {option.name} — {t(`fonts.${option.id}`)}
+              </option>
+            ))}
+          </select>
         </div>
 
-        <div className={styles.previewSlot}>
-          <span className={styles.label}>{t("preview")}</span>
-          <div className={styles.preview}>
-            <PublicCard
-              user={{
-                ...user,
-                styles: pendingImage
-                  ? {
-                      ...draft,
-                      background: { ...draft.background, image: pendingImage.previewUrl }
-                    }
-                  : draft
-              }}
-              cardUrl={`${window.location.origin}/users/${user.username}`}
-            />
-          </div>
-        </div>
+        <ColorField
+          label={t("accent")}
+          value={current.accentColor}
+          onChange={accentColor => update({ ...current, accentColor })}
+          presets={ACCENT_COLOR_PRESETS}
+        />
+
+        <BackgroundControls
+          value={{
+            ...current.background,
+            image: image?.url ?? current.background.image
+          }}
+          accentColor={current.accentColor}
+          isUploading={uploadBackground.isPending}
+          onTypeChange={type => updateBackground({ type })}
+          onChange={updateBackground}
+          onSelectImage={handleSelectBackgroundImage}
+        />
       </div>
     </Panel>
   );

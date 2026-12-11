@@ -171,7 +171,13 @@
     ]
   },
   "Dashboard": {
+    "preview": {
+      "title": "Vista de la tarjeta",
+      "close": "Cerrar"
+    },
     "nav": {
+      "preview": "Vista",
+      "unsaved": "Sin guardar",
       "sections": "Secciones",
       "links": "Enlaces",
       "design": "Diseño",

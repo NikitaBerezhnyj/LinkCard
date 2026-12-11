@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useApiError } from "@/hooks/useApiError";
+import { useDraftStore } from "@/stores/draftStore";
 
 type UpdateProfilePayload = Pick<IUpdateUserPayload, "username" | "email" | "bio">;
 
@@ -17,6 +18,7 @@ export function useUpdateProfile() {
 
     onSuccess: user => {
       queryClient.setQueryData<IUser>(["currentUser"], user);
+      useDraftStore.setState({ profile: null });
       toast.success(t("profile"));
     },
 

@@ -172,7 +172,13 @@
     ]
   },
   "Dashboard": {
+    "preview": {
+      "title": "Перегляд картки",
+      "close": "Закрити"
+    },
     "nav": {
+      "preview": "Перегляд",
+      "unsaved": "Не збережено",
       "sections": "Розділи",
       "links": "Посилання",
       "design": "Вигляд",
