@@ -377,5 +377,10 @@
     "title": "Algo salió mal",
     "text": "No se pudo cargar la página.",
     "retry": "Reintentar"
+  },
+  "Offline": {
+    "title": "Sin conexión",
+    "text": "LinkCard necesita conexión para abrir esta página. Revise su red e inténtelo de nuevo.",
+    "retry": "Intentarlo de nuevo"
   }
 }

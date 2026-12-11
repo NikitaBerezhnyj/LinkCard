@@ -377,5 +377,10 @@
     "title": "Something went wrong",
     "text": "The page could not be loaded.",
     "retry": "Try again"
+  },
+  "Offline": {
+    "title": "You are offline",
+    "text": "LinkCard needs a connection to open this page. Check your network and try again.",
+    "retry": "Try again"
   }
 }

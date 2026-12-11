@@ -377,5 +377,10 @@
     "title": "Une erreur s'est produite",
     "text": "La page n'a pas pu être chargée.",
     "retry": "Réessayer"
+  },
+  "Offline": {
+    "title": "Vous êtes hors ligne",
+    "text": "LinkCard a besoin d'une connexion pour ouvrir cette page. Vérifiez votre réseau et réessayez.",
+    "retry": "Réessayer"
   }
 }
