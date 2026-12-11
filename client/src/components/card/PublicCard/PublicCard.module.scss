@@ -34,6 +34,7 @@
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--card-font-family);
+  text-align: left;
   --line: 2px solid var(--card-ink);
 
   ::selection {
