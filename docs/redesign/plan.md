@@ -82,7 +82,7 @@ Each phase ends with lint, tests and build passing, and its commits on `dev`.
 - [x] 3. Server: display name and card style changes, with a migration and tests. The client already uses the four font ids; `cardColor` is not drawn until phase 4.
 - [x] 4. Public card.
 - [x] 5. Dashboard and card editor.
-- [ ] 6. Landing.
+- [x] 6. Landing.
 - [ ] 7. Auth, privacy, 404, error, password reset email.
 - [ ] 8. Stress test (long names, empty states, French and Spanish strings, 320px, keyboard), polish, "after" screenshots, `docs/DESIGN.md`.
 
