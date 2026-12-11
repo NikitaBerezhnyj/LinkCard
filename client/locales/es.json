@@ -2,7 +2,7 @@
   "Common": {
     "loading": "Cargando...",
     "saving": "Guardando...",
-    "unsaved": "Tienes cambios sin guardar",
+    "unsaved": "Tiene cambios sin guardar",
     "language": "Idioma",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
@@ -14,18 +14,18 @@
     "usernameMax": "Máximo 32 caracteres",
     "emailInvalid": "Correo electrónico no válido",
     "bioMax": "Máximo 280 caracteres",
-    "passwordRequired": "Introduce tu contraseña",
+    "passwordRequired": "Introduzca su contraseña",
     "passwordMin": "Mínimo 8 caracteres",
-    "passwordUpper": "Añade una letra latina mayúscula",
-    "passwordLower": "Añade una letra latina minúscula",
-    "passwordDigit": "Añade un número",
-    "passwordSymbol": "Añade un símbolo, por ejemplo ! o #",
+    "passwordUpper": "Añada una letra latina mayúscula",
+    "passwordLower": "Añada una letra latina minúscula",
+    "passwordDigit": "Añada un número",
+    "passwordSymbol": "Añada un símbolo, por ejemplo ! o #",
     "usernameChars": "Solo letras latinas, números, punto, guion y guion bajo",
     "usernameReserved": "Este nombre de usuario está reservado",
-    "linkTitleRequired": "Escribe un título",
+    "linkTitleRequired": "Escriba un título",
     "linkTitleMax": "Máximo 100 caracteres",
-    "linkUrlRequired": "Escribe un enlace",
-    "linkUrlInvalid": "Escribe una dirección web, un correo o un teléfono",
+    "linkUrlRequired": "Escriba un enlace",
+    "linkUrlInvalid": "Escriba una dirección web, un correo o un teléfono",
     "linkUrlMax": "El enlace es demasiado largo",
     "displayNameMax": "El nombre visible puede tener como máximo 64 caracteres"
   },
@@ -35,18 +35,18 @@
     "DuplicateEmail": "Este correo ya está registrado",
     "DuplicateUserName": "Este nombre de usuario ya está en uso",
     "InvalidToken": "El enlace de restablecimiento no es válido o ha caducado",
-    "UnsupportedImage": "Usa una imagen JPEG, PNG, WebP o GIF",
+    "UnsupportedImage": "Use una imagen JPEG, PNG, WebP o GIF",
     "ImageTooSmall": "La imagen es demasiado pequeña: mínimo 100×100 para la foto, 400×200 para el fondo",
     "ImageTooLarge": "La imagen es demasiado grande: máximo 8000×8000",
     "FileTooLarge": "El archivo supera los 10 MB",
-    "InvalidData": "Revisa los datos introducidos",
-    "TooManyRequests": "Demasiados intentos. Prueba de nuevo en un minuto",
-    "Unknown": "Algo salió mal. Inténtalo de nuevo"
+    "InvalidData": "Revise los datos introducidos",
+    "TooManyRequests": "Demasiados intentos. Pruebe de nuevo en un minuto",
+    "Unknown": "Algo salió mal. Inténtelo de nuevo"
   },
   "Landing": {
     "meta": {
       "title": "LinkCard",
-      "description": "Crea una tarjeta personal de enlaces: reúne todos tus enlaces, redes sociales y contactos en un solo lugar, personaliza su aspecto y compártela con un código QR.",
+      "description": "Cree una tarjeta personal de enlaces: reúna todos sus enlaces, redes sociales y contactos en un solo lugar, personalice su aspecto y compártala con un código QR.",
       "keywords": [
         "link in bio",
         "tarjeta de presentación digital",
@@ -54,9 +54,9 @@
         "perfil con código QR",
         "linkcard"
       ],
-      "ogDescription": "Una tarjeta personal de enlaces con tus enlaces, tu estilo y un código QR.",
+      "ogDescription": "Una tarjeta personal de enlaces con sus enlaces, su estilo y un código QR.",
       "twitterDescription": "Una tarjeta personal de enlaces con estilo propio y un código QR.",
-      "jsonLdDescription": "LinkCard es un servicio para crear una tarjeta personal de enlaces con tus enlaces, un estilo propio y un código QR."
+      "jsonLdDescription": "LinkCard es un servicio para crear una tarjeta personal de enlaces con sus enlaces, un estilo propio y un código QR."
     },
     "auth": {
       "goToDashboard": "Ir al panel",
@@ -65,8 +65,8 @@
       "login": "Iniciar sesión"
     },
     "hero": {
-      "title": "Quién eres, qué haces y cómo contactarte",
-      "subtitle": "Una tarjeta de presentación en tu propio enlace: foto, unas palabras y tus contactos. Dale la vuelta para mostrar el código QR.",
+      "title": "Quién es usted, qué hace y cómo contactarle",
+      "subtitle": "Una tarjeta de presentación en su propio enlace: foto, unas palabras y sus contactos. Dele la vuelta para mostrar el código QR.",
       "find": "Buscar la tarjeta de alguien"
     },
     "search": {
@@ -74,66 +74,66 @@
       "placeholder": "Por ejemplo, olena",
       "loading": "Buscando...",
       "empty": "No se encontró a nadie",
-      "title": "¿Buscas a alguien?",
-      "subtitle": "Escribe su nombre de usuario."
+      "title": "¿Busca a alguien?",
+      "subtitle": "Escriba su nombre de usuario."
     },
     "howItWorks": {
-      "title": "Del registro a tu tarjeta lista en tres pasos",
+      "title": "Del registro a su tarjeta lista en tres pasos",
       "steps": {
         "account": {
-          "title": "Crea una cuenta",
-          "description": "Registrarte lleva un minuto: solo necesitas un correo electrónico y una contraseña."
+          "title": "Cree una cuenta",
+          "description": "Registrarse lleva un minuto: solo necesita un correo electrónico y una contraseña."
         },
         "setup": {
-          "title": "Configura tu tarjeta",
-          "description": "Añade enlaces, un avatar y una biografía, y elige el estilo que más te guste."
+          "title": "Configure su tarjeta",
+          "description": "Añada enlaces, un avatar y una biografía, y elija el estilo que más le guste."
         },
         "share": {
-          "title": "Compártela",
-          "description": "Envía tu enlace personal o muestra el código QR directamente desde la tarjeta."
+          "title": "Compártala",
+          "description": "Envíe su enlace personal o muestre el código QR directamente desde la tarjeta."
         }
       }
     },
     "finalCta": {
-      "title": "¿Listo para crear tu tarjeta?",
+      "title": "¿Listo para crear su tarjeta?",
       "subtitle": "Es gratis y solo lleva unos minutos."
     },
     "example": {
-      "themes": "Prueba otro tema",
+      "themes": "Pruebe otro tema",
       "demoBio": "Desarrollador • Comparto proyectos y enlaces",
       "demoPortfolio": "Portafolio",
       "title": "Tarjeta de ejemplo",
-      "description": "Elige un tema para ver la diferencia. Después puedes cambiar los colores, la fuente y la forma. El botón QR da la vuelta a la tarjeta."
+      "description": "Elija un tema para ver la diferencia. Después puede cambiar los colores, la fuente y la forma. El botón QR da la vuelta a la tarjeta."
     }
   },
   "Card": {
     "saveContact": "Guardar contacto",
     "bioLabel": "Sobre mí",
-    "createOwn": "Crea tu propia tarjeta",
+    "createOwn": "Cree su propia tarjeta",
     "showQrAria": "Mostrar código QR",
     "backAria": "Volver a la tarjeta",
     "qrCaptions": [
-      "Escanéame",
-      "Escanea esto",
-      "Toca y descubre",
-      "Échale un vistazo",
-      "Encuéntrame",
-      "Saluda",
+      "Escanéeme",
+      "Escanee esto",
+      "Toque y descubra",
+      "Échele un vistazo",
+      "Encuéntreme",
+      "Salude",
       "Aquí estoy",
-      "Vamos, escanéame",
-      "Ya sabes qué hacer",
-      "Dame un escaneo",
-      "Escanea y saluda",
+      "Vamos, escanéeme",
+      "Ya sabe qué hacer",
+      "Deme un escaneo",
+      "Escanee y salude",
       "¿Curiosidad?",
       "¿Qué hay aquí dentro?",
-      "Hazlo",
-      "Asómate",
-      "Ponme a prueba",
+      "Hágalo",
+      "Asómese",
+      "Póngame a prueba",
       "Un pequeño escaneo",
-      "Conóceme en línea",
+      "Conózcame en línea",
       "Más sobre mí",
       "Conectemos",
-      "Encuéntrame en internet",
+      "Encuéntreme en internet",
       "Mi rinconcito",
       "Todos mis enlaces",
       "Lo mejor"
@@ -156,7 +156,7 @@
       "logout": "Cerrar sesión"
     },
     "share": {
-      "title": "Enlace de tu tarjeta",
+      "title": "Enlace de su tarjeta",
       "copy": "Copiar enlace",
       "copied": "Copiado",
       "open": "Abrir tarjeta",
@@ -164,37 +164,37 @@
     },
     "profile": {
       "title": "Perfil",
-      "description": "Información básica sobre ti y tu tarjeta.",
+      "description": "Información básica sobre usted y su tarjeta.",
       "username": "Nombre de usuario",
       "email": "Correo electrónico",
-      "bio": "Sobre ti",
-      "bioPlaceholder": "Unas palabras sobre ti: aparecerán en tu tarjeta",
+      "bio": "Sobre usted",
+      "bioPlaceholder": "Unas palabras sobre usted: aparecerán en su tarjeta",
       "save": "Guardar cambios",
       "displayName": "Nombre visible"
     },
     "avatar": {
       "title": "Foto de perfil",
-      "hint": "Elige una imagen: podrás recortarla antes de guardar.",
+      "hint": "Elija una imagen: podrá recortarla antes de guardar.",
       "upload": "Subir foto",
       "change": "Cambiar foto",
       "uploading": "Subiendo..."
     },
     "links": {
       "title": "Enlaces",
-      "description": "Arrastra para cambiar el orden en tu tarjeta.",
+      "description": "Arrastre para cambiar el orden en su tarjeta.",
       "emptyTitle": "Aún no hay enlaces",
-      "emptyText": "Añade tus redes sociales, un sitio web o lo que quieras compartir.",
+      "emptyText": "Añada sus redes sociales, un sitio web o lo que quiera compartir.",
       "add": "Añadir enlace",
       "save": "Guardar enlaces",
       "titleLabel": "Título",
       "urlLabel": "Enlace",
       "dragAria": "Arrastrar para reordenar",
       "removeAria": "Eliminar enlace",
-      "limit": "Puedes añadir hasta {count} enlaces"
+      "limit": "Puede añadir hasta {count} enlaces"
     },
     "styles": {
       "title": "Estilo de la tarjeta",
-      "description": "Personaliza el aspecto de tu tarjeta pública.",
+      "description": "Personalice el aspecto de su tarjeta pública.",
       "font": "Fuente",
       "accent": "Color de los botones",
       "cancel": "Cancelar",
@@ -206,7 +206,7 @@
         "unbounded": "atrevido"
       },
       "cardColor": "Color de la tarjeta",
-      "badColor": "Revisa los códigos de color",
+      "badColor": "Revise los códigos de color",
       "blends": "Los botones se confunden con la tarjeta",
       "fix": "Corregir",
       "shape": "Forma de la tarjeta"
@@ -220,7 +220,7 @@
       "gradientLabel": "Color base del degradado",
       "pickAria": "Elegir una imagen de fondo",
       "imageAlt": "Fondo de la tarjeta",
-      "choose": "Elige una imagen",
+      "choose": "Elija una imagen",
       "change": "Cambiar imagen",
       "uploading": "Subiendo..."
     },
@@ -232,10 +232,10 @@
     },
     "account": {
       "title": "Eliminar la cuenta",
-      "description": "Elimina para siempre tu cuenta y tu tarjeta pública.",
+      "description": "Elimine para siempre su cuenta y su tarjeta pública.",
       "delete": "Eliminar cuenta",
-      "confirmTitle": "¿Eliminar tu cuenta?",
-      "confirmText": "Se eliminarán tu tarjeta, tus enlaces y tus imágenes. No se puede deshacer.",
+      "confirmTitle": "¿Eliminar su cuenta?",
+      "confirmText": "Se eliminarán su tarjeta, sus enlaces y sus imágenes. No se puede deshacer.",
       "cancel": "Cancelar"
     },
     "themes": {
@@ -259,34 +259,34 @@
     "backToLogin": "Volver a iniciar sesión",
     "login": {
       "title": "Iniciar sesión",
-      "subtitle": "Qué bien verte de nuevo. Introduce los datos de tu cuenta.",
-      "noAccount": "¿No tienes cuenta?",
-      "register": "Regístrate",
-      "forgot": "¿Olvidaste tu contraseña?",
+      "subtitle": "Qué bien verle de nuevo. Introduzca los datos de su cuenta.",
+      "noAccount": "¿No tiene cuenta?",
+      "register": "Regístrese",
+      "forgot": "¿Olvidó su contraseña?",
       "submit": "Entrar",
       "pending": "Entrando..."
     },
     "register": {
-      "title": "Crea tu tarjeta",
-      "subtitle": "Te llevará menos de un minuto.",
-      "haveAccount": "¿Ya tienes cuenta?",
-      "login": "Inicia sesión",
+      "title": "Cree su tarjeta",
+      "subtitle": "Le llevará menos de un minuto.",
+      "haveAccount": "¿Ya tiene cuenta?",
+      "login": "Inicie sesión",
       "username": "Nombre de usuario",
       "submit": "Registrarse",
       "pending": "Registrando...",
-      "consent": "Al registrarte aceptas la <link>Política de privacidad</link>"
+      "consent": "Al registrarse acepta la <link>Política de privacidad</link>"
     },
     "forgot": {
-      "title": "Recupera tu contraseña",
-      "subtitle": "Indica tu correo y te enviaremos un enlace para restablecerla.",
+      "title": "Recupere su contraseña",
+      "subtitle": "Indique su correo y le enviaremos un enlace para restablecerla.",
       "submit": "Enviar",
       "pending": "Enviando...",
-      "sentTitle": "Revisa tu correo",
-      "sentText": "Te hemos enviado un correo para restablecer tu contraseña. Sigue el enlace para continuar."
+      "sentTitle": "Revise su correo",
+      "sentText": "Le hemos enviado un correo para restablecer su contraseña. Siga el enlace para continuar."
     },
     "reset": {
       "title": "Nueva contraseña",
-      "subtitle": "Elige una nueva contraseña para tu cuenta.",
+      "subtitle": "Elija una nueva contraseña para su cuenta.",
       "submit": "Guardar nueva contraseña"
     }
   },
@@ -298,7 +298,7 @@
     "processing": "Procesando..."
   },
   "Footer": {
-    "tagline": "Una tarjeta para todos tus enlaces.",
+    "tagline": "Una tarjeta para todos sus enlaces.",
     "legalNav": "Información legal",
     "privacy": "Política de privacidad",
     "rights": "© {year} LinkCard. Todos los derechos reservados."
@@ -334,7 +334,7 @@
       "title": "4. Información pública",
       "p1": "LinkCard permite crear tarjetas personales públicas. La información que el usuario añade a una de ellas puede estar disponible para cualquiera que tenga el enlace directo al perfil.",
       "p2": "Esto puede incluir el nombre de usuario, el avatar, la biografía, los enlaces, el código QR y otros elementos que el usuario haya puesto en su tarjeta pública.",
-      "p3": "No añadas a tu tarjeta pública información que no quieras que otras personas vean."
+      "p3": "No añada a su tarjeta pública información que no quiera que otras personas vean."
     },
     "storage": {
       "title": "5. Almacenamiento y protección de datos",
@@ -362,11 +362,11 @@
     },
     "contacts": {
       "title": "10. Contacto",
-      "p1": "Si tienes preguntas sobre esta Política de privacidad o el tratamiento de tus datos, escribe a <email>{address}</email>."
+      "p1": "Si tiene preguntas sobre esta Política de privacidad o el tratamiento de sus datos, escriba a <email>{address}</email>."
     }
   },
   "Meta": {
-    "description": "Crea y comparte tu perfil personal con todos tus enlaces en un solo lugar"
+    "description": "Cree y comparta su perfil personal con todos sus enlaces en un solo lugar"
   },
   "NotFound": {
     "title": "Página no encontrada",
