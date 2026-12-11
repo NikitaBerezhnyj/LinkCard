@@ -1,0 +1,16 @@
+@use "../../../styles/variables" as *;
+
+.dialog {
+  width: min(440px, calc(100% - 32px));
+  margin: auto;
+  border: 4px solid $color-ink;
+  background: $color-sheet;
+  color: $color-ink;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: rgba($color-ink, 0.65);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}

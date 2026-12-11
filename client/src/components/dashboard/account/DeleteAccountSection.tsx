@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
+import { Dialog } from "@/components/ui/Dialog/Dialog";
 import { Panel } from "@/components/ui/Panel/Panel";
 import { useDeleteAccount } from "@/hooks/dashboard/useDeleteAccount";
 import { useApiError } from "@/hooks/useApiError";
@@ -25,7 +26,7 @@ export function DeleteAccountSection() {
         {t("delete")}
       </Button>
 
-      <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="delete-account-title">
+      <Dialog ref={dialogRef} className={styles.dialog} aria-labelledby="delete-account-title">
         <h2 id="delete-account-title">{t("confirmTitle")}</h2>
         <p>{t("confirmText")}</p>
         {deleteAccount.isError && (
@@ -46,7 +47,7 @@ export function DeleteAccountSection() {
             {t("delete")}
           </Button>
         </form>
-      </dialog>
+      </Dialog>
     </Panel>
   );
 }

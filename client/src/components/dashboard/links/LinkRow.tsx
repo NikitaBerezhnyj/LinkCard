@@ -1,5 +1,6 @@
 "use client";
 
+import { IconButton } from "@/components/ui/IconButton/IconButton";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { useValidationError } from "@/hooks/useValidationError";
 import { linkSchema } from "@/schemas/linkSchema";
@@ -72,14 +73,9 @@ export function LinkRow({ link, dragId, showErrors, onChange, onRemove }: LinkRo
           onChange={e => onChange({ url: e.target.value })}
         />
       </div>
-      <button
-        type="button"
-        className={styles.removeButton}
-        onClick={onRemove}
-        aria-label={t("removeAria")}
-      >
+      <IconButton onClick={onRemove} aria-label={t("removeAria")}>
         <FaTrash />
-      </button>
+      </IconButton>
     </div>
   );
 }

@@ -3,9 +3,10 @@ import { FinalCtaSection } from "@/components/landing/FinalCtaSection/FinalCtaSe
 import { HeroSection } from "@/components/landing/HeroSection/HeroSection";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection/HowItWorksSection";
 import { LandingFooter } from "@/components/landing/LandingFooter/LandingFooter";
-import { LandingHeader } from "@/components/landing/LandingHeader/LandingHeader";
+import { AuthCta } from "@/components/landing/AuthCta/AuthCta";
 import { PreviewSection } from "@/components/landing/PreviewSection/PreviewSection";
 import { SearchSection } from "@/components/landing/SearchSection/SearchSection";
+import { AppHeader } from "@/components/ui/AppHeader/AppHeader";
 import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -64,7 +65,9 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <LandingHeader />
+      <AppHeader>
+        <AuthCta variant="header" />
+      </AppHeader>
       <main>
         <HeroSection />
         <HowItWorksSection />

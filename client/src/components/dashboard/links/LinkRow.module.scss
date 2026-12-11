@@ -73,27 +73,6 @@
   }
 }
 
-.removeButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: none;
-  background: transparent;
-  color: $color-ink-soft;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition:
-    color 0.15s,
-    background 0.15s;
-
-  &:hover {
-    color: $color-action-deep;
-    background: rgba($color-action-deep, 0.08);
-  }
-}
-
 @media (max-width: 640px) {
   .fields {
     grid-template-columns: 1fr;

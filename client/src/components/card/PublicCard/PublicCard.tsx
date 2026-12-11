@@ -31,13 +31,12 @@ export function PublicCard({
   const t = useTranslations("Card");
   const [isFlipped, setIsFlipped] = useState(false);
   const pageStyle = buildCardStyle(user.styles);
-  const accentColor = user.styles?.accentColor;
 
   return (
     <div className={`${styles.wrapper} ${className ?? ""}`} style={pageStyle}>
       {withHeader && (
         <header className={styles.header}>
-          <Logo accentColor={accentColor} />
+          <Logo />
           {showCta && (
             <Link href="/register" className={styles.cta}>
               {t("createOwn")}

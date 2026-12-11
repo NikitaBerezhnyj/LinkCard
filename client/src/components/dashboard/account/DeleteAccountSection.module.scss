@@ -6,19 +6,7 @@
 }
 
 .dialog {
-  margin: auto;
-  max-width: min(420px, calc(100% - 32px));
   padding: 28px;
-  border: 1px solid $color-ink;
-  background: $color-sheet;
-  color: $color-ink;
-  overscroll-behavior: contain;
-
-  &::backdrop {
-    background: rgba($color-ink, 0.5);
-    overflow: hidden;
-    overscroll-behavior: contain;
-  }
 
   h2 {
     font-size: 22px;

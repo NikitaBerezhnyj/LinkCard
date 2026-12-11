@@ -8,12 +8,6 @@
   background: $color-mat;
 }
 
-.header {
-  @include flex-between;
-  padding: 24px 32px;
-  border-bottom: 1px solid $color-ink;
-}
-
 .main {
   flex: 1;
   display: flex;

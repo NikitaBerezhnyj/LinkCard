@@ -295,6 +295,7 @@
     }
   },
   "Crop": {
+    "title": "Recadrer l'image",
     "zoom": "Zoom",
     "cancel": "Annuler",
     "apply": "Appliquer",

@@ -10,7 +10,6 @@ interface AuthCtaProps {
 }
 
 const BUTTON_VARIANTS = {
-  header: { primary: "primary", secondary: "ghost" },
   hero: { primary: "primary", secondary: "ghost" },
   final: { primary: "invertedPrimary", secondary: "invertedGhost" }
 } as const;
@@ -19,30 +18,44 @@ export function AuthCta({ variant = "hero" }: AuthCtaProps) {
   const t = useTranslations("Landing.auth");
   const { data: user, isLoading } = useCurrentUser();
   const isAuthenticated = !isLoading && !!user;
-  const buttons = BUTTON_VARIANTS[variant];
-  const size = variant === "header" ? "sm" : "md";
+
+  if (isAuthenticated && variant === "header") {
+    return (
+      <ButtonLink href="/dashboard" size="sm">
+        {t("goToDashboard")}
+      </ButtonLink>
+    );
+  }
+
+  const buttons = BUTTON_VARIANTS[variant === "final" ? "final" : "hero"];
 
   if (isAuthenticated) {
     return (
       <div className={`${styles.wrapper} ${styles[variant]}`}>
-        <ButtonLink href="/dashboard" variant={buttons.primary} size={size}>
+        <ButtonLink href="/dashboard" variant={buttons.primary}>
           {t("goToDashboard")}
         </ButtonLink>
-        {variant !== "header" && (
-          <ButtonLink href={`/users/${user.username}`} variant={buttons.secondary}>
-            {t("myCard")}
-          </ButtonLink>
-        )}
+        <ButtonLink href={`/users/${user.username}`} variant={buttons.secondary}>
+          {t("myCard")}
+        </ButtonLink>
       </div>
+    );
+  }
+
+  if (variant === "header") {
+    return (
+      <ButtonLink href="/login" variant="ghost" size="sm">
+        {t("login")}
+      </ButtonLink>
     );
   }
 
   return (
     <div className={`${styles.wrapper} ${styles[variant]}`}>
-      <ButtonLink href="/register" variant={buttons.primary} size={size}>
+      <ButtonLink href="/register" variant={buttons.primary}>
         {t("createCard")}
       </ButtonLink>
-      <ButtonLink href="/login" variant={buttons.secondary} size={size}>
+      <ButtonLink href="/login" variant={buttons.secondary}>
         {t("login")}
       </ButtonLink>
     </div>

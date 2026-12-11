@@ -1,16 +1,16 @@
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher/LanguageSwitcher";
 import { Logo } from "@/components/ui/Logo/Logo";
-import { AuthCta } from "../AuthCta/AuthCta";
-import styles from "./LandingHeader.module.scss";
+import { ReactNode } from "react";
+import styles from "./AppHeader.module.scss";
 
-export function LandingHeader() {
+export function AppHeader({ children }: { children: ReactNode }) {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <Logo />
         <div className={styles.actions}>
           <LanguageSwitcher />
-          <AuthCta variant="header" />
+          {children}
         </div>
       </div>
     </header>

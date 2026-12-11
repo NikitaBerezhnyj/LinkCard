@@ -1,12 +1,13 @@
 @use "../../../styles/variables" as *;
 
 .logo {
-  font-family: var(--font-fira);
-  font-size: 20px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 4px 4px;
+  background: $color-sheet;
   color: $color-ink;
-}
-
-.accent {
-  color: var(--logo-accent-color, #{$color-ink});
+  font-family: var(--font-fira);
+  font-size: 24px;
+  font-weight: 800;
 }

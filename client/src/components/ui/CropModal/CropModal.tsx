@@ -1,11 +1,14 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
+import { Dialog } from "@/components/ui/Dialog/Dialog";
 import { getCroppedImageBlob } from "@/utils/cropImage";
 import { useTranslations } from "next-intl";
 import { useCallback, useState } from "react";
 import Cropper, { Area } from "react-easy-crop";
 import styles from "./CropModal.module.scss";
+
+const openAsModal = (dialog: HTMLDialogElement | null) => dialog?.showModal();
 
 interface CropModalProps {
   imageSrc: string;
@@ -44,48 +47,46 @@ export function CropModal({
   }
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.modal}>
-        <div className={styles.cropArea}>
-          <Cropper
-            image={imageSrc}
-            crop={crop}
-            zoom={zoom}
-            aspect={aspect}
-            cropShape={cropShape}
-            showGrid={cropShape === "rect"}
-            onCropChange={setCrop}
-            onZoomChange={setZoom}
-            onCropComplete={handleCropComplete}
-          />
-        </div>
+    <Dialog ref={openAsModal} className={styles.modal} onClose={onCancel} aria-label={t("title")}>
+      <div className={styles.cropArea}>
+        <Cropper
+          image={imageSrc}
+          crop={crop}
+          zoom={zoom}
+          aspect={aspect}
+          cropShape={cropShape}
+          showGrid={cropShape === "rect"}
+          onCropChange={setCrop}
+          onZoomChange={setZoom}
+          onCropComplete={handleCropComplete}
+        />
+      </div>
 
-        <div className={styles.controls}>
-          <input
-            type="range"
-            min={1}
-            max={3}
-            step={0.01}
-            value={zoom}
-            onChange={e => setZoom(Number(e.target.value))}
-            className={styles.zoomSlider}
-            aria-label={t("zoom")}
-          />
+      <div className={styles.controls}>
+        <input
+          type="range"
+          min={1}
+          max={3}
+          step={0.01}
+          value={zoom}
+          onChange={e => setZoom(Number(e.target.value))}
+          className={styles.zoomSlider}
+          aria-label={t("zoom")}
+        />
 
-          <div className={styles.actions}>
-            <Button type="button" variant="ghost" onClick={onCancel} disabled={isProcessing}>
-              {t("cancel")}
-            </Button>
-            <Button
-              type="button"
-              onClick={handleConfirm}
-              disabled={isProcessing || !croppedAreaPixels}
-            >
-              {isProcessing ? t("processing") : t("apply")}
-            </Button>
-          </div>
+        <div className={styles.actions}>
+          <Button type="button" variant="ghost" onClick={onCancel} disabled={isProcessing}>
+            {t("cancel")}
+          </Button>
+          <Button
+            type="button"
+            onClick={handleConfirm}
+            disabled={isProcessing || !croppedAreaPixels}
+          >
+            {isProcessing ? t("processing") : t("apply")}
+          </Button>
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 }

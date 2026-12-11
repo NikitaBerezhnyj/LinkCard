@@ -1,4 +1,6 @@
 import { ButtonLink } from "@/components/ui/Button/ButtonLink";
+import { AuthCta } from "@/components/landing/AuthCta/AuthCta";
+import { AppHeader } from "@/components/ui/AppHeader/AppHeader";
 import { Panel } from "@/components/ui/Panel/Panel";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -14,6 +16,9 @@ export default async function NotFound() {
 
   return (
     <div className={styles.page}>
+      <AppHeader>
+        <AuthCta variant="header" />
+      </AppHeader>
       <main className={styles.main}>
         <Panel level={1} title={t("title")} description={t("text")}>
           <ButtonLink href="/" fullWidth>

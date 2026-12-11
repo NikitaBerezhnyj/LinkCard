@@ -2,6 +2,7 @@
 
 .group {
   display: inline-flex;
+  align-self: flex-start;
   border: 1px solid $color-ink;
   overflow: hidden;
 }
