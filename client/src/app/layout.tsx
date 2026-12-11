@@ -1,5 +1,6 @@
 import "@/styles/globals.scss";
-import type { Metadata } from "next";
+import { ServiceWorker } from "@/components/ServiceWorker";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Fira_Sans_Condensed, Piazzolla, Shantell_Sans, Unbounded } from "next/font/google";
@@ -34,10 +35,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Meta");
 
   return {
+    metadataBase: new URL(process.env.ORIGIN_WEBSITE ?? "http://localhost"),
+    applicationName: "LinkCard",
     title: { template: "%s · LinkCard", default: "LinkCard" },
-    description: t("description")
+    description: t("description"),
+    appleWebApp: { capable: true, title: "LinkCard" }
   };
 }
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 const fontVariables = [
   piazzolla.variable,
@@ -55,6 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <NextIntlClientProvider>
           <Providers>{children}</Providers>
         </NextIntlClientProvider>
+        <ServiceWorker />
       </body>
     </html>
   );
