@@ -1,3 +1,4 @@
+import { KeepOwnCard } from "@/components/card/KeepOwnCard";
 import { PublicCard } from "@/components/card/PublicCard/PublicCard";
 import { Logo } from "@/components/ui/Logo/Logo";
 import { getPublicUser } from "@/services/publicUserServices";
@@ -49,6 +50,7 @@ export default async function PublicCardPage({
   return (
     <main className={styles.page}>
       <PublicCard user={user} cardUrl={cardUrl} header={header} heading="h1" />
+      {isAuthenticated && <KeepOwnCard username={user.username} />}
     </main>
   );
 }
