@@ -35,7 +35,7 @@ One `AppHeader` with two forms:
 | Site | landing, auth, privacy, 404, error | logo, language, log in or go to dashboard |
 | App  | dashboard                          | logo, sections, language, log out         |
 
-The public card page keeps only a small logo and "Create your own card", each on its own backing so they read on any background.
+The public card page keeps only a small logo and "Create your own card". The logo text is black or white to suit the background (white with a shadow over a photo); the button has its own backing.
 
 ### Shared components
 
