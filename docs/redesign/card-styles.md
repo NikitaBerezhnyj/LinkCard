@@ -4,9 +4,9 @@ The owner can make a card look like their own. Text stays readable whatever they
 
 ## Editor
 
-1. **Themes:** ready combinations; one tap gives a finished card. A theme only fills in the fields below. It is client data, and the server does not know about themes.
+1. **Themes:** ready combinations; one tap gives a finished card. A theme fills in the fields below and sets the layout. The colors are client data; the server stores only the layout id. The editor has no separate layout control, and changing a color or the font keeps the layout.
 2. **Own colors:** background (color, gradient or image), card color, button color, font.
-3. **Palette from one color:** the owner picks a color and gets about four ready palettes shown as small card swatches. Tapping one fills in the colors. The palettes use color harmony rules (monochrome, complementary, triad), but the editor does not name them.
+3. **Palette from one color:** folded away until opened. The owner picks a color and gets about four ready palettes shown as small card swatches. Tapping one fills in the colors. The palettes use color harmony rules (monochrome, complementary, triad), but the editor does not name them.
 4. **Warning:** appears next to "Save" only when there is a problem, with a "Fix" button. Saving stays possible.
 
 ## What the editor checks
@@ -25,9 +25,10 @@ The owner can make a card look like their own. Text stays readable whatever they
 | `accentColor`           | unchanged, used as the color of the name cell and the buttons                            |
 | `background.*`          | unchanged                                                                                |
 | `cardColor`             | new: the color of the card surface; without it a dark card is impossible                 |
+| `layout`                | new: the id of the theme whose shape the card has; `draft` by default                    |
 | `displayName` (on user) | new, optional, up to 64 characters                                                       |
 
-One migration. There are no real users, so old values are replaced with the defaults.
+There are no real users, so old values are replaced with the defaults. A second migration fills `layout` from the font.
 
 ## Themes and fonts
 
@@ -42,19 +43,21 @@ One migration. There are no real users, so old values are replaced with the defa
 
 `draft` is the default. The four fonts are Fira Sans Condensed, Piazzolla, Shantell Sans and Unbounded; they replace the six in `constants/cardFonts.ts`.
 
-Each font brings its own card treatment, so cards differ in character without another option:
+Each theme has its own layout. The font changes only the typeface.
 
-| Font        | Treatment                                                              |
-| ----------- | ---------------------------------------------------------------------- |
-| `fira`      | ruled title block, square, a small label over the bio                  |
-| `piazzolla` | double frame, centred head and links, round photo                      |
-| `shantell`  | thick lines, round corners, link rows as separate blocks, hard shadows |
-| `unbounded` | no outer frame, large name under the photo, heavy rules between links  |
+| Layout     | Treatment                                                                          |
+| ---------- | ---------------------------------------------------------------------------------- |
+| `draft`    | ruled title block, square, numbered link rows, a small label over the bio          |
+| `office`   | letterhead: a band on top, centred round photo, a short rule, a hairline link list |
+| `comic`    | thick lines, round corners, link rows as separate blocks, hard shadows             |
+| `party`    | no frame, dotted curved head, large round photo, pill-shaped links                 |
+| `midnight` | inner frame, arched photo, spaced capitals, links split by short rules             |
+| `neon`     | glowing frame, cut-corner photo, links as two columns of tiles                     |
 
-In every treatment a link is a 48px row with its title only, and the list scrolls inside the card, so 20 links do not read as a form.
+The list scrolls inside the card, so 20 links do not read as a form. On short screens every layout folds the head into one row.
 
 Reference render: `.impeccable/mocks/themes.html`.
 
 ## Left out
 
-Free text color, separate button text color, custom gradients with several stops, video, stickers, a layout choice separate from the font, custom CSS. Add one only when users ask for it.
+Free text color, separate button text color, custom gradients with several stops, video, stickers, a layout control separate from the themes, custom CSS. Add one only when users ask for it.
