@@ -4,25 +4,45 @@
 @testEmail = test1234.user@example.com
 @testPassword = TestPass1234!
 
+# The confirmation and reset links in the emails carry these two values.
+@userId =
+@emailToken =
 @resetToken =
-
-@accessToken =
-@refreshToken =
 
 ### Health Check
 GET {{apiUrl}}/healthcheck
 
-### Register
+### Register (answers 202; the confirmation link arrives by email)
 POST {{apiUrl}}/auth/register
 Content-Type: application/json
 
 {
   "username": "{{testUsername}}",
   "email": "{{testEmail}}",
-  "password": "{{testPassword}}"
+  "password": "{{testPassword}}",
+  "locale": "en"
+}
+
+### Confirm the email (signs in on the first confirmation)
+POST {{apiUrl}}/auth/email/confirm/{{emailToken}}
+Content-Type: application/json
+
+{
+  "id": "{{userId}}",
+  "email": "{{testEmail}}"
+}
+
+### Send the confirmation again
+POST {{apiUrl}}/auth/email/resend
+Content-Type: application/json
+
+{
+  "email": "{{testEmail}}",
+  "locale": "en"
 }
 
 ### Login
+# @name login
 POST {{apiUrl}}/auth/login
 Content-Type: application/json
 
@@ -31,12 +51,16 @@ Content-Type: application/json
   "password": "{{testPassword}}"
 }
 
+@accessToken = {{login.response.body.accessToken}}
+@refreshToken = {{login.response.body.refreshToken}}
+
 ### Send password reset email
 POST {{apiUrl}}/auth/password/forgot
 Content-Type: application/json
 
 {
-  "email": "{{testEmail}}"
+  "email": "{{testEmail}}",
+  "locale": "en"
 }
 
 ### Reset password
@@ -75,17 +99,25 @@ GET {{apiUrl}}/users/search?username={{testUsername}}
 
 ### Get current user
 GET {{apiUrl}}/users/me
-Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
-### Update username & email
+### Update username
 PATCH {{apiUrl}}/users/me
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
 {
-  "username": "{{testEmail}}",
-  "email": "{{testPassword}}"
+  "username": "{{testUsername}}2"
+}
+
+### Change the email (the old one stays until the link sent to the new one is followed)
+PATCH {{apiUrl}}/users/me
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "email": "new.{{testEmail}}",
+  "locale": "en"
 }
 
 ### Update bio
@@ -126,12 +158,13 @@ Authorization: Bearer {{accessToken}}
 
 {
   "styles": {
-    "typography": {
-      "fontSize": "24px",
-      "textAlign": "center"
-    },
+    "layout": "draft",
+    "font": "fira",
+    "accentColor": "#12211c",
+    "cardColor": "#ffffff",
     "background": {
-      "repeat": "no-repeat"
+      "type": "color",
+      "color": "#bfd8cc"
     }
   }
 }
@@ -145,7 +178,7 @@ Content-Type: multipart/form-data; boundary=boundary
 Content-Disposition: form-data; name="file"; filename="avatar.jpg"
 Content-Type: image/jpeg
 
-< ../client/public/images/avatar.jpg
+< ../../client/public/images/avatar.jpg
 --boundary--
 
 ### Upload background
@@ -157,7 +190,7 @@ Content-Type: multipart/form-data; boundary=boundary
 Content-Disposition: form-data; name="file"; filename="background.jpg"
 Content-Type: image/jpeg
 
-< ../client/public/images/avatar.jpg
+< ../../client/public/images/avatar.jpg
 --boundary--
 
 ### Delete current user
