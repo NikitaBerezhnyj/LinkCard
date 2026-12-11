@@ -1,4 +1,4 @@
-name: linkcard
+name: linkcard-dev
 
 services:
   client:
