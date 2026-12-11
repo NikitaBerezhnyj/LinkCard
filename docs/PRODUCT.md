@@ -32,7 +32,7 @@ LinkCard is a digital business card: a public page with the owner's name, photo,
 - Account with email and password, password reset by email, account deletion.
 - Profile: username, avatar, bio. Planned: display name.
 - Up to 20 links, ordered by the owner; web, email and phone.
-- Card style: font, accent color, background (color, gradient or image). Planned: card color and button shape.
+- Card style: font, accent color, background (color, gradient or image). Planned: card color.
 - Public search by username. QR code on the back of the card.
 - Interface in English, Ukrainian, Spanish and French.
 - Free to use. No real users yet, so stored data may be migrated without compatibility work.

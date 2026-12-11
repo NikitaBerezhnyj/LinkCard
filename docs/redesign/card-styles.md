@@ -5,7 +5,7 @@ The owner can make a card look like their own. Text stays readable whatever they
 ## Editor
 
 1. **Themes:** ready combinations; one tap gives a finished card. A theme only fills in the fields below. It is client data, and the server does not know about themes.
-2. **Own colors:** background (color, gradient or image), card color, button color, button shape, font.
+2. **Own colors:** background (color, gradient or image), card color, button color, font.
 3. **Palette from one color:** the owner picks a color and gets about four ready palettes shown as small card swatches. Tapping one fills in the colors. The palettes use color harmony rules (monochrome, complementary, triad), but the editor does not name them.
 4. **Warning:** appears next to "Save" only when there is a problem, with a "Fix" button. Saving stays possible.
 
@@ -24,7 +24,6 @@ The owner can make a card look like their own. Text stays readable whatever they
 | `font`                  | stores an id such as `manrope` instead of a CSS value; the server validates it (today it accepts any string) |
 | `accentColor`           | unchanged, used as the color of the name cell and the buttons                                                                          |
 | `background.*`          | unchanged                                                                                                    |
-| `buttonShape`           | new: `Square`, `Rounded`, `Pill`                                                                             |
 | `cardColor`             | new: the color of the card surface; without it a dark card is impossible                                     |
 | `displayName` (on user) | new, optional, up to 64 characters                                                                           |
 

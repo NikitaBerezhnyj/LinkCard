@@ -29,10 +29,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Decided
 
-- accentColor paints the name cell and the actions; no new field for it. Six themes, four card fonts, all with Cyrillic.
+- accentColor paints the name cell and the actions; no new field for it. Six themes, four card fonts, all with Cyrillic. No button shape option: everything is square.
 
 ## Unresolved
 
-- Whether the planned buttonShape option survives square ruled cells.
 - Layout for up to 20 links, so the card does not read as a form or a table.
 - Final mark and icon, the six themes and which four fonts.
