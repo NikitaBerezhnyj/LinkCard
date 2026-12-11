@@ -66,13 +66,16 @@
     },
     "hero": {
       "title": "Who you are, what you do and how to reach you",
-      "subtitle": "A business card at your own link: a photo, a few words and your contacts. Flip it to show the QR code."
+      "subtitle": "A business card at your own link: a photo, a few words and your contacts. Flip it to show the QR code.",
+      "find": "Find someone's card"
     },
     "search": {
       "label": "Search users",
       "placeholder": "For example, olena",
       "loading": "Searching...",
-      "empty": "No users found"
+      "empty": "No users found",
+      "title": "Looking for someone?",
+      "subtitle": "Enter their username."
     },
     "howItWorks": {
       "title": "From sign-up to a finished card in three steps",
@@ -96,10 +99,11 @@
       "subtitle": "It's free and takes just a few minutes."
     },
     "example": {
-      "caption": "Example card",
       "themes": "Try another theme",
       "demoBio": "Developer • Sharing projects and links",
-      "demoPortfolio": "Portfolio"
+      "demoPortfolio": "Portfolio",
+      "title": "Example card",
+      "description": "Pick a theme to see the difference. You can change the colors, font and shape later. The QR button flips the card."
     }
   },
   "Card": {

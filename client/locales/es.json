@@ -66,13 +66,16 @@
     },
     "hero": {
       "title": "Quién eres, qué haces y cómo contactarte",
-      "subtitle": "Una tarjeta de presentación en tu propio enlace: foto, unas palabras y tus contactos. Dale la vuelta para mostrar el código QR."
+      "subtitle": "Una tarjeta de presentación en tu propio enlace: foto, unas palabras y tus contactos. Dale la vuelta para mostrar el código QR.",
+      "find": "Buscar la tarjeta de alguien"
     },
     "search": {
       "label": "Buscar usuario",
       "placeholder": "Por ejemplo, olena",
       "loading": "Buscando...",
-      "empty": "No se encontró a nadie"
+      "empty": "No se encontró a nadie",
+      "title": "¿Buscas a alguien?",
+      "subtitle": "Escribe su nombre de usuario."
     },
     "howItWorks": {
       "title": "Del registro a tu tarjeta lista en tres pasos",
@@ -96,10 +99,11 @@
       "subtitle": "Es gratis y solo lleva unos minutos."
     },
     "example": {
-      "caption": "Tarjeta de ejemplo",
       "themes": "Prueba otro tema",
       "demoBio": "Desarrollador • Comparto proyectos y enlaces",
-      "demoPortfolio": "Portafolio"
+      "demoPortfolio": "Portafolio",
+      "title": "Tarjeta de ejemplo",
+      "description": "Elige un tema para ver la diferencia. Después puedes cambiar los colores, la fuente y la forma. El botón QR da la vuelta a la tarjeta."
     }
   },
   "Card": {

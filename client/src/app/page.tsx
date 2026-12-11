@@ -1,3 +1,4 @@
+import { ExampleSection } from "@/components/landing/ExampleSection/ExampleSection";
 import { FinalCtaSection } from "@/components/landing/FinalCtaSection/FinalCtaSection";
 import { HeroSection } from "@/components/landing/HeroSection/HeroSection";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection/HowItWorksSection";
@@ -65,6 +66,7 @@ export default async function Home() {
       <SiteHeader />
       <main className={styles.main}>
         <HeroSection />
+        <ExampleSection siteUrl={siteUrl ?? ""} />
         <HowItWorksSection />
         <FinalCtaSection />
       </main>

@@ -66,13 +66,16 @@
     },
     "hero": {
       "title": "Qui tu es, ce que tu fais et comment te joindre",
-      "subtitle": "Une carte de visite à ton adresse : une photo, quelques mots et tes contacts. Retourne-la pour montrer le QR code."
+      "subtitle": "Une carte de visite à ton adresse : une photo, quelques mots et tes contacts. Retourne-la pour montrer le QR code.",
+      "find": "Trouver la carte de quelqu'un"
     },
     "search": {
       "label": "Rechercher un utilisateur",
       "placeholder": "Par exemple, olena",
       "loading": "Recherche...",
-      "empty": "Aucun utilisateur trouvé"
+      "empty": "Aucun utilisateur trouvé",
+      "title": "Tu cherches quelqu'un ?",
+      "subtitle": "Saisis son nom d'utilisateur."
     },
     "howItWorks": {
       "title": "De l'inscription à ta carte terminée en trois étapes",
@@ -96,10 +99,11 @@
       "subtitle": "C'est gratuit et ça ne prend que quelques minutes."
     },
     "example": {
-      "caption": "Exemple de carte",
       "themes": "Essaie un autre thème",
       "demoBio": "Développeur • Je partage mes projets et mes liens",
-      "demoPortfolio": "Portfolio"
+      "demoPortfolio": "Portfolio",
+      "title": "Exemple de carte",
+      "description": "Choisis un thème pour voir la différence. Tu pourras ensuite changer les couleurs, la police et la forme. Le bouton QR retourne la carte."
     }
   },
   "Card": {

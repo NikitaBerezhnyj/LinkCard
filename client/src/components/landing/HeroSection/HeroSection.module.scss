@@ -2,68 +2,42 @@
 @use "../../../styles/mixins" as *;
 
 .section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 460px;
-
-  @media (max-width: ($breakpoint-lg - 1px)) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.intro {
   display: flex;
   flex-direction: column;
-  border-right: $rule;
-
-  @media (max-width: ($breakpoint-lg - 1px)) {
-    border-right: 0;
-    border-bottom: $rule;
-  }
-}
-
-.pitch,
-.search {
-  padding-inline: 64px;
-
-  @include respond-to($breakpoint-md) {
-    padding-inline: 32px;
-  }
+  align-items: center;
+  justify-content: center;
+  min-height: min(640px, 72svh);
+  padding: 80px 48px;
+  text-align: center;
 
   @include respond-to($breakpoint-sm) {
-    padding-inline: 16px;
+    align-items: stretch;
+    padding: 48px 16px;
   }
-}
-
-.pitch {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 32px;
-  padding-block: 72px;
-
-  @include respond-to($breakpoint-md) {
-    gap: 24px;
-    padding-block: 40px;
-  }
-}
-
-.search {
-  padding-block: 32px 40px;
-  border-top: $rule;
 }
 
 .title {
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  max-width: 18ch;
+  font-size: clamp(2.4rem, 7vw, 5rem);
   font-weight: 800;
   line-height: 1.02;
   text-wrap: balance;
 }
 
 .subtitle {
-  max-width: 40ch;
+  max-width: 46ch;
+  margin: 28px auto 40px;
   font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   line-height: 1.5;
   color: $color-ink-soft;
+}
+
+.find {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

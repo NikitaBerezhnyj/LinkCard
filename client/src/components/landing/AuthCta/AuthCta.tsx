@@ -24,9 +24,6 @@ export function AuthCta() {
   return (
     <div className={styles.wrapper}>
       <ButtonLink href="/register">{t("createCard")}</ButtonLink>
-      <ButtonLink href="/login" variant="ghost">
-        {t("login")}
-      </ButtonLink>
     </div>
   );
 }

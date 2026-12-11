@@ -122,7 +122,7 @@ export function UserSearch() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} role="search">
-      <label htmlFor="user-search" className={styles.label}>
+      <label htmlFor="user-search" className="visually-hidden">
         {t("label")}
       </label>
 
