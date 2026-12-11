@@ -10,12 +10,16 @@ export async function HeroSection() {
   return (
     <section className={styles.section} aria-labelledby="hero-title">
       <div className={styles.intro}>
-        <h1 id="hero-title" className={styles.title}>
-          {t("title")}
-        </h1>
-        <p className={styles.subtitle}>{t("subtitle")}</p>
-        <AuthCta />
-        <UserSearch />
+        <div className={styles.pitch}>
+          <h1 id="hero-title" className={styles.title}>
+            {t("title")}
+          </h1>
+          <p className={styles.subtitle}>{t("subtitle")}</p>
+          <AuthCta />
+        </div>
+        <div className={styles.search}>
+          <UserSearch />
+        </div>
       </div>
       <ExampleCard siteUrl={process.env.ORIGIN_WEBSITE ?? ""} />
     </section>

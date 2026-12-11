@@ -31,13 +31,6 @@
   max-width: 32ch;
 }
 
-.aside {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
 .links a {
   font-size: 0.9rem;
   color: rgba($color-sheet, 0.7);

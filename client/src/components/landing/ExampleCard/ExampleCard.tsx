@@ -34,19 +34,21 @@ export function ExampleCard({ siteUrl }: { siteUrl: string }) {
         <PublicCard user={user} cardUrl={siteUrl} />
       </div>
       <fieldset className={styles.themes}>
-        <legend className="visually-hidden">{t("themes")}</legend>
-        {CARD_THEMES.map(option => (
-          <label key={option.layout} className={styles.theme}>
-            <input
-              type="radio"
-              name="example-theme"
-              className="visually-hidden"
-              checked={option === theme}
-              onChange={() => setTheme(option)}
-            />
-            {tThemes(option.layout)}
-          </label>
-        ))}
+        <legend className={styles.legend}>{t("themes")}</legend>
+        <div className={styles.options}>
+          {CARD_THEMES.map(option => (
+            <label key={option.layout} className={styles.theme}>
+              <input
+                type="radio"
+                name="example-theme"
+                className="visually-hidden"
+                checked={option === theme}
+                onChange={() => setTheme(option)}
+              />
+              {tThemes(option.layout)}
+            </label>
+          ))}
+        </div>
       </fieldset>
     </div>
   );

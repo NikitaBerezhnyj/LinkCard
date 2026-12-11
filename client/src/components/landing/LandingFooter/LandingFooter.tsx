@@ -1,4 +1,3 @@
-import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher/LanguageSwitcher";
 import { Logo } from "@/components/ui/Logo/Logo";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -14,12 +13,9 @@ export function LandingFooter() {
           <Logo />
           <p className={styles.tagline}>{t("tagline")}</p>
         </div>
-        <div className={styles.aside}>
-          <nav className={styles.links} aria-label={t("legalNav")}>
-            <Link href="/privacy">{t("privacy")}</Link>
-          </nav>
-          <LanguageSwitcher />
-        </div>
+        <nav className={styles.links} aria-label={t("legalNav")}>
+          <Link href="/privacy">{t("privacy")}</Link>
+        </nav>
       </div>
       <div className={styles.divider} />
       <p className={styles.copyright}>{t("rights", { year: String(new Date().getFullYear()) })}</p>

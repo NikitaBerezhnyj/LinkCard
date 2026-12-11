@@ -7,11 +7,22 @@
   min-width: 0;
 }
 
-.caption {
-  padding: 10px 16px;
-  border-bottom: $rule;
-  font-size: 0.9rem;
+.caption,
+.legend {
+  padding: 14px 20px;
+  font-size: 1rem;
   color: $color-ink-soft;
+}
+
+.caption {
+  border-bottom: $rule;
+}
+
+.legend {
+  float: left;
+  width: 100%;
+  border-top: $rule;
+  font-weight: 600;
 }
 
 .card {
@@ -20,11 +31,15 @@
 }
 
 .themes {
+  border: 0;
+}
+
+.options {
+  clear: both;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
-  border: 0;
-  border-top: $rule;
+  padding-top: 2px;
   background: $color-ink;
 }
 
@@ -32,7 +47,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 52px;
   padding: 4px;
   background: $color-sheet;
   text-align: center;

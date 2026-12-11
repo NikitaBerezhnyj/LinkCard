@@ -64,11 +64,9 @@ export default async function Home() {
       />
       <SiteHeader />
       <main className={styles.main}>
-        <div className={styles.sheet}>
-          <HeroSection />
-          <HowItWorksSection />
-          <FinalCtaSection />
-        </div>
+        <HeroSection />
+        <HowItWorksSection />
+        <FinalCtaSection />
       </main>
       <LandingFooter />
     </>
