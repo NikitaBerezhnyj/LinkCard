@@ -32,6 +32,9 @@
 }
 
 .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.9rem;
   color: rgba($color-sheet, 0.7);
 
@@ -50,5 +53,5 @@
 .copyright {
   text-align: center;
   font-size: 0.8rem;
-  color: rgba($color-sheet, 0.45);
+  color: rgba($color-sheet, 0.6);
 }

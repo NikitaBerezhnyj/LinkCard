@@ -68,6 +68,9 @@
   font-size: 15px;
 
   a:not([class]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -78,11 +81,24 @@
   max-width: 480px;
   border-width: 4px;
 
+  .footer {
+    padding-block: 12px;
+  }
+
   .header,
   .body,
   .footer {
-    padding: 28px 36px;
+    padding-inline: 36px;
+  }
 
+  .header,
+  .body {
+    padding-block: 28px;
+  }
+
+  .header,
+  .body,
+  .footer {
     @include respond-to($breakpoint-sm) {
       padding: 20px 16px;
     }

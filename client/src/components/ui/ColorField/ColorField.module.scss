@@ -21,8 +21,8 @@
 }
 
 .swatch {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   border: 1px solid $color-ink;
   cursor: pointer;
   flex-shrink: 0;
@@ -30,7 +30,7 @@
 
 .hexInput {
   width: 100px;
-  height: 32px;
+  height: 40px;
   padding: 0 10px;
   border: 1px solid $color-ink;
   background: $color-sheet;
@@ -46,13 +46,13 @@
 .presets {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-top: 2px;
 }
 
 .presetSwatch {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border: 1px solid $color-ink;
   cursor: pointer;
   padding: 0;
