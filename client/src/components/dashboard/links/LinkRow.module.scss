@@ -74,6 +74,10 @@
 }
 
 @media (max-width: 640px) {
+  .icon {
+    display: none;
+  }
+
   .fields {
     grid-template-columns: 1fr;
   }
