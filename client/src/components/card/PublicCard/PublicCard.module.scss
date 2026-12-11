@@ -204,6 +204,18 @@
   padding: 24px;
 }
 
+@media (max-height: 640px) {
+  .card .head {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .card .head .avatar {
+    width: 56px;
+    height: 56px;
+  }
+}
+
 .card[data-font="piazzolla"] {
   .face {
     border-width: 1px;

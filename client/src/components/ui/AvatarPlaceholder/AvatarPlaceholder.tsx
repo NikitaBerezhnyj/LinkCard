@@ -7,7 +7,14 @@ interface AvatarPlaceholderProps {
 }
 
 export function AvatarPlaceholder({ username, size = 84, className }: AvatarPlaceholderProps) {
-  const initials = username.slice(0, 2).toUpperCase();
+  const words = username.trim().split(/\s+/);
+  const initials = (
+    words.length > 1
+      ? words.slice(0, 2).map(word => Array.from(word)[0])
+      : Array.from(words[0]).slice(0, 2)
+  )
+    .join("")
+    .toUpperCase();
 
   return (
     <div
