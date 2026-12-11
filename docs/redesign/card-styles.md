@@ -21,7 +21,7 @@ The owner can make a card look like their own. Text stays readable whatever they
 
 | Field                   | Change                                                                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `font`                  | stores an id such as `manrope` instead of a CSS value; the server validates it (today it accepts any string) |
+| `font`                  | stores an id such as `fira` instead of a CSS value; the server validates it (today it accepts any string) |
 | `accentColor`           | unchanged, used as the color of the name cell and the buttons                                                                          |
 | `background.*`          | unchanged                                                                                                    |
 | `cardColor`             | new: the color of the card surface; without it a dark card is impossible                                     |
@@ -29,10 +29,32 @@ The owner can make a card look like their own. Text stays readable whatever they
 
 One migration. There are no real users, so old values are replaced with the defaults.
 
-## Open decisions
+## Themes and fonts
 
-- **Themes and fonts.** Six themes and four fonts, all with Cyrillic; which ones is still open.
+| Theme id   | Background          | Card color | Accent    | Font        |
+| ---------- | ------------------- | ---------- | --------- | ----------- |
+| `draft`    | color `#BFD8CC`     | `#FFFFFF`  | `#12211C` | `fira`      |
+| `office`   | color `#1E2A3A`     | `#FFFFFF`  | `#1E3A5F` | `piazzolla` |
+| `comic`    | color `#FFD23F`     | `#FFFFFF`  | `#2456E6` | `shantell`  |
+| `party`    | gradient `#E8336D`  | `#FFF4E0`  | `#7A1FA2` | `unbounded` |
+| `midnight` | color `#0B0A0F`     | `#17141F`  | `#8E1B2E` | `piazzolla` |
+| `neon`     | color `#24055E`     | `#101014`  | `#C6FF3D` | `unbounded` |
+
+`draft` is the default. The four fonts are Fira Sans Condensed, Piazzolla, Shantell Sans and Unbounded; they replace the six in `constants/cardFonts.ts`.
+
+Each font brings its own card treatment, so cards differ in character without another option:
+
+| Font        | Treatment                                                              |
+| ----------- | ---------------------------------------------------------------------- |
+| `fira`      | ruled title block, square, small labels over name and bio              |
+| `piazzolla` | double frame, centred head and links, round photo                      |
+| `shantell`  | thick lines, round corners, link rows as separate blocks, hard shadows |
+| `unbounded` | no outer frame, large name under the photo, heavy rules between links  |
+
+In every treatment a link is a 48px row with its title only, and the list scrolls inside the card, so 20 links do not read as a form.
+
+Reference render: `.impeccable/mocks/themes.html`.
 
 ## Left out
 
-Free text color, separate button text color, custom gradients with several stops, video, stickers, layout variants, custom CSS. Add one only when users ask for it.
+Free text color, separate button text color, custom gradients with several stops, video, stickers, a layout choice separate from the font, custom CSS. Add one only when users ask for it.
