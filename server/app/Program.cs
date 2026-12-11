@@ -250,6 +250,7 @@ builder.Services.AddScoped<IImageProcessor, SkiaImageProcessor>();
 builder.Services.AddScoped<IUploadService, UploadService>();
 
 builder.Services.AddHostedService<S3BucketInitializer>();
+builder.Services.AddHostedService<UnconfirmedAccountCleaner>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 

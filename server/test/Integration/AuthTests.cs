@@ -1,6 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using LinkCard.Services;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LinkCard.IntegrationTests;
 
@@ -192,6 +195,30 @@ public class AuthTests(ApiFactory api) : IntegrationTest(api)
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await LoginAsync(email)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Accounts_that_never_confirm_are_deleted_after_a_day()
+    {
+        var stale = UniqueName();
+        var fresh = UniqueName();
+        var staleEmail = await RegisterUnconfirmedAsync(stale);
+        var freshEmail = await RegisterUnconfirmedAsync(fresh);
+        var confirmed = await RegisterAsync(UniqueName());
+
+        using var scope = Api.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await db.Database.ExecuteSqlRawAsync(
+            """UPDATE "AspNetUsers" SET "CreatedAt" = now() - interval '2 days' WHERE "Email" = {0} OR "Id" = {1}""",
+            staleEmail, Guid.Parse(confirmed.User.GetProperty("id").GetString()!));
+
+        Assert.Equal(1, await UnconfirmedAccountCleaner.DeleteExpiredAsync(db));
+
+        Assert.Equal("InvalidCredentials",
+            (await ReadAsync(await LoginAsync(staleEmail), HttpStatusCode.Unauthorized)).GetProperty("message").GetString());
+        Assert.Equal("EmailNotConfirmed",
+            (await ReadAsync(await LoginAsync(freshEmail), HttpStatusCode.Unauthorized)).GetProperty("message").GetString());
+        Assert.Equal(HttpStatusCode.OK, (await LoginAsync(confirmed.Email)).StatusCode);
     }
 
     [Fact]
