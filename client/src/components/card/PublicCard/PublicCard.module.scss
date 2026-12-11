@@ -374,7 +374,7 @@
     border: 0;
     background: linear-gradient(
       color-mix(in srgb, var(--card-accent-color) 55%, var(--card-surface)),
-      var(--card-surface)
+      var(--card-surface) 132px
     );
     color: var(--card-ink);
     text-align: center;
@@ -450,7 +450,8 @@
   }
 
   .head {
-    align-items: flex-end;
+    flex-direction: column;
+    align-items: flex-start;
     padding: 20px 16px 16px;
     background: none;
     color: var(--card-ink);

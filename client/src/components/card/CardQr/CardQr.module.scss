@@ -8,7 +8,7 @@
 .frame {
   padding: 16px;
   background: #ffffff;
-  border: 2px solid var(--card-ink);
+  border: 2px solid var(--card-ink, currentColor);
   line-height: 0;
 }
 
