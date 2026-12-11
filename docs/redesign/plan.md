@@ -83,7 +83,7 @@ Each phase ends with lint, tests and build passing, and its commits on `dev`.
 - [x] 4. Public card.
 - [x] 5. Dashboard and card editor.
 - [x] 6. Landing.
-- [ ] 7. Auth, privacy, 404, error, password reset email.
+- [x] 7. Auth, privacy, 404, error, password reset email.
 - [ ] 8. Stress test (long names, empty states, French and Spanish strings, 320px, keyboard), polish, "after" screenshots, `docs/DESIGN.md`.
 
 ## Verification
