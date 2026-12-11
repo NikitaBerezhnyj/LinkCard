@@ -64,6 +64,12 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
   await page.getByRole("button", { name: "Copy link" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(cardUrl);
 
+  await page.getByRole("button", { name: "Show my QR" }).click();
+  await expect(
+    page.getByRole("dialog").getByRole("button", { name: "Back to card" })
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Close" }).click();
+
   const visitor = await browser.newPage();
   await visitor.goto(cardUrl);
   await expect(visitor.getByRole("heading", { name: `Card of ${username}` })).toBeVisible();

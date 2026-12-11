@@ -23,7 +23,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const clearAuth = useAuthStore(state => state.clearAuth);
   const { data: user, isLoading, isError } = useCurrentUser();
 
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
+  const [dialog, setDialog] = useState<"preview" | "qr" | null>(null);
 
   useEffect(() => {
     if (user) claimDrafts(user.id);
@@ -52,7 +52,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className={styles.page}>
-      <AppHeader nav={<DashboardNav onPreview={() => setIsPreviewOpen(true)} />}>
+      <AppHeader nav={<DashboardNav onPreview={() => setDialog("preview")} />}>
         <IconButton
           onClick={() => logout.mutate()}
           disabled={logout.isPending}
@@ -63,14 +63,16 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </AppHeader>
       <main className={styles.main}>
         <div className={styles.editor}>
-          <ShareLink username={user.username} />
+          <ShareLink username={user.username} onShowQr={() => setDialog("qr")} />
           {children}
         </div>
         <aside className={styles.preview}>
           <CardPreview user={user} />
         </aside>
       </main>
-      {isPreviewOpen && <CardPreviewDialog user={user} onClose={() => setIsPreviewOpen(false)} />}
+      {dialog && (
+        <CardPreviewDialog user={user} flipped={dialog === "qr"} onClose={() => setDialog(null)} />
+      )}
     </div>
   );
 }

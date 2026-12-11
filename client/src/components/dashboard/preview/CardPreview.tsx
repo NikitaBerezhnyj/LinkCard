@@ -12,7 +12,7 @@ import styles from "./CardPreview.module.scss";
 
 const openAsModal = (dialog: HTMLDialogElement | null) => dialog?.showModal();
 
-export function CardPreview({ user }: { user: IUser }) {
+export function CardPreview({ user, flipped }: { user: IUser; flipped?: boolean }) {
   const drafts = useDraftStore();
 
   return (
@@ -20,11 +20,20 @@ export function CardPreview({ user }: { user: IUser }) {
       user={applyDrafts(user, drafts)}
       // The dashboard renders this only in the browser, after the user has been fetched.
       cardUrl={`${window.location.origin}/users/${user.username}`}
+      defaultFlipped={flipped}
     />
   );
 }
 
-export function CardPreviewDialog({ user, onClose }: { user: IUser; onClose: () => void }) {
+export function CardPreviewDialog({
+  user,
+  flipped,
+  onClose
+}: {
+  user: IUser;
+  flipped: boolean;
+  onClose: () => void;
+}) {
   const t = useTranslations("Dashboard.preview");
 
   return (
@@ -36,7 +45,7 @@ export function CardPreviewDialog({ user, onClose }: { user: IUser; onClose: () 
         </IconButton>
       </form>
       <div className={styles.stage}>
-        <CardPreview user={user} />
+        <CardPreview user={user} flipped={flipped} />
       </div>
     </Dialog>
   );

@@ -190,7 +190,8 @@
       "title": "Your card link",
       "copy": "Copy link",
       "copied": "Copied",
-      "open": "Open card"
+      "open": "Open card",
+      "showQr": "Show my QR"
     },
     "profile": {
       "title": "Profile",

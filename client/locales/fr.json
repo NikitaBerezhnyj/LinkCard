@@ -190,7 +190,8 @@
       "title": "Lien de votre carte",
       "copy": "Copier le lien",
       "copied": "Copié",
-      "open": "Ouvrir la carte"
+      "open": "Ouvrir la carte",
+      "showQr": "Mon QR"
     },
     "profile": {
       "title": "Profil",

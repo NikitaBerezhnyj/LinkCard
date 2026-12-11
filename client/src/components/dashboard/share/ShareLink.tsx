@@ -3,10 +3,10 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState } from "react";
-import { FaArrowUpRightFromSquare, FaCheck, FaRegCopy } from "react-icons/fa6";
+import { FaArrowUpRightFromSquare, FaCheck, FaQrcode, FaRegCopy } from "react-icons/fa6";
 import styles from "./ShareLink.module.scss";
 
-export function ShareLink({ username }: { username: string }) {
+export function ShareLink({ username, onShowQr }: { username: string; onShowQr: () => void }) {
   const t = useTranslations("Dashboard.share");
   const [copied, setCopied] = useState(false);
 
@@ -35,6 +35,9 @@ export function ShareLink({ username }: { username: string }) {
         <button type="button" className={`${styles.action} ${styles.primary}`} onClick={handleCopy}>
           {copied ? <FaCheck /> : <FaRegCopy />}
           {copied ? t("copied") : t("copy")}
+        </button>
+        <button type="button" className={styles.action} onClick={onShowQr}>
+          <FaQrcode /> {t("showQr")}
         </button>
         <Link href={path} target="_blank" className={styles.action}>
           {t("open")} <FaArrowUpRightFromSquare />
