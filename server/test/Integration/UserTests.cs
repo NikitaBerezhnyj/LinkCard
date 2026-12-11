@@ -22,12 +22,24 @@ public class UserTests(ApiFactory api) : IntegrationTest(api)
     {
         var account = await RegisterAsync();
 
-        await UpdateAsync(account, new { username = "alice2", email = "new@example.com", bio = "Hello" });
+        await UpdateAsync(account, new { username = "alice2", email = "new@example.com", bio = "Hello", displayName = "Alice Liddell" });
 
         var card = await ReadAsync(await Client.GetAsync("/users/alice2"));
         Assert.Equal("Hello", card.GetProperty("bio").GetString());
+        Assert.Equal("Alice Liddell", card.GetProperty("displayName").GetString());
         Assert.Equal(HttpStatusCode.NotFound, (await Client.GetAsync("/users/alice")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await LoginAsync("new@example.com")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Display_name_can_be_cleared()
+    {
+        var account = await RegisterAsync();
+        await UpdateAsync(account, new { displayName = "Alice Liddell" });
+
+        var user = await UpdateAsync(account, new { displayName = "" });
+
+        Assert.Equal("", user.GetProperty("displayName").GetString());
     }
 
     [Fact]
@@ -83,16 +95,17 @@ public class UserTests(ApiFactory api) : IntegrationTest(api)
 
         await UpdateAsync(account, new
         {
-            styles = new { accentColor = "#112233", background = new { type = "gradient", gradientColor = "#445566" } }
+            styles = new { accentColor = "#112233", cardColor = "#17141f", background = new { type = "gradient", gradientColor = "#445566" } }
         });
 
         var styles = (await ReadAsync(await Client.GetAsync("/users/alice"))).GetProperty("styles");
         Assert.Equal("#112233", styles.GetProperty("accentColor").GetString());
-        Assert.Equal("var(--font-piazzolla), serif", styles.GetProperty("font").GetString());
+        Assert.Equal("#17141f", styles.GetProperty("cardColor").GetString());
+        Assert.Equal("fira", styles.GetProperty("font").GetString());
         var background = styles.GetProperty("background");
         Assert.Equal("Gradient", background.GetProperty("type").GetString(), ignoreCase: true);
         Assert.Equal("#445566", background.GetProperty("gradientColor").GetString());
-        Assert.Equal("#f6f1e6", background.GetProperty("color").GetString());
+        Assert.Equal("#bfd8cc", background.GetProperty("color").GetString());
     }
 
     [Fact]

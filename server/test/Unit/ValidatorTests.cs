@@ -60,6 +60,30 @@ public class ValidatorTests
     }
 
     [Theory]
+    [InlineData("#fff", true)]
+    [InlineData("#17141f", true)]
+    [InlineData("#17141f80", false)]
+    [InlineData("red", false)]
+    public void Card_color_must_be_opaque(string color, bool valid) =>
+        Assert.Equal(valid, IsValid(new() { Styles = new() { CardColor = color } }));
+
+    [Theory]
+    [InlineData("fira", true)]
+    [InlineData("piazzolla", true)]
+    [InlineData("shantell", true)]
+    [InlineData("unbounded", true)]
+    [InlineData("var(--font-piazzolla), serif", false)]
+    [InlineData("", false)]
+    public void Only_card_fonts_are_accepted(string font, bool valid) =>
+        Assert.Equal(valid, IsValid(new() { Styles = new() { Font = font } }));
+
+    [Theory]
+    [InlineData(64, true)]
+    [InlineData(65, false)]
+    public void Display_name_is_limited(int length, bool valid) =>
+        Assert.Equal(valid, IsValid(new() { DisplayName = new string('a', length) }));
+
+    [Theory]
     [InlineData(280, true)]
     [InlineData(281, false)]
     public void Bio_is_limited(int length, bool valid) =>

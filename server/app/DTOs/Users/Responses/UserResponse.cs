@@ -7,6 +7,7 @@ public class UserResponse
     public string Email { get; set; } = string.Empty;
     public string? Avatar { get; set; }
     public string? Bio { get; set; }
+    public string? DisplayName { get; set; }
     public DateTime CreatedAt { get; set; }
 
     public List<UserLinkResponse> Links { get; set; } = [];

@@ -40,6 +40,10 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
         });
 
         builder.Entity<ApplicationUser>()
+            .Property(u => u.DisplayName)
+            .HasMaxLength(64);
+
+        builder.Entity<ApplicationUser>()
             .OwnsOne(u => u.Styles, styles =>
             {
                 styles.ToJson();

@@ -22,6 +22,10 @@ public static class ValidationRules
         rule.Matches(HexColorPattern)
             .WithMessage("'{PropertyName}' must be a valid hex color (#rgb, #rrggbb or #rrggbbaa).");
 
+    public static IRuleBuilderOptions<T, string> IsOpaqueHexColor<T>(this IRuleBuilder<T, string> rule) =>
+        rule.Matches("^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
+            .WithMessage("'{PropertyName}' must be a hex color without transparency (#rgb or #rrggbb).");
+
     public static IRuleBuilderOptions<T, string> IsCssLength<T>(this IRuleBuilder<T, string> rule) =>
         rule.Matches(CssLengthPattern)
             .WithMessage("'{PropertyName}' must be a valid CSS length (e.g. 16px, 1.5rem, 100%).");

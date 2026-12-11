@@ -7,6 +7,7 @@ public class ApplicationUser : IdentityUser<Guid>
 {
     public string? AvatarKey { get; set; } = string.Empty;
     public string? Bio { get; set; } = string.Empty;
+    public string? DisplayName { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public List<UserLink> Links { get; set; } = [];
@@ -33,15 +34,16 @@ public class ApplicationUser : IdentityUser<Guid>
 
 public class UserStyles
 {
-    public string Font { get; set; } = "var(--font-piazzolla), serif";
-    public string AccentColor { get; set; } = "#2c5f4a";
+    public string Font { get; set; } = "fira";
+    public string AccentColor { get; set; } = "#12211c";
+    public string CardColor { get; set; } = "#ffffff";
     public BackgroundStyle Background { get; set; } = new();
 }
 
 public class BackgroundStyle
 {
     public BackgroundType Type { get; set; } = BackgroundType.Color;
-    public string? Color { get; set; } = "#f6f1e6";
+    public string? Color { get; set; } = "#bfd8cc";
     public string? GradientColor { get; set; }
     public string? ImageKey { get; set; }
 }

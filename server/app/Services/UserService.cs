@@ -106,6 +106,9 @@ public class UserService(
         if (request.Bio is not null)
             user.Bio = request.Bio;
 
+        if (request.DisplayName is not null)
+            user.DisplayName = request.DisplayName;
+
         if (request.Links is not null)
             SyncLinks(user, dbContext, request.Links);
 
@@ -183,6 +186,7 @@ public class UserService(
     {
         if (update.Font is { } font) target.Font = font;
         if (update.AccentColor is { } accentColor) target.AccentColor = accentColor;
+        if (update.CardColor is { } cardColor) target.CardColor = cardColor;
 
         if (update.Background is { } background)
             ApplyBackgroundUpdate(target.Background, background);

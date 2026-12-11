@@ -16,7 +16,7 @@ namespace LinkCard.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.11")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -42,6 +42,10 @@ namespace LinkCard.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("DisplayName")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
 
                     b.Property<string>("Email")
                         .HasMaxLength(256)
@@ -318,6 +322,9 @@ namespace LinkCard.Migrations
                             b1.Property<Guid>("ApplicationUserId");
 
                             b1.Property<string>("AccentColor")
+                                .IsRequired();
+
+                            b1.Property<string>("CardColor")
                                 .IsRequired();
 
                             b1.Property<string>("Font")
