@@ -33,6 +33,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 
-- Which stored colour paints the pass head (proposed: accentColor, no new field).
+- Decided: accentColor paints both the pass head and the buttons; no new field. Six themes, four card fonts, all with Cyrillic.
 - Link layout for up to 20 links and long labels (the sketch's two columns hold four).
-- Wordmark, icon, themes and card fonts.
+- Wordmark, icon, the six themes and which four fonts.

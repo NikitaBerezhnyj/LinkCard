@@ -22,7 +22,7 @@ The owner can make a card look like their own. Text stays readable whatever they
 | Field                   | Change                                                                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `font`                  | stores an id such as `manrope` instead of a CSS value; the server validates it (today it accepts any string) |
-| `accentColor`           | unchanged, used as the button color                                                                          |
+| `accentColor`           | unchanged, used as the color of the buttons and the card head                                                                          |
 | `background.*`          | unchanged                                                                                                    |
 | `buttonShape`           | new: `Square`, `Rounded`, `Pill`                                                                             |
 | `cardColor`             | new: the color of the card surface; without it a dark card is impossible                                     |
@@ -32,7 +32,7 @@ One migration. There are no real users, so old values are replaced with the defa
 
 ## Open decisions
 
-- **Themes and fonts.** How many and which ones is decided in the visual direction phase.
+- **Themes and fonts.** Six themes and four fonts, all with Cyrillic; which ones is still open.
 
 ## Left out
 
