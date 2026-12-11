@@ -41,12 +41,4 @@ export interface IUpdateUserPayload {
   styles?: IDeepPartial<IUserStyles>;
 }
 
-export interface IUploadAvatarResponse {
-  avatarUrl: string;
-}
-
-export interface IUploadBackgroundResponse {
-  backgroundUrl: string;
-}
-
 export type IDeepPartial<T> = T extends object ? { [P in keyof T]?: IDeepPartial<T[P]> } : T;

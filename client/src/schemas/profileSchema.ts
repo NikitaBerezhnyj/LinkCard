@@ -7,5 +7,3 @@ export const profileSchema = z.object({
   email: z.string().email("emailInvalid"),
   bio: z.string().max(280, "bioMax").optional()
 });
-
-export type ProfileFormValues = z.infer<typeof profileSchema>;
