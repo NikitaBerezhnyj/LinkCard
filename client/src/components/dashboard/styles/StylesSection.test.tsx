@@ -19,9 +19,12 @@ const user = {
   }
 } as unknown as IUser;
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  useDraftStore.setState({ styles: null });
+});
 
-it("takes the layout, font and colors from a theme", async () => {
+function renderSection() {
   render(
     <QueryClientProvider client={new QueryClient()}>
       <NextIntlClientProvider locale="en" messages={messages}>
@@ -29,7 +32,12 @@ it("takes the layout, font and colors from a theme", async () => {
       </NextIntlClientProvider>
     </QueryClientProvider>
   );
+}
 
+it("takes the layout, font and colors from a theme", async () => {
+  renderSection();
+
+  await userEvent.click(screen.getByText("Themes"));
   await userEvent.click(screen.getByRole("button", { name: "Neon" }));
 
   expect(useDraftStore.getState().styles).toMatchObject({
@@ -37,4 +45,12 @@ it("takes the layout, font and colors from a theme", async () => {
     font: "unbounded",
     accentColor: "#c6ff3d"
   });
+});
+
+it("changes only the shape from the shape picker", async () => {
+  renderSection();
+
+  await userEvent.click(screen.getByRole("radio", { name: "Comic" }));
+
+  expect(useDraftStore.getState().styles).toEqual({ ...user.styles, layout: "comic" });
 });

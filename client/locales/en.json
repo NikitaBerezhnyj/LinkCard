@@ -240,7 +240,8 @@
       "cardColor": "Card color",
       "badColor": "Check the color codes",
       "blends": "Buttons blend into the card",
-      "fix": "Fix"
+      "fix": "Fix",
+      "shape": "Card shape"
     },
     "background": {
       "type": "Background type",

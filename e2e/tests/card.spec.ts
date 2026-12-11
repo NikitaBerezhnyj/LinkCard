@@ -53,7 +53,9 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
   await expect(page.getByText("Links saved")).toBeVisible();
 
   await page.getByRole("link", { name: "Design" }).click();
+  await page.getByText("Themes", { exact: true }).click();
   await page.getByRole("button", { name: "Comic" }).click();
+  await expect(page.getByRole("radio", { name: "Comic" })).toBeChecked();
   await page.getByRole("radio", { name: "Image" }).click();
   await chooseImage(page, "Choose a background image");
   await page.getByRole("button", { name: "Save styles" }).click();

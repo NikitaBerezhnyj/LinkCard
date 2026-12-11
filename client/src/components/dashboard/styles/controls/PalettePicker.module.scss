@@ -1,22 +1,9 @@
 @use "../../../../styles/variables" as *;
 
 .picker {
-  border: 1px solid $color-ink;
-
-  > :not(summary) {
-    margin: 0 12px 12px;
-  }
-}
-
-.summary {
-  padding: 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:hover {
-    background: $color-tint;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .list {

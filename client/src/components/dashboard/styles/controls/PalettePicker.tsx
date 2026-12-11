@@ -16,8 +16,7 @@ export function PalettePicker({
   const [base, setBase] = useState(initialColor);
 
   return (
-    <details className={styles.picker}>
-      <summary className={styles.summary}>{t("from")}</summary>
+    <div className={styles.picker}>
       <ColorField label={t("color")} value={base} onChange={setBase} />
       {isValidHex(base) && (
         <div className={styles.list}>
@@ -37,6 +36,6 @@ export function PalettePicker({
           ))}
         </div>
       )}
-    </details>
+    </div>
   );
 }

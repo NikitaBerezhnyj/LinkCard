@@ -15,12 +15,15 @@ import { getObjectDiff } from "@/utils/diff";
 import { useTranslations } from "next-intl";
 import { BackgroundControls } from "./controls/BackgroundControls";
 import { PalettePicker } from "./controls/PalettePicker";
+import { ShapePicker } from "./controls/ShapePicker";
 import { ThemePicker } from "./controls/ThemePicker";
 import styles from "./StylesSection.module.scss";
 
 export function StylesSection({ user }: { user: IUser }) {
   const t = useTranslations("Dashboard.styles");
   const tCommon = useTranslations("Common");
+  const tThemes = useTranslations("Dashboard.themes");
+  const tPalettes = useTranslations("Dashboard.palettes");
   const draft = useDraftStore(state => state.styles);
   const image = useDraftStore(state => state.image);
   const current = draft ?? user.styles;
@@ -108,33 +111,42 @@ export function StylesSection({ user }: { user: IUser }) {
       }
     >
       <div className={styles.controls}>
-        <ThemePicker
-          current={current}
-          onSelect={({ layout, font, accentColor, cardColor, background }) => {
-            setBackgroundImage(null);
-            update({
-              ...current,
-              layout,
-              font,
-              accentColor,
-              cardColor,
-              background: { ...current.background, ...background }
-            });
-          }}
-        />
+        <div>
+          <details className={styles.helper} name="card-helpers">
+            <summary>{tThemes("title")}</summary>
+            <ThemePicker
+              current={current}
+              onSelect={({ layout, font, accentColor, cardColor, background }) => {
+                setBackgroundImage(null);
+                update({
+                  ...current,
+                  layout,
+                  font,
+                  accentColor,
+                  cardColor,
+                  background: { ...current.background, ...background }
+                });
+              }}
+            />
+          </details>
+          <details className={styles.helper} name="card-helpers">
+            <summary>{tPalettes("from")}</summary>
+            <PalettePicker
+              initialColor={user.styles.accentColor}
+              onSelect={({ background, cardColor, accentColor }) => {
+                setBackgroundImage(null);
+                update({
+                  ...current,
+                  accentColor,
+                  cardColor,
+                  background: { ...current.background, type: "color", color: background }
+                });
+              }}
+            />
+          </details>
+        </div>
 
-        <PalettePicker
-          initialColor={user.styles.accentColor}
-          onSelect={({ background, cardColor, accentColor }) => {
-            setBackgroundImage(null);
-            update({
-              ...current,
-              accentColor,
-              cardColor,
-              background: { ...current.background, type: "color", color: background }
-            });
-          }}
-        />
+        <ShapePicker current={current} onSelect={layout => update({ ...current, layout })} />
 
         <fieldset className={styles.field}>
           <legend className={styles.label}>{t("font")}</legend>

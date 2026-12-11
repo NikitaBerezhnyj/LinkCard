@@ -1,7 +1,7 @@
 import { CARD_THEMES } from "@/constants/cardThemes";
 import { IUserStyles } from "@/types/styles";
-import { buildCardStyle } from "@/utils/buildCardStyle";
 import { useTranslations } from "next-intl";
+import { CardSwatch } from "./CardSwatch";
 import styles from "./ThemePicker.module.scss";
 
 type Theme = (typeof CARD_THEMES)[number];
@@ -26,29 +26,18 @@ export function ThemePicker({
   const t = useTranslations("Dashboard.themes");
 
   return (
-    <fieldset className={styles.group}>
-      <legend className={styles.legend}>{t("title")}</legend>
-      <div className={styles.grid}>
-        {CARD_THEMES.map(theme => (
-          <button
-            key={theme.layout}
-            type="button"
-            className={styles.theme}
-            style={buildCardStyle(theme)}
-            aria-pressed={matches(theme, current)}
-            onClick={() => onSelect(theme)}
-          >
-            <span className={styles.swatch} aria-hidden>
-              <span className={styles.card} data-layout={theme.layout}>
-                <span className={styles.photo} />
-                <span className={styles.row} />
-                <span className={styles.row} />
-              </span>
-            </span>
-            <span className={styles.name}>{t(theme.layout)}</span>
-          </button>
-        ))}
-      </div>
-    </fieldset>
+    <div className={styles.grid}>
+      {CARD_THEMES.map(theme => (
+        <button
+          key={theme.layout}
+          type="button"
+          className={styles.theme}
+          aria-pressed={matches(theme, current)}
+          onClick={() => onSelect(theme)}
+        >
+          <CardSwatch cardStyles={theme} name={t(theme.layout)} />
+        </button>
+      ))}
+    </div>
   );
 }

@@ -240,7 +240,8 @@
       "cardColor": "Color de la tarjeta",
       "badColor": "Revisa los códigos de color",
       "blends": "Los botones se confunden con la tarjeta",
-      "fix": "Corregir"
+      "fix": "Corregir",
+      "shape": "Forma de la tarjeta"
     },
     "background": {
       "type": "Tipo de fondo",

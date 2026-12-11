@@ -240,7 +240,8 @@
       "cardColor": "Couleur de la carte",
       "badColor": "Vérifiez les codes couleur",
       "blends": "Les boutons se fondent dans la carte",
-      "fix": "Corriger"
+      "fix": "Corriger",
+      "shape": "Forme de la carte"
     },
     "background": {
       "type": "Type d'arrière-plan",
