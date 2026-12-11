@@ -77,7 +77,7 @@ Tokens in `styles/` are split in two: app tokens (fixed) and card variables (`--
 Each phase ends with lint, tests and build passing, and its commits on `dev`.
 
 - [x] 0. Screenshots of every screen, desktop and phone, as "before" (local, not in git).
-- [ ] 1. Visual direction with `/impeccable`: several directions to choose from, then one confirmed. Covers app colors, type, wordmark and icon. Direction chosen: [brief](../../.impeccable/surfaces/client-src-app-page-tsx.md); wordmark, icon, themes and fonts are still open.
+- [ ] 1. Visual direction with `/impeccable`: several directions to choose from, then one confirmed. Covers app colors, type, wordmark and icon. Direction chosen: [brief](../../.impeccable/surfaces/client-src-app-page-tsx.md); themes and card fonts are still open.
 - [ ] 2. Foundation: tokens, shared components, `AppHeader`.
 - [ ] 3. Server: display name and card style changes, with a migration and tests.
 - [ ] 4. Public card.

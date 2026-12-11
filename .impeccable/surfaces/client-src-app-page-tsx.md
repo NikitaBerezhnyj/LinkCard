@@ -17,7 +17,7 @@ Plan: docs/redesign/plan.md, card editor: docs/redesign/card-styles.md.
 
 THESIS: a business card is the title block of an engineering drawing: every fact has its own labelled cell. Refuses the link-in-bio button column and the rounded bank-card object.
 
-OWN-WORLD: drafting-mat mint #BFD8CC ground, white sheet in a heavy frame, ink #12211C, red pencil #C8361F for the primary action. Ruled cells with a small label above a bold value, square corners, no shadows on controls. Sofia Sans Semi Condensed. Mark: a miniature title block with one red cell. Cell sizes follow the owner's data; the owner's colour fills whole cells. App chrome never reads --card-*.
+OWN-WORLD: drafting-mat mint #BFD8CC ground, white sheet in a heavy frame, ink #12211C, red pencil #C8361F for the primary action. Ruled cells with a small label above a bold value, square corners, no shadows on controls. Sofia Sans Semi Condensed. Mark: assets/icon/icon.svg, a person and a name rule in a ruled frame on red (it replaces the mark in the sketch). Cell sizes follow the owner's data; the owner's colour fills whole cells. App chrome never reads --card-*.
 
 STORY: who you are, what you do, how to reach you; create a card or find one by username.
 
@@ -34,4 +34,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Unresolved
 
 - Layout for up to 20 links, so the card does not read as a form or a table.
-- Final mark and icon, the six themes and which four fonts.
+- The six themes and which four fonts.
