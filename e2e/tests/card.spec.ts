@@ -37,6 +37,7 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
   await page.goto("/dashboard/profile");
 
   await page.getByLabel("About you").fill(`Written by a test ${"x".repeat(120)}`);
+  await page.getByLabel("Display name").fill(`Card of ${username}`);
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByText("Profile updated")).toBeVisible();
 
@@ -65,14 +66,17 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
 
   const visitor = await browser.newPage();
   await visitor.goto(cardUrl);
-  await expect(visitor.getByRole("heading", { name: username })).toBeVisible();
+  await expect(visitor.getByRole("heading", { name: `Card of ${username}` })).toBeVisible();
   await expect(visitor.getByText("Written by a test")).toBeVisible();
   await expect(visitor.getByRole("link", { name: "My site" })).toHaveAttribute(
     "href",
     "https://example.com"
   );
   // The images come from storage through Caddy.
-  await expect(visitor.getByRole("img", { name: username })).toHaveJSProperty("naturalWidth", 512);
+  await expect(visitor.getByRole("img", { name: `Card of ${username}` })).toHaveJSProperty(
+    "naturalWidth",
+    512
+  );
   const background = await visitor.evaluate(async () => {
     const element = document.querySelector<HTMLElement>('[style*="/linkcard/backgrounds/"]');
     const url = /url\(([^)]+)\)/.exec(element?.style.getPropertyValue("--page-bg-image") ?? "")?.[1];
@@ -82,7 +86,7 @@ test("edit the card, then see it as a visitor", async ({ page, browser }) => {
   const download = visitor.waitForEvent("download");
   await visitor.getByRole("link", { name: "Save contact" }).click();
   expect((await download).suggestedFilename()).toBe(`${username}.vcf`);
-  expect(await text(await (await download).createReadStream())).toContain(`FN:${username}`);
+  expect(await text(await (await download).createReadStream())).toContain(`FN:Card of ${username}`);
 
   await visitor.setViewportSize({ width: 320, height: 568 });
   expect(

@@ -26,7 +26,8 @@
     "linkTitleMax": "Maximum 100 caractères",
     "linkUrlRequired": "Saisis un lien",
     "linkUrlInvalid": "Saisis une adresse web, un e-mail ou un numéro de téléphone",
-    "linkUrlMax": "Le lien est trop long"
+    "linkUrlMax": "Le lien est trop long",
+    "displayNameMax": "Le nom affiché ne peut pas dépasser 64 caractères"
   },
   "Errors": {
     "InvalidCredentials": "E-mail ou mot de passe incorrect",
@@ -198,7 +199,8 @@
       "email": "E-mail",
       "bio": "À propos de toi",
       "bioPlaceholder": "Quelques mots sur toi : ils apparaîtront sur ta carte",
-      "save": "Enregistrer les modifications"
+      "save": "Enregistrer les modifications",
+      "displayName": "Nom affiché"
     },
     "avatar": {
       "title": "Photo de profil",

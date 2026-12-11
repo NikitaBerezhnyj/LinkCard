@@ -26,7 +26,8 @@
     "linkTitleMax": "Максимум 100 символів",
     "linkUrlRequired": "Введіть посилання",
     "linkUrlInvalid": "Введіть адресу сайту, email або номер телефону",
-    "linkUrlMax": "Посилання задовге"
+    "linkUrlMax": "Посилання задовге",
+    "displayNameMax": "Ім'я на картці: щонайбільше 64 символи"
   },
   "Errors": {
     "InvalidCredentials": "Невірний email або пароль",
@@ -199,7 +200,8 @@
       "email": "Email",
       "bio": "Про себе",
       "bioPlaceholder": "Коротко про вас — з'явиться на вашій картці",
-      "save": "Зберегти зміни"
+      "save": "Зберегти зміни",
+      "displayName": "Ім'я на картці"
     },
     "avatar": {
       "title": "Фото профілю",

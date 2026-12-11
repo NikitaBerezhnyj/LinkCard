@@ -26,7 +26,8 @@
     "linkTitleMax": "Máximo 100 caracteres",
     "linkUrlRequired": "Escribe un enlace",
     "linkUrlInvalid": "Escribe una dirección web, un correo o un teléfono",
-    "linkUrlMax": "El enlace es demasiado largo"
+    "linkUrlMax": "El enlace es demasiado largo",
+    "displayNameMax": "El nombre visible puede tener como máximo 64 caracteres"
   },
   "Errors": {
     "InvalidCredentials": "Correo o contraseña incorrectos",
@@ -198,7 +199,8 @@
       "email": "Correo electrónico",
       "bio": "Sobre ti",
       "bioPlaceholder": "Unas palabras sobre ti: aparecerán en tu tarjeta",
-      "save": "Guardar cambios"
+      "save": "Guardar cambios",
+      "displayName": "Nombre visible"
     },
     "avatar": {
       "title": "Foto de perfil",

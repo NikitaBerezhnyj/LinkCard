@@ -26,7 +26,8 @@
     "linkTitleMax": "Maximum 100 characters",
     "linkUrlRequired": "Enter a link",
     "linkUrlInvalid": "Enter a web address, email or phone number",
-    "linkUrlMax": "The link is too long"
+    "linkUrlMax": "The link is too long",
+    "displayNameMax": "Display name must be at most 64 characters"
   },
   "Errors": {
     "InvalidCredentials": "Wrong email or password",
@@ -198,7 +199,8 @@
       "email": "Email",
       "bio": "About you",
       "bioPlaceholder": "A few words about you — shown on your card",
-      "save": "Save changes"
+      "save": "Save changes",
+      "displayName": "Display name"
     },
     "avatar": {
       "title": "Profile photo",
