@@ -209,26 +209,45 @@
   padding: 24px;
 }
 
-.card[data-font="piazzolla"] {
+.card[data-layout="office"] {
+  --line: 1px solid color-mix(in srgb, var(--card-ink) 30%, transparent);
+
   .face {
     border-width: 1px;
-    padding: 7px;
-    outline: 1px solid var(--card-ink);
-    outline-offset: -7px;
+    border-top: 12px solid var(--card-accent-color);
   }
 
   .head {
     flex-direction: column;
-    gap: 10px;
-    padding: 20px 14px;
+    gap: 14px;
+    padding: 26px 24px 14px;
+    border: 0;
+    background: none;
+    color: var(--card-ink);
     text-align: center;
   }
 
   .head .avatar {
+    width: 88px;
+    height: 88px;
+    border-width: 1px;
     border-radius: 50%;
+    outline: 1px solid var(--card-ink);
+    outline-offset: 4px;
+  }
+
+  .who::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin: 12px auto 0;
+    background: var(--card-accent-color);
   }
 
   .bio {
+    padding: 4px 24px 18px;
+    border: 0;
     font-style: italic;
     text-align: center;
   }
@@ -236,9 +255,19 @@
   .bioLabel {
     display: none;
   }
+
+  .actions {
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .save,
+  .action {
+    border: var(--line);
+  }
 }
 
-.card[data-font="shantell"] {
+.card[data-layout="comic"] {
   --line: 5px solid var(--card-ink);
 
   .face {
@@ -262,52 +291,240 @@
   }
 }
 
-.card[data-font="unbounded"] {
-  --line: 3px solid var(--card-ink);
-
+.card[data-layout="party"] {
   .face {
     border: 0;
+    border-radius: 32px;
   }
 
   .head {
     flex-direction: column;
-    align-items: flex-start;
-    padding: 22px 18px;
+    gap: 12px;
+    padding: 28px 16px 36px;
     border: 0;
+    border-radius: 0 0 50% 50% / 0 0 36px 36px;
+    background:
+      radial-gradient(
+          circle,
+          color-mix(in srgb, var(--card-accent-contrast) 30%, transparent) 3px,
+          transparent 4px
+        )
+        0 0 / 34px 34px,
+      var(--card-accent-color);
+    text-align: center;
   }
 
-  .name {
-    font-size: 2rem;
-    letter-spacing: -0.02em;
+  .head .avatar {
+    width: 104px;
+    height: 104px;
+    border: 6px solid var(--card-surface);
+    border-radius: 50%;
+    background: var(--card-accent-color);
+  }
 
-    &[data-long] {
-      font-size: 1.25rem;
-    }
+  .who {
+    background: var(--card-accent-color);
+    border-radius: 16px;
+    padding: 2px 12px;
   }
 
   .bio {
     border: 0;
-    font-size: 0.8rem;
+    padding: 14px 20px 6px;
+    text-align: center;
   }
 
   .bioLabel {
     display: none;
   }
+
+  .actions {
+    gap: 10px;
+    padding: 10px 16px 16px;
+    border: 0;
+  }
+
+  .save {
+    border: 0;
+    border-radius: 999px;
+    background: var(--card-ink);
+    color: var(--card-surface);
+    --focus-color: var(--card-surface);
+  }
+
+  .action {
+    border: 2px solid var(--card-ink);
+    border-radius: 999px;
+  }
+}
+
+.card[data-layout="midnight"] {
+  --line: 1px solid var(--card-accent-color);
+
+  .face {
+    border: 10px solid var(--card-surface);
+    outline: 1px solid var(--card-accent-color);
+    outline-offset: -6px;
+  }
+
+  .head {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 16px 6px;
+    border: 0;
+    background: linear-gradient(
+      color-mix(in srgb, var(--card-accent-color) 55%, var(--card-surface)),
+      var(--card-surface)
+    );
+    color: var(--card-ink);
+    text-align: center;
+  }
+
+  .head .avatar {
+    width: 88px;
+    height: 112px;
+    border-width: 1px;
+    border-radius: 44px 44px 0 0;
+    background: var(--card-surface);
+    filter: grayscale(0.7);
+  }
+
+  .name {
+    font-size: 1.3rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    &[data-long] {
+      letter-spacing: normal;
+      text-transform: none;
+    }
+  }
+
+  .username {
+    font-style: italic;
+  }
+
+  .bio {
+    border: 0;
+    font-style: italic;
+    text-align: center;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 8px;
+      height: 8px;
+      margin: 14px auto 0;
+      background: var(--card-accent-color);
+      transform: rotate(45deg);
+    }
+  }
+
+  .bioLabel {
+    display: none;
+  }
+
+  .actions {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .action {
+    border: var(--line);
+  }
+
+  .save {
+    border: 0;
+    letter-spacing: 0.08em;
+  }
+}
+
+.card[data-layout="neon"] {
+  --line: 2px solid var(--card-accent-color);
+
+  .face {
+    border: 2px solid var(--card-accent-color);
+    box-shadow:
+      0 0 28px color-mix(in srgb, var(--card-accent-color) 65%, transparent),
+      inset 0 0 36px color-mix(in srgb, var(--card-accent-color) 18%, transparent);
+  }
+
+  .head {
+    align-items: flex-end;
+    padding: 20px 16px 16px;
+    background: none;
+    color: var(--card-ink);
+  }
+
+  .head .avatar {
+    width: 92px;
+    height: 92px;
+    border: 0;
+    background: var(--card-accent-color);
+    color: var(--card-accent-contrast);
+    clip-path: polygon(22% 0, 100% 0, 100% 78%, 78% 100%, 0 100%, 0 22%);
+  }
+
+  .name:not([data-long]) {
+    text-transform: uppercase;
+  }
+
+  .username {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 1px 6px;
+    background: var(--card-accent-color);
+    color: var(--card-accent-contrast);
+  }
+
+  .bio {
+    border: 0;
+  }
+
+  .bioLabel {
+    display: none;
+  }
+
+  .save {
+    text-transform: uppercase;
+  }
+}
+
+.card[data-font="unbounded"] {
+  .name {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+
+    &[data-long] {
+      font-size: 1.1rem;
+    }
+  }
+
+  .bio {
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-height: 640px) {
-  .card[data-font] {
+  .card[data-layout] {
     .head {
       flex-direction: row;
       align-items: center;
       gap: 10px;
       padding: 10px 12px;
+      border-radius: 0;
       text-align: left;
     }
 
     .head .avatar {
       width: 48px;
       height: 48px;
+      border-radius: 0;
+    }
+
+    .who::after,
+    .bio::after {
+      display: none;
     }
 
     .name {
@@ -333,6 +550,23 @@
       min-height: 0;
       overflow: visible;
     }
+
+    .actions {
+      padding-block: 6px;
+    }
+  }
+
+  .card[data-layout="comic"],
+  .card[data-layout="party"] {
+    .head .avatar {
+      border-radius: 50%;
+    }
+  }
+
+  .card[data-layout="draft"] .actions,
+  .card[data-layout="comic"] .actions,
+  .card[data-layout="neon"] .actions {
+    padding: 0;
   }
 
   .card[data-font="unbounded"] {

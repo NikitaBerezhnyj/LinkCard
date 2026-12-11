@@ -6,6 +6,7 @@ const base: IUserStyles = {
   font: "piazzolla",
   accentColor: "#000000",
   cardColor: "#ffffff",
+  layout: "draft",
   background: { type: "color", color: "#f6f1e6" }
 };
 

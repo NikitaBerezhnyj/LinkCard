@@ -7,6 +7,7 @@ import styles from "./ThemePicker.module.scss";
 type Theme = (typeof CARD_THEMES)[number];
 
 const matches = (theme: Theme, current: IUserStyles) =>
+  theme.layout === current.layout &&
   theme.font === current.font &&
   theme.accentColor === current.accentColor &&
   theme.cardColor === current.cardColor &&
@@ -30,7 +31,7 @@ export function ThemePicker({
       <div className={styles.grid}>
         {CARD_THEMES.map(theme => (
           <button
-            key={theme.id}
+            key={theme.layout}
             type="button"
             className={styles.theme}
             style={buildCardStyle(theme)}
@@ -38,9 +39,13 @@ export function ThemePicker({
             onClick={() => onSelect(theme)}
           >
             <span className={styles.swatch} aria-hidden>
-              <span className={styles.card} />
+              <span className={styles.card} data-layout={theme.layout}>
+                <span className={styles.photo} />
+                <span className={styles.row} />
+                <span className={styles.row} />
+              </span>
             </span>
-            <span className={styles.name}>{t(theme.id)}</span>
+            <span className={styles.name}>{t(theme.layout)}</span>
           </button>
         ))}
       </div>

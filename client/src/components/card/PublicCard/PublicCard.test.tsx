@@ -17,6 +17,7 @@ const user: IUser = {
     font: "fira",
     accentColor: "#12211c",
     cardColor: "#ffffff",
+    layout: "draft",
     background: { type: "color", color: "#bfd8cc" }
   }
 };

@@ -110,10 +110,11 @@ export function StylesSection({ user }: { user: IUser }) {
       <div className={styles.controls}>
         <ThemePicker
           current={current}
-          onSelect={({ font, accentColor, cardColor, background }) => {
+          onSelect={({ layout, font, accentColor, cardColor, background }) => {
             setBackgroundImage(null);
             update({
               ...current,
+              layout,
               font,
               accentColor,
               cardColor,

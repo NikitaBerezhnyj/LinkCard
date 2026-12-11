@@ -49,10 +49,149 @@
 }
 
 .card {
-  width: 60%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 4px;
+  width: 64%;
   height: 100%;
+  padding: 0 5px;
+  overflow: hidden;
   border: 1px solid var(--card-ink);
-  background: linear-gradient(var(--card-accent-color) 40%, var(--card-surface) 40%);
+  background: var(--card-surface);
+}
+
+.photo {
+  grid-column: 1 / -1;
+  width: 16px;
+  height: 16px;
+  margin: 0 -5px;
+  border: 1px solid var(--card-accent-contrast);
+  box-sizing: content-box;
+  padding: 0;
+  background: var(--card-accent-color);
+}
+
+.row {
+  grid-column: 1 / -1;
+  height: 7px;
+}
+
+.card[data-layout="draft"] {
+  gap: 0;
+  padding: 0;
+
+  .photo {
+    width: auto;
+    height: 24px;
+    margin: 0;
+    border-width: 0 40px 0 0;
+    border-color: transparent;
+    box-shadow: 0 1px 0 var(--card-ink);
+  }
+
+  .row {
+    height: 11px;
+    border-bottom: 1px solid var(--card-ink);
+    background: linear-gradient(
+      90deg,
+      transparent 12px,
+      var(--card-ink) 12px 13px,
+      transparent 13px
+    );
+  }
+}
+
+.card[data-layout="office"] {
+  border-top: 5px solid var(--card-accent-color);
+
+  .photo {
+    justify-self: center;
+    margin: 5px 0 3px;
+    border-color: var(--card-ink);
+    border-radius: 50%;
+    background: none;
+  }
+
+  .row {
+    height: 5px;
+    border-top: 1px solid var(--card-ink);
+  }
+}
+
+.card[data-layout="comic"] {
+  border-width: 2px;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--card-ink);
+
+  .photo {
+    margin: 5px 0 2px;
+    border: 2px solid var(--card-ink);
+    border-radius: 50%;
+  }
+
+  .row {
+    height: 10px;
+    border: 2px solid var(--card-ink);
+    border-radius: 5px;
+  }
+}
+
+.card[data-layout="party"] {
+  border: 0;
+  border-radius: 12px;
+
+  .photo {
+    width: auto;
+    height: 26px;
+    margin: 0 -5px 2px;
+    border: 0;
+    border-radius: 0 0 50% 50% / 0 0 10px 10px;
+  }
+
+  .row {
+    height: 9px;
+    border-radius: 999px;
+    background: var(--card-accent-color);
+  }
+}
+
+.card[data-layout="midnight"] {
+  border: 0;
+  outline: 1px solid var(--card-accent-color);
+  outline-offset: -4px;
+
+  .photo {
+    justify-self: center;
+    height: 24px;
+    margin: 8px 0 3px;
+    border-color: var(--card-ink);
+    border-radius: 9px 9px 0 0;
+  }
+
+  .row {
+    justify-self: center;
+    width: 24px;
+    height: 5px;
+    border-bottom: 1px solid var(--card-accent-color);
+  }
+}
+
+.card[data-layout="neon"] {
+  border-color: var(--card-accent-color);
+  box-shadow: 0 0 10px var(--card-accent-color);
+
+  .photo {
+    margin: 6px 0 4px;
+    border: 0;
+    clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 100%, 0 100%, 0 25%);
+  }
+
+  .row {
+    grid-column: auto;
+    height: 20px;
+    border: 1px solid var(--card-accent-color);
+  }
 }
 
 .name {

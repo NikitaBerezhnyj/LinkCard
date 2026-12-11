@@ -1,4 +1,5 @@
 import { getInitials } from "@/utils/cardName";
+import { CSSProperties } from "react";
 import styles from "./AvatarPlaceholder.module.scss";
 
 interface AvatarPlaceholderProps {
@@ -13,7 +14,7 @@ export function AvatarPlaceholder({ username, size = 84, className }: AvatarPlac
   return (
     <div
       className={`${styles.placeholder} ${className ?? ""}`}
-      style={{ width: size, height: size, fontSize: size * 0.32 }}
+      style={{ "--size": `${size}px` } as CSSProperties}
     >
       {initials}
     </div>

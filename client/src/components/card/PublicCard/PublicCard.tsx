@@ -42,6 +42,7 @@ export function PublicCard({ user, cardUrl, header, heading: Heading = "h2" }: P
         <div
           className={`${styles.card} ${isFlipped ? styles.flipped : ""}`}
           data-font={getCardFont(user.styles?.font).id}
+          data-layout={user.styles?.layout ?? "draft"}
         >
           <div className={styles.face} inert={isFlipped}>
             <div className={styles.body}>
