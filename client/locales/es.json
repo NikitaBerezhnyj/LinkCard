@@ -280,7 +280,8 @@
     },
     "palettes": {
       "from": "Paletas a partir de un color",
-      "apply": "Usar la paleta {number}"
+      "apply": "Usar la paleta {number}",
+      "color": "Color base"
     }
   },
   "Auth": {
