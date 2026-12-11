@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
-import { FormCard } from "@/components/ui/FormCard/FormCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { LoginFormValues, loginSchema } from "@/schemas/loginSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,9 +26,10 @@ export function LoginForm() {
   const tAuth = useTranslations("Auth");
 
   return (
-    <FormCard
+    <Panel
+      level={1}
       title={t("title")}
-      subtitle={t("subtitle")}
+      description={t("subtitle")}
       footer={
         <>
           {t("noAccount")} <Link href="/register">{t("register")}</Link>
@@ -60,6 +61,6 @@ export function LoginForm() {
           {login.isPending ? t("pending") : t("submit")}
         </Button>
       </form>
-    </FormCard>
+    </Panel>
   );
 }

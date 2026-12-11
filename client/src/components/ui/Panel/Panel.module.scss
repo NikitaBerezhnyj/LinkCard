@@ -1,0 +1,87 @@
+@use "../../../styles/variables" as *;
+@use "../../../styles/mixins" as *;
+
+.panel {
+  width: 100%;
+  text-align: left;
+
+  @include surface-card;
+}
+
+.standalone {
+  max-width: 440px;
+
+  .title {
+    font-size: 32px;
+  }
+}
+
+.header,
+.body,
+.footer {
+  padding: 20px 28px;
+
+  @include respond-to($breakpoint-sm) {
+    padding: 16px;
+  }
+}
+
+.header {
+  border-bottom: $rule;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.title {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.description {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: $color-ink-soft;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: $rule;
+  background: $color-tint;
+}
+
+.hint {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 15px;
+
+  a:not([class]) {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.standalone .actions {
+  margin-left: 0;
+}

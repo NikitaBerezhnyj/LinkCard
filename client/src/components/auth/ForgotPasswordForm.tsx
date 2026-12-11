@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
-import { FormCard } from "@/components/ui/FormCard/FormCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { ForgotPasswordFormValues, forgotPasswordSchema } from "@/schemas/forgotPasswordSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,16 +27,21 @@ export function ForgotPasswordForm() {
 
   if (forgotPassword.isSuccess) {
     return (
-      <FormCard title={t("sentTitle")} footer={<Link href="/login">{tAuth("backToLogin")}</Link>}>
+      <Panel
+        level={1}
+        title={t("sentTitle")}
+        footer={<Link href="/login">{tAuth("backToLogin")}</Link>}
+      >
         <p className={styles.success}>{t("sentText")}</p>
-      </FormCard>
+      </Panel>
     );
   }
 
   return (
-    <FormCard
+    <Panel
+      level={1}
       title={t("title")}
-      subtitle={t("subtitle")}
+      description={t("subtitle")}
       footer={<Link href="/login">{tAuth("backToLogin")}</Link>}
     >
       <form
@@ -58,6 +63,6 @@ export function ForgotPasswordForm() {
           {forgotPassword.isPending ? t("pending") : t("submit")}
         </Button>
       </form>
-    </FormCard>
+    </Panel>
   );
 }

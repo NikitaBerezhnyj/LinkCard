@@ -1,20 +1,5 @@
 @use "../../../styles/variables" as *;
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-  width: 100%;
-}
-
-.label {
-  font-family: var(--font-fira);
-  font-size: 13px;
-  font-weight: 600;
-  color: $color-ink-soft;
-}
-
 .textarea {
   min-height: 96px;
   padding: 12px 14px;
@@ -37,10 +22,4 @@
 
 .textareaError {
   border-color: $color-action-deep;
-}
-
-.error {
-  font-family: var(--font-fira);
-  font-size: 13px;
-  color: $color-action-deep;
 }

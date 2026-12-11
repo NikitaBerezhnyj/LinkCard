@@ -1,19 +1,19 @@
 import { ReactNode } from "react";
-import styles from "./ToggleGroup.module.scss";
+import styles from "./Segmented.module.scss";
 
-interface ToggleOption<T extends string> {
+interface SegmentedOption<T extends string> {
   value: T;
   label: ReactNode;
   ariaLabel?: string;
 }
 
-interface ToggleGroupProps<T extends string> {
-  options: ToggleOption<T>[];
+interface SegmentedProps<T extends string> {
+  options: SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
 }
 
-export function ToggleGroup<T extends string>({ options, value, onChange }: ToggleGroupProps<T>) {
+export function Segmented<T extends string>({ options, value, onChange }: SegmentedProps<T>) {
   return (
     <div className={styles.group} role="radiogroup">
       {options.map(option => (

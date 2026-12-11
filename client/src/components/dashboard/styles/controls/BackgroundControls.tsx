@@ -1,7 +1,7 @@
 "use client";
 
 import { ColorField } from "@/components/ui/ColorField/ColorField";
-import { ToggleGroup } from "@/components/ui/ToggleGroup/ToggleGroup";
+import { Segmented } from "@/components/ui/Segmented/Segmented";
 import { BACKGROUND_COLOR_PRESETS } from "@/constants/colorPresets";
 import { IBackground, IBackgroundType } from "@/types/styles";
 import { useTranslations } from "next-intl";
@@ -34,7 +34,7 @@ export function BackgroundControls({
     <div className={styles.stack}>
       <div className={styles.selectField}>
         <span className={styles.label}>{t("type")}</span>
-        <ToggleGroup options={typeOptions} value={value.type} onChange={onTypeChange} />
+        <Segmented options={typeOptions} value={value.type} onChange={onTypeChange} />
       </div>
 
       {value.type === "color" && (

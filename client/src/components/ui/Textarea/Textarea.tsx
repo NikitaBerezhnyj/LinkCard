@@ -1,4 +1,5 @@
 import { TextareaHTMLAttributes, forwardRef } from "react";
+import { Field, fieldErrorProps } from "../Field/Field";
 import styles from "./Textarea.module.scss";
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -8,18 +9,15 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ label, error, id, ...rest }, ref) => (
-    <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
-        {label}
-      </label>
+    <Field id={id} label={label} error={error}>
       <textarea
         id={id}
         ref={ref}
         className={`${styles.textarea} ${error ? styles.textareaError : ""}`}
+        {...fieldErrorProps(id, error)}
         {...rest}
       />
-      {error && <p className={styles.error}>{error}</p>}
-    </div>
+    </Field>
   )
 );
 

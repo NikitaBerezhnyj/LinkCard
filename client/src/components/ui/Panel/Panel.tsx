@@ -1,23 +1,26 @@
 import { ReactNode } from "react";
-import styles from "./SectionCard.module.scss";
+import styles from "./Panel.module.scss";
 
-interface SectionCardProps {
+interface PanelProps {
   title: string;
+  level?: 1 | 2;
   description?: string;
   hint?: string;
   footer?: ReactNode;
-  children: ReactNode;
+  children?: ReactNode;
 }
 
-export function SectionCard({ title, description, hint, footer, children }: SectionCardProps) {
+export function Panel({ title, level = 2, description, hint, footer, children }: PanelProps) {
+  const Heading = level === 1 ? "h1" : "h2";
+
   return (
-    <section className={styles.card}>
+    <section className={`${styles.panel} ${level === 1 ? styles.standalone : ""}`}>
       <header className={styles.header}>
-        <h2 className={styles.title}>{title}</h2>
+        <Heading className={styles.title}>{title}</Heading>
         {description && <p className={styles.description}>{description}</p>}
       </header>
 
-      <div className={styles.body}>{children}</div>
+      {children && <div className={styles.body}>{children}</div>}
 
       {footer && (
         <footer className={styles.footer}>

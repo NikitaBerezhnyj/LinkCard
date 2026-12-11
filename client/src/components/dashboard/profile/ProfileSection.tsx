@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { Textarea } from "@/components/ui/Textarea/Textarea";
 import { useUpdateProfile } from "@/hooks/dashboard/useUpdateProfile";
@@ -34,7 +34,7 @@ export function ProfileSection({ user }: { user: IUser }) {
   const updateProfile = useUpdateProfile();
 
   return (
-    <SectionCard
+    <Panel
       title={t("title")}
       description={t("description")}
       hint={isDirty ? tCommon("unsaved") : undefined}
@@ -83,6 +83,6 @@ export function ProfileSection({ user }: { user: IUser }) {
           {...register("bio")}
         />
       </form>
-    </SectionCard>
+    </Panel>
   );
 }

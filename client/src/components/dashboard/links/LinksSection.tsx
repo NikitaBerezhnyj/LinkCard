@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import { MAX_LINKS } from "@/constants/constants";
 import { useUpdateLinks } from "@/hooks/dashboard/useUpdateLinks";
 import { linkSchema } from "@/schemas/linkSchema";
@@ -86,7 +86,7 @@ export function LinksSection({ user }: { user: IUser }) {
   const isDirty = toSnapshot(links) !== savedSnapshot;
 
   return (
-    <SectionCard
+    <Panel
       title={t("title")}
       description={t("description")}
       hint={isDirty ? tCommon("unsaved") : undefined}
@@ -133,6 +133,6 @@ export function LinksSection({ user }: { user: IUser }) {
           <p className={styles.emptyText}>{t("limit", { count: MAX_LINKS })}</p>
         )}
       </div>
-    </SectionCard>
+    </Panel>
   );
 }

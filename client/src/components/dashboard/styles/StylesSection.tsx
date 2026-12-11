@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/Button/Button";
 import { ColorField } from "@/components/ui/ColorField/ColorField";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import { CARD_FONT_OPTIONS } from "@/constants/cardFonts";
 import { ACCENT_COLOR_PRESETS } from "@/constants/colorPresets";
 import { useUpdateStyles } from "@/hooks/dashboard/useUpdateStyles";
@@ -82,7 +82,7 @@ export function StylesSection({ user }: { user: IUser }) {
   const isSaving = updateStyles.isPending || uploadBackground.isPending;
 
   return (
-    <SectionCard
+    <Panel
       title={t("title")}
       description={t("description")}
       hint={isDirty ? tCommon("unsaved") : undefined}
@@ -156,6 +156,6 @@ export function StylesSection({ user }: { user: IUser }) {
           />
         </div>
       </div>
-    </SectionCard>
+    </Panel>
   );
 }

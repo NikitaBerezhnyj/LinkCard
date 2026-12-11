@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
-import { SectionCard } from "@/components/ui/SectionCard/SectionCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import { useDeleteAccount } from "@/hooks/dashboard/useDeleteAccount";
 import { useApiError } from "@/hooks/useApiError";
 import { useTranslations } from "next-intl";
@@ -15,7 +15,7 @@ export function DeleteAccountSection() {
   const apiError = useApiError();
 
   return (
-    <SectionCard title={t("title")} description={t("description")}>
+    <Panel title={t("title")} description={t("description")}>
       <Button
         type="button"
         variant="ghost"
@@ -47,6 +47,6 @@ export function DeleteAccountSection() {
           </Button>
         </form>
       </dialog>
-    </SectionCard>
+    </Panel>
   );
 }

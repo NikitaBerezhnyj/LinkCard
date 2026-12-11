@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button/ButtonLink";
-import { FormCard } from "@/components/ui/FormCard/FormCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import styles from "./(auth)/auth-layout.module.scss";
@@ -15,11 +15,11 @@ export default async function NotFound() {
   return (
     <div className={styles.page}>
       <main className={styles.main}>
-        <FormCard title={t("title")} subtitle={t("text")}>
+        <Panel level={1} title={t("title")} description={t("text")}>
           <ButtonLink href="/" fullWidth>
             {t("home")}
           </ButtonLink>
-        </FormCard>
+        </Panel>
       </main>
     </div>
   );

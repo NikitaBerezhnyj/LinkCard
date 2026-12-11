@@ -1,19 +1,5 @@
 @use "../../../styles/variables" as *;
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-}
-
-.label {
-  font-family: var(--font-fira);
-  font-size: 13px;
-  font-weight: 600;
-  color: $color-ink-soft;
-}
-
 .inputWrapper {
   position: relative;
   display: flex;
@@ -69,10 +55,4 @@
 
 .inputError {
   border-color: $color-action-deep;
-}
-
-.error {
-  font-family: var(--font-fira);
-  font-size: 13px;
-  color: $color-action-deep;
 }

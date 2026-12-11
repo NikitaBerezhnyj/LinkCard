@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
-import { FormCard } from "@/components/ui/FormCard/FormCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { ResetPasswordFormValues, resetPasswordSchema } from "@/schemas/resetPasswordSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -29,7 +29,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
   const tCommon = useTranslations("Common");
 
   return (
-    <FormCard title={t("title")} subtitle={t("subtitle")}>
+    <Panel level={1} title={t("title")} description={t("subtitle")}>
       <form className={styles.form} onSubmit={handleSubmit(values => resetPassword.mutate(values))}>
         <TextField
           id="email"
@@ -54,6 +54,6 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
           {resetPassword.isPending ? tCommon("saving") : t("submit")}
         </Button>
       </form>
-    </FormCard>
+    </Panel>
   );
 }

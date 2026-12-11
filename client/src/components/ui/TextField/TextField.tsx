@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { InputHTMLAttributes, forwardRef, useState } from "react";
 import { HiEye, HiEyeOff } from "react-icons/hi";
+import { Field, fieldErrorProps } from "../Field/Field";
 import styles from "./TextField.module.scss";
 
 interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -24,10 +25,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     const inputType = getInputType();
 
     return (
-      <div className={styles.field}>
-        <label htmlFor={id} className={styles.label}>
-          {label}
-        </label>
+      <Field id={id} label={label} error={error}>
         <div className={styles.inputWrapper}>
           <input
             id={id}
@@ -36,6 +34,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             className={`${styles.input} ${error ? styles.inputError : ""} ${
               isPassword ? styles.inputWithIcon : ""
             }`}
+            {...fieldErrorProps(id, error)}
             {...rest}
           />
           {isPassword && (
@@ -50,8 +49,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             </button>
           )}
         </div>
-        {error && <p className={styles.error}>{error}</p>}
-      </div>
+      </Field>
     );
   }
 );

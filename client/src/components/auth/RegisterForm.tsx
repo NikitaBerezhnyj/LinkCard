@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button/Button";
-import { FormCard } from "@/components/ui/FormCard/FormCard";
+import { Panel } from "@/components/ui/Panel/Panel";
 import { TextField } from "@/components/ui/TextField/TextField";
 import { RegisterFormValues, registerSchema } from "@/schemas/registerSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,9 +26,10 @@ export function RegisterForm() {
   const tAuth = useTranslations("Auth");
 
   return (
-    <FormCard
+    <Panel
+      level={1}
       title={t("title")}
-      subtitle={t("subtitle")}
+      description={t("subtitle")}
       footer={
         <>
           <p>
@@ -81,6 +82,6 @@ export function RegisterForm() {
           })}
         </p>
       </form>
-    </FormCard>
+    </Panel>
   );
 }
