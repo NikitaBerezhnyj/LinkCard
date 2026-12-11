@@ -5,34 +5,34 @@ primary_target: "client/src/app/page.tsx"
 related_targets: ["client/src/styles/_variables.scss","client/src/app/layout.tsx","client/src/app/dashboard/page.tsx","client/src/app/users/[username]/page.tsx","client/src/app/(auth)/login/page.tsx"]
 ---
 
-# Visual direction: wallet pass
+# Visual direction: title block
 
+Replaces the wallet-pass direction, rejected as too standard and too close to a bank card.
 Scope: the whole frontend; proven first on the landing (Persuade). Dashboard, auth and public card inherit it (Operate for the dashboard).
 Audience: owners of any kind, none favoured; visitors on phones.
-Must avoid: options nobody uses, inconsistency between screens.
+Must have: a face of its own, serious enough for work. Must avoid: options nobody uses, inconsistency between screens, a bank-card look.
 Plan: docs/redesign/plan.md, card editor: docs/redesign/card-styles.md.
 
 ## Direction contract
 
-THESIS: every card is a pass in a phone wallet. Refuses the link-in-bio button column on a gradient.
+THESIS: a business card is the title block of an engineering drawing: every fact has its own labelled cell. Refuses the link-in-bio button column and the rounded bank-card object.
 
-OWN-WORLD: cool grey ground #E6E8EF, ink #101119, ultramarine #2B38D9 for the primary action. White passes with large corners, a solid colour head with the name, a dashed fold line. Pill actions. Golos Text. One card proportion everywhere, from theme swatch to public page. One selected-state rule. App chrome never reads --card-*. On a card, "Save contact" takes the card's button colour with computed text, not the yellow of the sketch.
+OWN-WORLD: drafting-mat mint #BFD8CC ground, white sheet in a heavy frame, ink #12211C, red pencil #C8361F for the primary action. Ruled cells with a small label above a bold value, square corners, no shadows on controls. Sofia Sans Semi Condensed. Mark: a miniature title block with one red cell. Cell sizes follow the owner's data; the owner's colour fills whole cells. App chrome never reads --card-*.
 
-STORY: show the code, leave the contact; create a card or find one by username.
+STORY: who you are, what you do, how to reach you; create a card or find one by username.
 
-FIRST VIEWPORT: headline, primary action and username search on the left; on the right a stack of example passes with heads peeking out, the front one open. The sketch shows the QR code under the fold line; the build keeps it on the back and flips the card. On phones the stack follows the action.
+FIRST VIEWPORT: framed sheet with a header rule; headline, primary action and username search on the left, an example card of cells on the right. The sketch puts the QR code in a cell; the build keeps it on the back and flips the card. The sketch's "role" cell is not a field: the bio carries it. On phones the card follows the action.
 
-FORM: wallet pass, candidate 4 of the ordered list, seed:575649f0db2c91e8. Sketch: .impeccable/mocks/decision/wallet.html.
+FORM: title block, candidate 4 of the re-roll list, seed:575649f0db2c91e8 (re-roll 1). Sketch: .impeccable/mocks/decision/titleblock.html.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-## Held from the dealt hand
+## Decided
 
-- The owner's background fills the whole public card screen.
-- Header, preview and save action keep their places between dashboard sections.
+- accentColor paints the name cell and the actions; no new field for it. Six themes, four card fonts, all with Cyrillic.
 
 ## Unresolved
 
-- Decided: accentColor paints both the pass head and the buttons; no new field. Six themes, four card fonts, all with Cyrillic.
-- Link layout for up to 20 links and long labels (the sketch's two columns hold four).
-- Wordmark, icon, the six themes and which four fonts.
+- Whether the planned buttonShape option survives square ruled cells.
+- Layout for up to 20 links, so the card does not read as a form or a table.
+- Final mark and icon, the six themes and which four fonts.

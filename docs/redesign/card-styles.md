@@ -22,7 +22,7 @@ The owner can make a card look like their own. Text stays readable whatever they
 | Field                   | Change                                                                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `font`                  | stores an id such as `manrope` instead of a CSS value; the server validates it (today it accepts any string) |
-| `accentColor`           | unchanged, used as the color of the buttons and the card head                                                                          |
+| `accentColor`           | unchanged, used as the color of the name cell and the buttons                                                                          |
 | `background.*`          | unchanged                                                                                                    |
 | `buttonShape`           | new: `Square`, `Rounded`, `Pill`                                                                             |
 | `cardColor`             | new: the color of the card surface; without it a dark card is impossible                                     |
