@@ -1,3 +1,4 @@
+import { OfflineCard } from "@/components/OfflineCard";
 import { ButtonLink } from "@/components/ui/Button/ButtonLink";
 import { Panel } from "@/components/ui/Panel/Panel";
 import type { Metadata } from "next";
@@ -16,7 +17,8 @@ export default async function OfflinePage() {
     <div className={styles.page}>
       <main className={styles.main}>
         <Panel level={1} title={t("title")} description={t("text")}>
-          <ButtonLink href="/" fullWidth>
+          <OfflineCard />
+          <ButtonLink href="/" variant="ghost" fullWidth>
             {t("retry")}
           </ButtonLink>
         </Panel>

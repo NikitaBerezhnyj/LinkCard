@@ -381,6 +381,7 @@
   "Offline": {
     "title": "Vous êtes hors ligne",
     "text": "LinkCard a besoin d'une connexion pour ouvrir cette page. Vérifiez votre réseau et réessayez.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "showCard": "Afficher ma carte"
   }
 }

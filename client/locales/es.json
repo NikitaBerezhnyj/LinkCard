@@ -381,6 +381,7 @@
   "Offline": {
     "title": "Sin conexión",
     "text": "LinkCard necesita conexión para abrir esta página. Revise su red e inténtelo de nuevo.",
-    "retry": "Intentarlo de nuevo"
+    "retry": "Intentarlo de nuevo",
+    "showCard": "Mostrar mi tarjeta"
   }
 }

@@ -381,6 +381,7 @@
   "Offline": {
     "title": "You are offline",
     "text": "LinkCard needs a connection to open this page. Check your network and try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "showCard": "Show my card"
   }
 }
