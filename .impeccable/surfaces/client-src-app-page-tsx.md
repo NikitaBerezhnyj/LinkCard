@@ -30,6 +30,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Decided
 
 - accentColor paints the name cell and the actions; no new field for it. Six themes, four card fonts, all with Cyrillic. No button shape option. The app and the default card are square; an owner's card takes the treatment of its font (docs/redesign/card-styles.md), the comic one with round corners.
+- Landing (phase 6, replaces FIRST VIEWPORT): the first block holds only the headline, one line, "Create your card" and a link to the search. The example card with a theme switcher is the next block; the username search sits beside the closing call to action.
 
 ## Settled in phase 1
 
