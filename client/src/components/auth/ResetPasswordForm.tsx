@@ -6,6 +6,7 @@ import { TextField } from "@/components/ui/TextField/TextField";
 import { ResetPasswordFormValues, resetPasswordSchema } from "@/schemas/resetPasswordSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useResetPassword } from "../../hooks/auth/useResetPassword";
 import styles from "./AuthForm.module.scss";
@@ -29,11 +30,17 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
   const tCommon = useTranslations("Common");
 
   return (
-    <Panel level={1} title={t("title")} description={t("subtitle")}>
+    <Panel
+      level={1}
+      title={t("title")}
+      description={t("subtitle")}
+      footer={<Link href="/login">{tAuth("backToLogin")}</Link>}
+    >
       <form className={styles.form} onSubmit={handleSubmit(values => resetPassword.mutate(values))}>
         <TextField
           id="email"
           type="email"
+          autoComplete="email"
           label={tAuth("email")}
           placeholder="you@example.com"
           error={errText(errors.email?.message)}
@@ -42,6 +49,7 @@ export function ResetPasswordForm({ token, email }: { token: string; email?: str
         <TextField
           id="newPassword"
           type="password"
+          autoComplete="new-password"
           label={t("title")}
           placeholder="••••••••"
           error={errText(errors.newPassword?.message)}

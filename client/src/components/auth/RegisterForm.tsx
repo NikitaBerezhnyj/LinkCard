@@ -44,6 +44,7 @@ export function RegisterForm() {
       >
         <TextField
           id="username"
+          autoComplete="username"
           label={t("username")}
           placeholder="yourname"
           error={errText(errors.username?.message)}
@@ -52,6 +53,7 @@ export function RegisterForm() {
         <TextField
           id="email"
           type="email"
+          autoComplete="email"
           label={tAuth("email")}
           placeholder="you@example.com"
           error={errText(errors.email?.message)}
@@ -60,6 +62,7 @@ export function RegisterForm() {
         <TextField
           id="password"
           type="password"
+          autoComplete="new-password"
           label={tAuth("password")}
           placeholder="••••••••"
           error={errText(errors.password?.message)}

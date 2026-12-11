@@ -51,6 +51,7 @@ export function ForgotPasswordForm() {
         <TextField
           id="email"
           type="email"
+          autoComplete="email"
           label={tAuth("email")}
           placeholder="you@example.com"
           error={errText(errors.email?.message)}

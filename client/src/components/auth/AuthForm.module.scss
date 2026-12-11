@@ -3,15 +3,17 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .forgotLink {
   align-self: flex-end;
   font-family: var(--font-fira);
-  font-size: 13px;
+  font-size: 15px;
   color: $color-ink;
   margin-top: -8px;
+  padding-block: 4px;
+  text-underline-offset: 3px;
 
   &:hover {
     text-decoration: underline;
@@ -20,9 +22,8 @@
 
 .consent {
   margin: 0;
-  padding: 4px 8px 12px;
   font-family: var(--font-fira);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
   text-align: center;
   color: $color-ink-soft;
@@ -40,14 +41,14 @@
 
 .formError {
   font-family: var(--font-fira);
-  font-size: 13px;
+  font-size: 15px;
   color: $color-action-deep;
   margin: 0;
 }
 
 .success {
   font-family: var(--font-fira);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.6;
   color: $color-ink;
 }

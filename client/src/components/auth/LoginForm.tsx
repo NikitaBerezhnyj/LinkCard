@@ -40,6 +40,7 @@ export function LoginForm() {
         <TextField
           id="email"
           type="email"
+          autoComplete="email"
           label={tAuth("email")}
           placeholder="you@example.com"
           error={errText(errors.email?.message)}
@@ -48,6 +49,7 @@ export function LoginForm() {
         <TextField
           id="password"
           type="password"
+          autoComplete="current-password"
           label={tAuth("password")}
           placeholder="••••••••"
           error={errText(errors.password?.message)}
