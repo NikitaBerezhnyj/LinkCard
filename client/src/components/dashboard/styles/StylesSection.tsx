@@ -14,6 +14,7 @@ import { isValidHex } from "@/utils/color";
 import { getObjectDiff } from "@/utils/diff";
 import { useTranslations } from "next-intl";
 import { BackgroundControls } from "./controls/BackgroundControls";
+import { PalettePicker } from "./controls/PalettePicker";
 import { ThemePicker } from "./controls/ThemePicker";
 import styles from "./StylesSection.module.scss";
 
@@ -99,6 +100,19 @@ export function StylesSection({ user }: { user: IUser }) {
               accentColor,
               cardColor,
               background: { ...current.background, ...background }
+            });
+          }}
+        />
+
+        <PalettePicker
+          initialColor={user.styles.accentColor}
+          onSelect={({ background, cardColor, accentColor }) => {
+            setBackgroundImage(null);
+            update({
+              ...current,
+              accentColor,
+              cardColor,
+              background: { ...current.background, type: "color", color: background }
             });
           }}
         />

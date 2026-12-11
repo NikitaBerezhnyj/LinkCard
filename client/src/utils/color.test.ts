@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { contrastRatio, shade, textColorOn } from "./color";
+import { contrastRatio, hexToHsl, hslToHex, shade, textColorOn } from "./color";
 
 it.each([
   ["#000000", 50, "#808080"],
@@ -36,3 +36,10 @@ it("keeps text readable on any solid color", () => {
 
   expect(worst).toBeGreaterThanOrEqual(4.5);
 });
+
+it.each(["#ff0000", "#00ff00", "#0000ff", "#bfd8cc", "#17141f", "#808080"])(
+  "round-trips %s through HSL",
+  color => {
+    expect(hslToHex(...hexToHsl(color))).toBe(color);
+  }
+);

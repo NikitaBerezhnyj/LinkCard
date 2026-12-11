@@ -273,6 +273,10 @@
       "party": "Fiesta",
       "midnight": "Medianoche",
       "neon": "Neón"
+    },
+    "palettes": {
+      "from": "Paletas a partir de un color",
+      "apply": "Usar la paleta {number}"
     }
   },
   "Auth": {

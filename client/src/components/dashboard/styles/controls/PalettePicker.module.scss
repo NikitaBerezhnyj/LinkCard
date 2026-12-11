@@ -1,0 +1,39 @@
+@use "../../../../styles/variables" as *;
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palette {
+  display: flex;
+  width: 64px;
+  height: 64px;
+  padding: 8px 12px;
+  border: 1px solid $color-ink;
+  cursor: pointer;
+
+  > span {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    padding: 5px;
+  }
+
+  > span > span {
+    flex: 1;
+    height: 10px;
+  }
+
+  &:hover {
+    outline: 3px solid $color-ink;
+    outline-offset: -3px;
+  }
+}

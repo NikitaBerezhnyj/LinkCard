@@ -56,3 +56,30 @@ export function contrastRatio(a: string | undefined, b: string | undefined): num
 export function textColorOn(hex: string | undefined): "#000000" | "#ffffff" {
   return contrastRatio(hex, "#000000") >= contrastRatio(hex, "#ffffff") ? "#000000" : "#ffffff";
 }
+
+export function hexToHsl(hex: string): [number, number, number] {
+  const [r, g, b] = hexToRgb(hex).map(channel => channel / 255);
+  const max = Math.max(r, g, b);
+  const delta = max - Math.min(r, g, b);
+  const lightness = max - delta / 2;
+  if (delta === 0) return [0, 0, lightness];
+
+  let sixth = (r - g) / delta + 4;
+  if (max === r) sixth = (g - b) / delta;
+  else if (max === g) sixth = (b - r) / delta + 2;
+
+  return [sixth * 60, delta / (1 - Math.abs(2 * lightness - 1)), lightness];
+}
+
+export function hslToHex(hue: number, saturation: number, lightness: number): string {
+  const amount = saturation * Math.min(lightness, 1 - lightness);
+  const channel = (n: number) => {
+    const k = (n + (((hue % 360) + 360) % 360) / 30) % 12;
+    return 255 * (lightness - amount * Math.max(-1, Math.min(k - 3, 9 - k, 1)));
+  };
+  return rgbToHex([channel(0), channel(8), channel(4)]);
+}
+
+export function blendsIntoCard(accent: string, card: string): boolean {
+  return contrastRatio(accent, card) < 1.5;
+}
