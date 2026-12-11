@@ -226,8 +226,7 @@
       "title": "Card style",
       "description": "Customize how your public card looks.",
       "font": "Font",
-      "accent": "Accent color",
-      "preview": "Preview",
+      "accent": "Button color",
       "cancel": "Cancel",
       "save": "Save styles",
       "fonts": {
@@ -235,7 +234,9 @@
         "piazzolla": "elegant",
         "shantell": "playful",
         "unbounded": "bold"
-      }
+      },
+      "cardColor": "Card color",
+      "badColor": "Check the color codes"
     },
     "background": {
       "type": "Background type",
@@ -263,6 +264,15 @@
       "confirmTitle": "Delete your account?",
       "confirmText": "Your card, links and images will be deleted. This cannot be undone.",
       "cancel": "Cancel"
+    },
+    "themes": {
+      "title": "Themes",
+      "draft": "Draft",
+      "office": "Office",
+      "comic": "Comic",
+      "party": "Party",
+      "midnight": "Midnight",
+      "neon": "Neon"
     }
   },
   "Auth": {

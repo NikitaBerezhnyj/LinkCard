@@ -226,8 +226,7 @@
       "title": "Estilo de la tarjeta",
       "description": "Personaliza el aspecto de tu tarjeta pública.",
       "font": "Fuente",
-      "accent": "Color de acento",
-      "preview": "Vista previa",
+      "accent": "Color de los botones",
       "cancel": "Cancelar",
       "save": "Guardar estilos",
       "fonts": {
@@ -235,7 +234,9 @@
         "piazzolla": "elegante",
         "shantell": "divertido",
         "unbounded": "atrevido"
-      }
+      },
+      "cardColor": "Color de la tarjeta",
+      "badColor": "Revisa los códigos de color"
     },
     "background": {
       "type": "Tipo de fondo",
@@ -263,6 +264,15 @@
       "confirmTitle": "¿Eliminar tu cuenta?",
       "confirmText": "Se eliminarán tu tarjeta, tus enlaces y tus imágenes. No se puede deshacer.",
       "cancel": "Cancelar"
+    },
+    "themes": {
+      "title": "Temas",
+      "draft": "Plano",
+      "office": "Despacho",
+      "comic": "Cómic",
+      "party": "Fiesta",
+      "midnight": "Medianoche",
+      "neon": "Neón"
     }
   },
   "Auth": {

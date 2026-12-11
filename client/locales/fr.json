@@ -226,8 +226,7 @@
       "title": "Style de la carte",
       "description": "Personnalise l'apparence de ta carte publique.",
       "font": "Police",
-      "accent": "Couleur d'accent",
-      "preview": "Aperçu",
+      "accent": "Couleur des boutons",
       "cancel": "Annuler",
       "save": "Enregistrer le style",
       "fonts": {
@@ -235,7 +234,9 @@
         "piazzolla": "élégant",
         "shantell": "ludique",
         "unbounded": "audacieux"
-      }
+      },
+      "cardColor": "Couleur de la carte",
+      "badColor": "Vérifiez les codes couleur"
     },
     "background": {
       "type": "Type d'arrière-plan",
@@ -263,6 +264,15 @@
       "confirmTitle": "Supprimer ton compte ?",
       "confirmText": "Ta carte, tes liens et tes images seront supprimés. Cette action est irréversible.",
       "cancel": "Annuler"
+    },
+    "themes": {
+      "title": "Thèmes",
+      "draft": "Plan",
+      "office": "Bureau",
+      "comic": "BD",
+      "party": "Fête",
+      "midnight": "Minuit",
+      "neon": "Néon"
     }
   },
   "Auth": {

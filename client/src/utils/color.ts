@@ -15,7 +15,7 @@ function hexToRgb(hex: string | undefined | null): [number, number, number] {
   return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
 }
 
-function isValidHex(hex: string | undefined | null): hex is string {
+export function isValidHex(hex: string | undefined | null): hex is string {
   return typeof hex === "string" && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex);
 }
 

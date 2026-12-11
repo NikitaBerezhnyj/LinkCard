@@ -3,16 +3,18 @@
 import { Button } from "@/components/ui/Button/Button";
 import { ColorField } from "@/components/ui/ColorField/ColorField";
 import { Panel } from "@/components/ui/Panel/Panel";
-import { CARD_FONT_OPTIONS, getCardFont, ICardFont } from "@/constants/cardFonts";
-import { ACCENT_COLOR_PRESETS } from "@/constants/colorPresets";
+import { CARD_FONT_OPTIONS } from "@/constants/cardFonts";
+import { ACCENT_COLOR_PRESETS, CARD_COLOR_PRESETS } from "@/constants/colorPresets";
 import { useUpdateStyles } from "@/hooks/dashboard/useUpdateStyles";
 import { useUploadBackground } from "@/hooks/dashboard/useUploadBackground";
 import { keepIfChanged, setBackgroundImage, useDraftStore } from "@/stores/draftStore";
 import { IBackground, IUserStyles } from "@/types/styles";
 import { IUser } from "@/types/user";
+import { isValidHex } from "@/utils/color";
 import { getObjectDiff } from "@/utils/diff";
 import { useTranslations } from "next-intl";
 import { BackgroundControls } from "./controls/BackgroundControls";
+import { ThemePicker } from "./controls/ThemePicker";
 import styles from "./StylesSection.module.scss";
 
 export function StylesSection({ user }: { user: IUser }) {
@@ -61,43 +63,70 @@ export function StylesSection({ user }: { user: IUser }) {
 
   const isDirty = draft !== null || image !== null;
   const isSaving = updateStyles.isPending || uploadBackground.isPending;
+  const { color, gradientColor } = current.background;
+  const hasBadColor = [current.accentColor, current.cardColor, color, gradientColor].some(
+    value => value != null && !isValidHex(value)
+  );
+
+  let hint = isDirty ? tCommon("unsaved") : undefined;
+  if (hasBadColor) hint = t("badColor");
 
   return (
     <Panel
       pageTitle
       title={t("title")}
       description={t("description")}
-      hint={isDirty ? tCommon("unsaved") : undefined}
+      hint={hint}
       footer={
         <>
           <Button type="button" variant="ghost" onClick={handleCancel} disabled={!isDirty}>
             {t("cancel")}
           </Button>
-          <Button type="button" onClick={handleSave} disabled={!isDirty || isSaving}>
+          <Button type="button" onClick={handleSave} disabled={!isDirty || isSaving || hasBadColor}>
             {isSaving ? tCommon("saving") : t("save")}
           </Button>
         </>
       }
     >
       <div className={styles.controls}>
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="card-font">
-            {t("font")}
-          </label>
-          <select
-            id="card-font"
-            className={styles.select}
-            value={current.font}
-            onChange={e => update({ ...current, font: e.target.value as ICardFont })}
-            style={{ fontFamily: getCardFont(current.font).family }}
-          >
+        <ThemePicker
+          current={current}
+          onSelect={({ font, accentColor, cardColor, background }) => {
+            setBackgroundImage(null);
+            update({
+              ...current,
+              font,
+              accentColor,
+              cardColor,
+              background: { ...current.background, ...background }
+            });
+          }}
+        />
+
+        <fieldset className={styles.field}>
+          <legend className={styles.label}>{t("font")}</legend>
+          <div className={styles.fonts}>
             {CARD_FONT_OPTIONS.map(option => (
-              <option key={option.id} value={option.id} style={{ fontFamily: option.family }}>
-                {option.name} — {t(`fonts.${option.id}`)}
-              </option>
+              <label key={option.id} className={styles.font}>
+                <input
+                  type="radio"
+                  name="card-font"
+                  checked={current.font === option.id}
+                  onChange={() => update({ ...current, font: option.id })}
+                />
+                <span style={{ fontFamily: option.family }}>{option.name}</span>
+                <span className={styles.mood}>{t(`fonts.${option.id}`)}</span>
+              </label>
             ))}
-          </select>
-        </div>
+          </div>
+        </fieldset>
+
+        <ColorField
+          label={t("cardColor")}
+          value={current.cardColor}
+          onChange={cardColor => update({ ...current, cardColor })}
+          presets={CARD_COLOR_PRESETS}
+        />
 
         <ColorField
           label={t("accent")}

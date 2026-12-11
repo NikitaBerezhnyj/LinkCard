@@ -1,5 +1,6 @@
 "use client";
 
+import { isValidHex } from "@/utils/color";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { HexColorPicker } from "react-colorful";
@@ -16,7 +17,7 @@ export function ColorField({ label, value, onChange, presets }: ColorFieldProps)
   const t = useTranslations("Common");
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const color = value || "#ffffff";
+  const color = value ?? "#ffffff";
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -42,6 +43,8 @@ export function ColorField({ label, value, onChange, presets }: ColorFieldProps)
         <input
           type="text"
           className={styles.hexInput}
+          aria-label={label}
+          aria-invalid={!isValidHex(color)}
           value={color}
           onChange={e => onChange(e.target.value)}
         />

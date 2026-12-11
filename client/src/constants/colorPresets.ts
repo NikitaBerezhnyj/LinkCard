@@ -1,21 +1,30 @@
 export const ACCENT_COLOR_PRESETS = [
-  "#2c5f4a",
-  "#1e4636",
-  "#c9932e",
-  "#b23b2e",
-  "#2b526d",
-  "#6b4c73",
-  "#a35368",
-  "#22201b"
+  "#12211c",
+  "#1e3a5f",
+  "#2456e6",
+  "#7a1fa2",
+  "#8e1b2e",
+  "#c8361f",
+  "#c6ff3d",
+  "#ffd23f"
+];
+
+export const CARD_COLOR_PRESETS = [
+  "#ffffff",
+  "#fff4e0",
+  "#e8f1ed",
+  "#e4ecf5",
+  "#17141f",
+  "#101014"
 ];
 
 export const BACKGROUND_COLOR_PRESETS = [
-  "#f6f1e6",
-  "#d6e5d8",
-  "#dce5ed",
-  "#f2e3cb",
-  "#22201b",
-  "#1d332a",
-  "#1f2b38",
-  "#2d222e"
+  "#bfd8cc",
+  "#1e2a3a",
+  "#ffd23f",
+  "#e8336d",
+  "#0b0a0f",
+  "#24055e",
+  "#f4f4f2",
+  "#dce5ed"
 ];

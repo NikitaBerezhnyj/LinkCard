@@ -38,9 +38,8 @@
   font-family: var(--font-fira);
   font-size: 13px;
 
-  &:focus-visible {
-    outline: none;
-    border-color: $color-ink;
+  &[aria-invalid="true"] {
+    border: 2px solid $color-action;
   }
 }
 

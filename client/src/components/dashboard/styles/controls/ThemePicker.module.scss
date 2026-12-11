@@ -1,0 +1,64 @@
+@use "../../../../styles/variables" as *;
+
+.group {
+  min-width: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $color-ink-soft;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.theme {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid $color-ink;
+  background: $color-sheet;
+  color: $color-ink;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-tint;
+  }
+
+  &[aria-pressed="true"] {
+    outline: 3px solid $color-ink;
+    outline-offset: -3px;
+  }
+}
+
+.swatch {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 72px;
+  padding-top: 10px;
+  background-color: var(--page-bg-color);
+  background-image: var(--page-bg-image);
+}
+
+.card {
+  width: 60%;
+  height: 100%;
+  border: 1px solid var(--card-ink);
+  background: linear-gradient(var(--card-accent-color) 40%, var(--card-surface) 40%);
+}
+
+.name {
+  overflow: hidden;
+  font-family: var(--card-font-family);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
