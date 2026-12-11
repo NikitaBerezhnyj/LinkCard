@@ -15,6 +15,7 @@ public class UserService(
     AppDbContext dbContext,
     IMediaUrlService mediaUrlService,
     IFileStorage fileStorage,
+    EmailConfirmationMailer confirmationMailer,
     ILogger<UserService> logger) : IUserService
 {
     public async Task<UserResponse> GetByUsernameAsync(string username)
@@ -22,7 +23,7 @@ public class UserService(
         var user = await dbContext.Users
             .Include(u => u.Links.OrderBy(l => l.Order))
             .AsNoTracking()
-            .FirstOrDefaultAsync(u => u.UserName == username)
+            .FirstOrDefaultAsync(u => u.UserName == username && u.EmailConfirmed)
             ?? throw new NotFoundException($"User '{username}' not found.");
 
         return user.ToResponse(mediaUrlService);
@@ -32,7 +33,7 @@ public class UserService(
     {
         var query = dbContext.Users
             .AsNoTracking()
-            .Where(u => u.UserName != null);
+            .Where(u => u.UserName != null && u.EmailConfirmed);
 
         if (string.IsNullOrWhiteSpace(username))
         {
@@ -86,7 +87,7 @@ public class UserService(
             .FirstOrDefaultAsync(u => u.Id == userId)
             ?? throw new NotFoundException("User not found.");
 
-        // SetUserName and SetEmail save on their own, so a later failure has to undo them.
+        // SetUserName saves on its own, so a later failure has to undo it.
         await using var transaction = await dbContext.Database.BeginTransactionAsync();
 
         if (request.Username is { } newUsername && newUsername != user.UserName)
@@ -96,11 +97,13 @@ public class UserService(
                 throw new ValidationException(result.Errors.Select(e => e.Code));
         }
 
-        if (request.Email is { } newEmail && newEmail != user.Email)
+        string? pendingEmail = null;
+        if (request.Email is { } newEmail && !string.Equals(newEmail, user.Email, StringComparison.OrdinalIgnoreCase))
         {
-            var result = await userManager.SetEmailAsync(user, newEmail);
-            if (!result.Succeeded)
-                throw new ValidationException(result.Errors.Select(e => e.Code));
+            if (await userManager.FindByEmailAsync(newEmail) is not null)
+                throw new ValidationException(["DuplicateEmail"]);
+
+            pendingEmail = newEmail;
         }
 
         if (request.Bio is not null)
@@ -116,6 +119,11 @@ public class UserService(
             ApplyStylesUpdate(user.Styles, request.Styles);
 
         await dbContext.SaveChangesAsync();
+
+        // The old address stays until the new one is confirmed; a failed email undoes the whole update.
+        if (pendingEmail is not null)
+            await confirmationMailer.SendAsync(user, pendingEmail, request.Locale);
+
         await transaction.CommitAsync();
 
         return user.ToResponse(mediaUrlService);

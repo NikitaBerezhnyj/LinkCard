@@ -2,6 +2,10 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.RegularExpressions;
+using LinkCard.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LinkCard.IntegrationTests;
 
@@ -26,11 +30,30 @@ public abstract class IntegrationTest(ApiFactory api) : IAsyncLifetime
 
     protected record Account(string Email, string RefreshToken, HttpClient Client, JsonElement User);
 
-    protected async Task<Account> RegisterAsync(string username = "alice")
+    protected static string UniqueName() => $"t{Guid.NewGuid():N}"[..16];
+
+    protected async Task<string> RegisterUnconfirmedAsync(string username = "alice")
     {
         var email = $"{username}@example.com";
         var response = await Client.PostAsJsonAsync("/auth/register", new { username, email, password = Password });
-        var body = await ReadAsync(response, HttpStatusCode.Created);
+        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+        return email;
+    }
+
+    // Signs up and confirms the address straight through the user manager; the emailed link has its own tests.
+    protected async Task<Account> RegisterAsync(string username = "alice")
+    {
+        var email = await RegisterUnconfirmedAsync(username);
+
+        using (var scope = Api.Services.CreateScope())
+        {
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+            var user = (await users.FindByEmailAsync(email))!;
+            var confirmed = await users.ConfirmEmailAsync(user, await users.GenerateEmailConfirmationTokenAsync(user));
+            Assert.True(confirmed.Succeeded);
+        }
+
+        var body = await ReadAsync(await LoginAsync(email));
 
         var client = Api.CreateDefaultClient(new NewVisitorHandler());
         client.DefaultRequestHeaders.Authorization =
@@ -49,6 +72,28 @@ public abstract class IntegrationTest(ApiFactory api) : IAsyncLifetime
         var text = await response.Content.ReadAsStringAsync();
         Assert.True(response.StatusCode == expected, $"Expected {expected}, got {response.StatusCode}: {text}");
         return JsonDocument.Parse(text).RootElement;
+    }
+
+    protected async Task<JsonElement[]> MailToAsync(string email, string? subject = null)
+    {
+        var found = await Api.Mail.GetFromJsonAsync<JsonElement>(
+            $"/api/v1/search?query={Uri.EscapeDataString($"to:{email}")}");
+        return [.. found.GetProperty("messages").EnumerateArray()
+            .Where(message => subject is null || message.GetProperty("Subject").GetString() == subject)];
+    }
+
+    protected async Task<Uri> EmailedLinkAsync(string email, string path, string? subject = null)
+    {
+        foreach (var message in await MailToAsync(email, subject))
+        {
+            var html = (await Api.Mail.GetFromJsonAsync<JsonElement>($"/api/v1/message/{message.GetProperty("ID").GetString()}"))
+                .GetProperty("HTML").GetString()!;
+            var match = Regex.Match(html, $"""href="({ApiFactory.Origin}{path}/[^"]+)""");
+            if (match.Success)
+                return new Uri(System.Net.WebUtility.HtmlDecode(match.Groups[1].Value));
+        }
+
+        throw new Xunit.Sdk.XunitException($"No email to {email} links to {path}.");
     }
 
     protected static string?[] Strings(JsonElement array, string property) =>

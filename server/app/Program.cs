@@ -58,7 +58,10 @@ var emailOptions = new EmailOptions
     Password = configuration["SMTP_PASSWORD"],
 
     PasswordResetUrl =
-        $"{configuration["ORIGIN_WEBSITE"]}/reset-password"
+        $"{configuration["ORIGIN_WEBSITE"]}/reset-password",
+
+    ConfirmEmailUrl =
+        $"{configuration["ORIGIN_WEBSITE"]}/confirm-email"
 };
 
 var s3Options = new S3Options
@@ -104,6 +107,9 @@ builder.Services
 
         options.User.RequireUniqueEmail = true;
 
+        options.Tokens.EmailConfirmationTokenProvider = ConfirmationTokenProviderOptions.ProviderName;
+        options.Tokens.ChangeEmailTokenProvider = ConfirmationTokenProviderOptions.ProviderName;
+
         options.Lockout.MaxFailedAccessAttempts = 5;
         options.Lockout.DefaultLockoutTimeSpan =
             TimeSpan.FromMinutes(15);
@@ -111,7 +117,8 @@ builder.Services
     .AddRoles<IdentityRole<Guid>>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddSignInManager()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddTokenProvider<ConfirmationTokenProvider>(ConfirmationTokenProviderOptions.ProviderName);
 
 builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
 {
@@ -235,6 +242,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 
 builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
+builder.Services.AddScoped<EmailConfirmationMailer>();
 
 builder.Services.AddScoped<IFileStorage, S3FileStorage>();
 builder.Services.AddScoped<IMediaUrlService, MediaUrlService>();

@@ -130,4 +130,20 @@ public class ValidatorTests
 
         Assert.Equal(valid, new ForgotPasswordRequestValidator().Validate(request).IsValid);
     }
+
+    [Theory]
+    [InlineData("fr", true)]
+    [InlineData("de", false)]
+    public void Confirmation_email_language_must_have_a_template(string locale, bool valid)
+    {
+        var register = new RegisterRequest
+        {
+            Username = "alice", Email = "a@example.com", Password = "Passw0rd!", Locale = locale
+        };
+        var resend = new ResendConfirmationRequest { Email = "a@example.com", Locale = locale };
+
+        Assert.Equal(valid, new RegisterRequestValidator().Validate(register).IsValid);
+        Assert.Equal(valid, new ResendConfirmationRequestValidator().Validate(resend).IsValid);
+        Assert.Equal(valid, IsValid(new() { Locale = locale }));
+    }
 }

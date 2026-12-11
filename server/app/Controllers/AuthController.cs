@@ -13,18 +13,43 @@ public class AuthController(
 {
     [HttpPost("register")]
     [EnableRateLimiting("sensitive")]
-    public async Task<ActionResult<AuthResponse>> Register(
+    public async Task<IActionResult> Register(
         RegisterRequest request)
     {
-        var result = await authService.RegisterAsync(
+        await authService.RegisterAsync(request);
+
+        return Accepted();
+    }
+
+    [HttpPost("email/confirm/{confirmToken}")]
+    [EnableRateLimiting("sensitive")]
+    public async Task<IActionResult> ConfirmEmail(
+        string confirmToken,
+        ConfirmEmailRequest request)
+    {
+        var result = await authService.ConfirmEmailAsync(
+            confirmToken,
             request,
             GetIpAddress());
+
+        if (result is null)
+            return Ok();
 
         SetRefreshTokenCookie(
             result.RefreshToken,
             result.RefreshTokenExpiresAt);
 
-        return CreatedAtAction(nameof(Register), result);
+        return Ok(result);
+    }
+
+    [HttpPost("email/resend")]
+    [EnableRateLimiting("sensitive")]
+    public async Task<IActionResult> ResendConfirmation(
+        ResendConfirmationRequest request)
+    {
+        await authService.ResendConfirmationAsync(request);
+
+        return Ok();
     }
 
     [HttpPost("login")]

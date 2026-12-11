@@ -1,5 +1,6 @@
 using FluentValidation;
 using LinkCard.DTOs.Users.Requests;
+using LinkCard.Services;
 using LinkCard.Validation.Common;
 
 namespace LinkCard.Validation.Users;
@@ -12,6 +13,7 @@ public class UpdateUserRequestValidator : AbstractValidator<UpdateUserRequest>
     {
         When(x => x.Username is not null, () => RuleFor(x => x.Username!).IsUsername());
         When(x => x.Email is not null, () => RuleFor(x => x.Email!).EmailAddress());
+        RuleFor(x => x.Locale).Must(EmailTemplateRenderer.ConfirmEmailSubjects.ContainsKey);
         When(x => x.Bio is not null, () => RuleFor(x => x.Bio!).MaximumLength(280));
         When(x => x.DisplayName is not null, () => RuleFor(x => x.DisplayName!).MaximumLength(64));
 

@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace LinkCard.IntegrationTests;
 
@@ -99,17 +98,12 @@ public class AuthTests(ApiFactory api) : IntegrationTest(api)
     [Fact]
     public async Task Emailed_link_sets_a_new_password_and_ends_old_sessions()
     {
-        var account = await RegisterAsync($"reset{Guid.NewGuid():N}"[..20]);
+        var account = await RegisterAsync(UniqueName());
 
         var forgot = await Client.PostAsJsonAsync("/auth/password/forgot", new { email = account.Email, locale = "uk" });
         Assert.Equal(HttpStatusCode.OK, forgot.StatusCode);
 
-        var message = Assert.Single(await MailToAsync(account.Email));
-        Assert.Equal("Скидання пароля LinkCard", message.GetProperty("Subject").GetString());
-
-        var id = message.GetProperty("ID").GetString();
-        var html = (await Api.Mail.GetFromJsonAsync<JsonElement>($"/api/v1/message/{id}")).GetProperty("HTML").GetString()!;
-        var link = new Uri(Regex.Match(html, $"""href="({ApiFactory.Origin}/reset-password/[^"]+)""").Groups[1].Value);
+        var link = await EmailedLinkAsync(account.Email, "/reset-password", "Скидання пароля LinkCard");
         var token = link.Segments[^1];
         Assert.Equal($"?email={Uri.EscapeDataString(account.Email)}", link.Query);
 
@@ -142,13 +136,103 @@ public class AuthTests(ApiFactory api) : IntegrationTest(api)
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    [Fact]
+    public async Task Registration_emails_a_confirmation_link_and_signs_nobody_in()
+    {
+        var email = await RegisterUnconfirmedAsync(UniqueName());
+
+        var link = await EmailedLinkAsync(email, "/confirm-email", "Confirm your LinkCard email");
+
+        Assert.Equal(Uri.EscapeDataString(email), Query(link, "email"));
+        Assert.True(Guid.TryParse(Query(link, "id"), out _));
+    }
+
+    [Fact]
+    public async Task Unconfirmed_account_cannot_sign_in_and_stays_hidden()
+    {
+        var name = UniqueName();
+        var email = await RegisterUnconfirmedAsync(name);
+
+        var withPassword = await LoginAsync(email);
+        var withWrongPassword = await LoginAsync(email, "Wrong-passw0rd");
+
+        Assert.Equal("EmailNotConfirmed",
+            (await ReadAsync(withPassword, HttpStatusCode.Unauthorized)).GetProperty("message").GetString());
+        Assert.Equal("InvalidCredentials",
+            (await ReadAsync(withWrongPassword, HttpStatusCode.Unauthorized)).GetProperty("message").GetString());
+        Assert.Equal(HttpStatusCode.NotFound, (await Client.GetAsync($"/users/{name}")).StatusCode);
+        Assert.Empty((await ReadAsync(await Client.GetAsync($"/users/search?username={name}"))).EnumerateArray());
+    }
+
+    [Fact]
+    public async Task Emailed_link_confirms_the_address_and_signs_in_once()
+    {
+        var name = UniqueName();
+        var email = await RegisterUnconfirmedAsync(name);
+        var link = await EmailedLinkAsync(email, "/confirm-email");
+
+        var first = await ConfirmAsync(link);
+        var again = await ConfirmAsync(link);
+
+        Assert.NotEmpty((await ReadAsync(first)).GetProperty("accessToken").GetString()!);
+        Assert.Equal(HttpStatusCode.OK, again.StatusCode);
+        Assert.Empty(await again.Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.OK, (await LoginAsync(email)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await Client.GetAsync($"/users/{name}")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Confirmation_with_a_forged_token_is_rejected()
+    {
+        var email = await RegisterUnconfirmedAsync(UniqueName());
+        var link = await EmailedLinkAsync(email, "/confirm-email");
+
+        var response = await Client.PostAsJsonAsync("/auth/email/confirm/bm90LWEtdG9rZW4",
+            new { id = Query(link, "id"), email });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await LoginAsync(email)).StatusCode);
+    }
+
+    [Fact]
+    public async Task Confirmation_can_be_requested_again_only_while_it_is_pending()
+    {
+        var pending = await RegisterUnconfirmedAsync(UniqueName());
+        var confirmed = (await RegisterAsync(UniqueName())).Email;
+
+        foreach (var email in new[] { pending, confirmed, "nobody@example.com" })
+        {
+            var response = await Client.PostAsJsonAsync("/auth/email/resend", new { email, locale = "uk" });
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        // Registration already sent one in English; only the pending account gets the second one.
+        Assert.Equal(2, (await MailToAsync(pending)).Length);
+        Assert.Single(await MailToAsync(pending, "Підтвердіть пошту LinkCard"));
+        Assert.Single(await MailToAsync(confirmed));
+        Assert.Empty(await MailToAsync("nobody@example.com"));
+    }
+
+    [Fact]
+    public async Task Password_reset_proves_the_inbox_and_confirms_the_address()
+    {
+        var email = await RegisterUnconfirmedAsync(UniqueName());
+        await Client.PostAsJsonAsync("/auth/password/forgot", new { email, locale = "en" });
+        var token = (await EmailedLinkAsync(email, "/reset-password")).Segments[^1];
+
+        await Client.PostAsJsonAsync($"/auth/password/reset/{token}", new { email, newPassword = "N3w-password!" });
+
+        Assert.Equal(HttpStatusCode.OK, (await LoginAsync(email, "N3w-password!")).StatusCode);
+    }
+
     private Task<HttpResponseMessage> RefreshAsync(string refreshToken) =>
         Client.PostAsJsonAsync("/auth/refresh", new { refreshToken });
 
-    private async Task<JsonElement[]> MailToAsync(string email)
-    {
-        var found = await Api.Mail.GetFromJsonAsync<JsonElement>(
-            $"/api/v1/search?query={Uri.EscapeDataString($"to:{email}")}");
-        return [.. found.GetProperty("messages").EnumerateArray()];
-    }
+    private Task<HttpResponseMessage> ConfirmAsync(Uri link) =>
+        Client.PostAsJsonAsync($"/auth/email/confirm/{link.Segments[^1]}",
+            new { id = Query(link, "id"), email = Uri.UnescapeDataString(Query(link, "email")) });
+
+    private static string Query(Uri link, string key) =>
+        link.Query.TrimStart('?').Split('&').Select(pair => pair.Split('='))
+            .First(pair => pair[0] == key)[1];
 }

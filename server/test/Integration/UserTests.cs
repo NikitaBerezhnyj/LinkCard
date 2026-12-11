@@ -22,13 +22,34 @@ public class UserTests(ApiFactory api) : IntegrationTest(api)
     {
         var account = await RegisterAsync();
 
-        await UpdateAsync(account, new { username = "alice2", email = "new@example.com", bio = "Hello", displayName = "Alice Liddell" });
+        await UpdateAsync(account, new { username = "alice2", bio = "Hello", displayName = "Alice Liddell" });
 
         var card = await ReadAsync(await Client.GetAsync("/users/alice2"));
         Assert.Equal("Hello", card.GetProperty("bio").GetString());
         Assert.Equal("Alice Liddell", card.GetProperty("displayName").GetString());
         Assert.Equal(HttpStatusCode.NotFound, (await Client.GetAsync("/users/alice")).StatusCode);
-        Assert.Equal(HttpStatusCode.OK, (await LoginAsync("new@example.com")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Changed_email_replaces_the_old_one_only_after_the_new_one_is_confirmed()
+    {
+        var account = await RegisterAsync(UniqueName());
+        var newEmail = $"{UniqueName()}@example.com";
+
+        var user = await UpdateAsync(account, new { email = newEmail, locale = "es" });
+
+        Assert.Equal(account.Email, user.GetProperty("email").GetString());
+        Assert.Equal(HttpStatusCode.OK, (await LoginAsync(account.Email)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await LoginAsync(newEmail)).StatusCode);
+
+        var link = await EmailedLinkAsync(newEmail, "/confirm-email", "Confirme su correo de LinkCard");
+        var confirmed = await Client.PostAsJsonAsync($"/auth/email/confirm/{link.Segments[^1]}",
+            new { id = account.User.GetProperty("id").GetString(), email = newEmail });
+
+        Assert.Equal(HttpStatusCode.OK, confirmed.StatusCode);
+        Assert.Empty(await confirmed.Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.OK, (await LoginAsync(newEmail)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await LoginAsync(account.Email)).StatusCode);
     }
 
     [Fact]

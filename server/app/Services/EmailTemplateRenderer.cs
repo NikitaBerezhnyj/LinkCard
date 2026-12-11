@@ -10,9 +10,17 @@ public static class EmailTemplateRenderer
         ["fr"] = "Réinitialisez votre mot de passe LinkCard"
     };
 
-    public static string RenderPasswordReset(string locale, string resetLink)
+    public static readonly IReadOnlyDictionary<string, string> ConfirmEmailSubjects = new Dictionary<string, string>
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "EmailTemplates", $"PasswordReset.{locale}.html");
-        return File.ReadAllText(path).Replace("{{ResetUrl}}", resetLink);
+        ["en"] = "Confirm your LinkCard email",
+        ["uk"] = "Підтвердіть пошту LinkCard",
+        ["es"] = "Confirme su correo de LinkCard",
+        ["fr"] = "Confirmez votre e-mail LinkCard"
+    };
+
+    public static string Render(string template, string locale, string link)
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "EmailTemplates", $"{template}.{locale}.html");
+        return File.ReadAllText(path).Replace("{{Url}}", System.Net.WebUtility.HtmlEncode(link));
     }
 }
