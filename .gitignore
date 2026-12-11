@@ -40,8 +40,6 @@ coverage/
 *.sublime-project
 *.sublime-workspace
 
-.devnotes/
-
 # OS
 .DS_Store
 Thumbs.db

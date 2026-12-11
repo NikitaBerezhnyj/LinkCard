@@ -62,4 +62,3 @@ LinkCard is a link-in-bio service: users register, build a public card with link
 ## More context
 
 - Stack guides for agents are in `.claude/skills/*/SKILL.md` (React and Next.js performance, modern web, ASP.NET Core Web API, EF Core queries). Read the one that matches the task.
-- If `.devnotes/TODO.md` exists (local, not in git), it holds the current roadmap. Tick items there as you finish them.
