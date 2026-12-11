@@ -1,13 +1,10 @@
-import { AuthCta } from "@/components/landing/AuthCta/AuthCta";
-import { AppHeader } from "@/components/ui/AppHeader/AppHeader";
+import { SiteHeader } from "@/components/ui/AppHeader/SiteHeader";
 import styles from "./auth-layout.module.scss";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.page}>
-      <AppHeader>
-        <AuthCta variant="header" />
-      </AppHeader>
+      <SiteHeader />
       <main className={styles.main}>{children}</main>
     </div>
   );

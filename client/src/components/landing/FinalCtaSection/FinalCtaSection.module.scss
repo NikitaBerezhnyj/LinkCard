@@ -4,6 +4,7 @@
 .section {
   @include full-screen-section;
   background: $color-ink;
+  --focus-color: #{$color-sheet};
 }
 
 .inner {

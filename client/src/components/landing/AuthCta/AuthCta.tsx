@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import styles from "./AuthCta.module.scss";
 
 interface AuthCtaProps {
-  variant?: "header" | "hero" | "final";
+  variant?: "hero" | "final";
 }
 
 const BUTTON_VARIANTS = {
@@ -19,15 +19,7 @@ export function AuthCta({ variant = "hero" }: AuthCtaProps) {
   const { data: user, isLoading } = useCurrentUser();
   const isAuthenticated = !isLoading && !!user;
 
-  if (isAuthenticated && variant === "header") {
-    return (
-      <ButtonLink href="/dashboard" size="sm">
-        {t("goToDashboard")}
-      </ButtonLink>
-    );
-  }
-
-  const buttons = BUTTON_VARIANTS[variant === "final" ? "final" : "hero"];
+  const buttons = BUTTON_VARIANTS[variant];
 
   if (isAuthenticated) {
     return (
@@ -39,14 +31,6 @@ export function AuthCta({ variant = "hero" }: AuthCtaProps) {
           {t("myCard")}
         </ButtonLink>
       </div>
-    );
-  }
-
-  if (variant === "header") {
-    return (
-      <ButtonLink href="/login" variant="ghost" size="sm">
-        {t("login")}
-      </ButtonLink>
     );
   }
 

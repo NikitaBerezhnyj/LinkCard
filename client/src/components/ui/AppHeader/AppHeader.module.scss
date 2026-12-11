@@ -28,13 +28,3 @@
   gap: 8px;
   margin-left: auto;
 }
-
-@media (max-width: 420px) {
-  .inner > a span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}

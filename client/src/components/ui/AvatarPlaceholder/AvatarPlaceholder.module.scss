@@ -4,11 +4,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  border: 1px solid var(--card-accent-color, #{$color-ink});
-  background: color-mix(in srgb, var(--card-accent-color, #{$color-ink}) 15%, white);
-  color: var(--card-accent-color, #{$color-ink});
-  font-family: var(--card-font-family, var(--font-piazzolla));
+  border-radius: var(--avatar-radius, 0);
+  border: 2px solid var(--avatar-color, #{$color-ink});
+  background: color-mix(in srgb, var(--avatar-color, #{$color-ink}) 15%, white);
+  color: var(--avatar-color, #{$color-ink});
+  font-family: var(--avatar-font, var(--font-fira));
   font-weight: 700;
   flex-shrink: 0;
 }

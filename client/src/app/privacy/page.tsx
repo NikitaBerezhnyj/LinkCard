@@ -1,5 +1,4 @@
-import { AuthCta } from "@/components/landing/AuthCta/AuthCta";
-import { AppHeader } from "@/components/ui/AppHeader/AppHeader";
+import { SiteHeader } from "@/components/ui/AppHeader/SiteHeader";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import styles from "./PrivacyPage.module.scss";
@@ -22,9 +21,7 @@ export default async function PrivacyPage() {
 
   return (
     <>
-      <AppHeader>
-        <AuthCta variant="header" />
-      </AppHeader>
+      <SiteHeader />
       <main className={styles.page}>
         <article className={styles.container}>
           <header className={styles.header}>

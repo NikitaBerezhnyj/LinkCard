@@ -23,7 +23,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $color-ink;
+    outline: 2px solid var(--focus-color, #{$color-ink});
     outline-offset: 2px;
   }
 }
@@ -55,7 +55,7 @@
 }
 
 .invertedPrimary {
-  background: $color-ink;
+  background: $color-sheet;
   color: $color-ink;
 
   &:hover:not(:disabled) {

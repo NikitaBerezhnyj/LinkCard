@@ -172,6 +172,9 @@
 }
 
 .avatar {
+  --avatar-color: var(--card-accent-color);
+  --avatar-font: var(--card-font-family, var(--font-piazzolla));
+  --avatar-radius: 50%;
   width: 84px;
   height: 84px;
 
