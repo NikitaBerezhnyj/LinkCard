@@ -34,3 +34,45 @@
     cursor: default;
   }
 }
+
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select::picker-icon {
+    display: none;
+  }
+
+  .select::picker(select) {
+    min-width: anchor-size(width);
+    margin-block: 4px;
+    padding: 4px;
+    border: 1px solid $color-ink;
+    background: $color-sheet;
+  }
+
+  .select option {
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 12px;
+    color: $color-ink-soft;
+    cursor: pointer;
+
+    &::checkmark {
+      display: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: $color-tint;
+      color: $color-ink;
+    }
+
+    &:checked {
+      background: $color-ink;
+      color: $color-sheet;
+    }
+  }
+}

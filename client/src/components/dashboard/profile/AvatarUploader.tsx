@@ -82,7 +82,7 @@ export function AvatarUploader({ avatarUrl, username }: { avatarUrl?: string; us
         <CropModal
           imageSrc={pendingImageSrc}
           aspect={1}
-          cropShape="round"
+          cropShape="rect"
           onConfirm={handleCropConfirm}
           onCancel={handleCropCancel}
         />

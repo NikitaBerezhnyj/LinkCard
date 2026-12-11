@@ -9,6 +9,7 @@ import { useValidationError } from "@/hooks/useValidationError";
 import { profileSchema } from "@/schemas/profileSchema";
 import { IProfileDraft, keepIfChanged, useDraftStore } from "@/stores/draftStore";
 import { IUser } from "@/types/user";
+import { getCardName } from "@/utils/cardName";
 import { useTranslations } from "next-intl";
 import { ChangeEvent, FormEvent, useState } from "react";
 import { AvatarUploader } from "./AvatarUploader";
@@ -20,7 +21,12 @@ export function ProfileSection({ user }: { user: IUser }) {
   const errText = useValidationError();
 
   const draft = useDraftStore(state => state.profile);
-  const saved = { username: user.username, email: user.email, bio: user.bio ?? "" };
+  const saved = {
+    displayName: user.displayName ?? "",
+    username: user.username,
+    email: user.email,
+    bio: user.bio ?? ""
+  };
   const values = draft ?? saved;
   const [showErrors, setShowErrors] = useState(false);
   const updateProfile = useUpdateProfile();
@@ -44,7 +50,11 @@ export function ProfileSection({ user }: { user: IUser }) {
       return;
     }
     setShowErrors(false);
-    updateProfile.mutate({ ...result.data, bio: values.bio.trim() });
+    updateProfile.mutate({
+      ...result.data,
+      displayName: values.displayName.trim(),
+      bio: values.bio.trim()
+    });
   }
 
   return (
@@ -59,9 +69,11 @@ export function ProfileSection({ user }: { user: IUser }) {
         </Button>
       }
     >
-      <AvatarUploader avatarUrl={user.avatar} username={user.username} />
+      <AvatarUploader avatarUrl={user.avatar} username={getCardName(user)} />
 
       <form id="profile-form" className={styles.form} onSubmit={handleSubmit} noValidate>
+        <TextField label={t("displayName")} autoComplete="name" {...field("displayName")} />
+
         <div className={styles.row}>
           <TextField label={t("username")} {...field("username")} />
           <TextField type="email" label={t("email")} {...field("email")} />

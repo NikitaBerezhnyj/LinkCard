@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useApiError } from "@/hooks/useApiError";
 import { useDraftStore } from "@/stores/draftStore";
 
-type UpdateProfilePayload = Pick<IUpdateUserPayload, "username" | "email" | "bio">;
+type UpdateProfilePayload = Pick<IUpdateUserPayload, "username" | "email" | "bio" | "displayName">;
 
 export function useUpdateProfile() {
   const apiError = useApiError();

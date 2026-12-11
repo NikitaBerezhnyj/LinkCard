@@ -35,6 +35,7 @@ export interface IUpdateUserPayload {
   username?: string;
   email?: string;
   bio?: string;
+  displayName?: string;
   links?: IUpdateLinkPayload[];
   styles?: IDeepPartial<IUserStyles>;
 }

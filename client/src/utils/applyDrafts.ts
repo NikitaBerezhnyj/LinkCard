@@ -7,7 +7,11 @@ export function applyDrafts(user: IUser, { profile, links, styles, image }: IDra
 
   return {
     ...user,
-    ...(profile && { bio: profile.bio, username: profile.username || user.username }),
+    ...(profile && {
+      displayName: profile.displayName,
+      bio: profile.bio,
+      username: profile.username || user.username
+    }),
     links: links
       ? links
           .filter(link => link.title.trim())

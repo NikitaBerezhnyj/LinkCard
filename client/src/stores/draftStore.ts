@@ -3,6 +3,7 @@ import { IUserStyles } from "@/types/styles";
 import { create } from "zustand";
 
 export interface IProfileDraft {
+  displayName: string;
   username: string;
   email: string;
   bio: string;

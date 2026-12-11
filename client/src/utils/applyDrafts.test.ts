@@ -19,7 +19,7 @@ it("shows the saved card without drafts", () => {
 it("shows unsaved profile, links and background image", () => {
   const card = applyDrafts(user, {
     ...none,
-    profile: { username: "", email: "a@b.co", bio: "" },
+    profile: { displayName: "Olena K", username: "", email: "a@b.co", bio: "" },
     links: [
       { key: "a", title: " ", url: "" },
       { key: "b", title: "Site", url: "example.com" }
@@ -27,7 +27,7 @@ it("shows unsaved profile, links and background image", () => {
     image: { file: new File([], "a.png"), url: "blob:a" }
   });
 
-  expect(card).toMatchObject({ username: "olena", bio: "" });
+  expect(card).toMatchObject({ username: "olena", displayName: "Olena K", bio: "" });
   expect(card.links).toEqual([{ id: "b", title: "Site", url: "https://example.com", order: 0 }]);
   expect(card.styles.background.image).toBe("blob:a");
 });
