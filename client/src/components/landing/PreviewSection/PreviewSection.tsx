@@ -42,11 +42,7 @@ export async function PreviewSection() {
           <p className={styles.subtitle}>{t("subtitle")}</p>
         </div>
         <div className={styles.cardWrapper}>
-          <PublicCard
-            user={demoUser}
-            cardUrl="https://linkcard.app/users/TestUser123"
-            className={styles.previewCard}
-          />
+          <PublicCard user={demoUser} cardUrl="https://linkcard.app/users/TestUser123" />
         </div>
       </div>
     </section>

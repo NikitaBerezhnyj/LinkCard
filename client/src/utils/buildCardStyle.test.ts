@@ -19,6 +19,13 @@ describe("buildCardStyle", () => {
     });
   });
 
+  it("writes light text on a dark card", () => {
+    expect(buildCardStyle({ ...base, cardColor: "#17141f" })).toMatchObject({
+      "--card-surface": "#17141f",
+      "--card-ink": "#ffffff"
+    });
+  });
+
   it("builds a gradient around its color", () => {
     const style = buildCardStyle({
       ...base,

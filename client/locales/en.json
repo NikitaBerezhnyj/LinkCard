@@ -138,6 +138,7 @@
     }
   },
   "Card": {
+    "bioLabel": "About",
     "createOwn": "Create your own card",
     "showQrAria": "Show QR code",
     "backAria": "Back to card",

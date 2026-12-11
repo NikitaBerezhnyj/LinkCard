@@ -1,5 +1,6 @@
 "use client";
 
+import { PublicCard } from "@/components/card/PublicCard/PublicCard";
 import { Button } from "@/components/ui/Button/Button";
 import { ColorField } from "@/components/ui/ColorField/ColorField";
 import { Panel } from "@/components/ui/Panel/Panel";
@@ -13,7 +14,6 @@ import { getObjectDiff } from "@/utils/diff";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { BackgroundControls } from "./controls/BackgroundControls";
-import { StylePreview } from "./StylePreview";
 import styles from "./StylesSection.module.scss";
 
 interface PendingBackgroundImage {
@@ -144,11 +144,20 @@ export function StylesSection({ user }: { user: IUser }) {
 
         <div className={styles.previewSlot}>
           <span className={styles.label}>{t("preview")}</span>
-          <StylePreview
-            user={user}
-            draftStyles={draft}
-            previewImageOverride={pendingImage?.previewUrl}
-          />
+          <div className={styles.preview}>
+            <PublicCard
+              user={{
+                ...user,
+                styles: pendingImage
+                  ? {
+                      ...draft,
+                      background: { ...draft.background, image: pendingImage.previewUrl }
+                    }
+                  : draft
+              }}
+              cardUrl={`${window.location.origin}/users/${user.username}`}
+            />
+          </div>
         </div>
       </div>
     </Panel>

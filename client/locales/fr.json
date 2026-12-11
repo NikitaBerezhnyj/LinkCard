@@ -138,6 +138,7 @@
     }
   },
   "Card": {
+    "bioLabel": "À propos",
     "createOwn": "Créez votre carte",
     "showQrAria": "Afficher le QR code",
     "backAria": "Retour à la carte",

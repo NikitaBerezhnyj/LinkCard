@@ -19,26 +19,26 @@ The owner can make a card look like their own. Text stays readable whatever they
 
 ## Data
 
-| Field                   | Change                                                                                                       |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Field                   | Change                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
 | `font`                  | stores an id such as `fira` instead of a CSS value; the server accepts only the four ids |
-| `accentColor`           | unchanged, used as the color of the name cell and the buttons                                                                          |
-| `background.*`          | unchanged                                                                                                    |
-| `cardColor`             | new: the color of the card surface; without it a dark card is impossible                                     |
-| `displayName` (on user) | new, optional, up to 64 characters                                                                           |
+| `accentColor`           | unchanged, used as the color of the name cell and the buttons                            |
+| `background.*`          | unchanged                                                                                |
+| `cardColor`             | new: the color of the card surface; without it a dark card is impossible                 |
+| `displayName` (on user) | new, optional, up to 64 characters                                                       |
 
 One migration. There are no real users, so old values are replaced with the defaults.
 
 ## Themes and fonts
 
-| Theme id   | Background          | Card color | Accent    | Font        |
-| ---------- | ------------------- | ---------- | --------- | ----------- |
-| `draft`    | color `#BFD8CC`     | `#FFFFFF`  | `#12211C` | `fira`      |
-| `office`   | color `#1E2A3A`     | `#FFFFFF`  | `#1E3A5F` | `piazzolla` |
-| `comic`    | color `#FFD23F`     | `#FFFFFF`  | `#2456E6` | `shantell`  |
-| `party`    | gradient `#E8336D`  | `#FFF4E0`  | `#7A1FA2` | `unbounded` |
-| `midnight` | color `#0B0A0F`     | `#17141F`  | `#8E1B2E` | `piazzolla` |
-| `neon`     | color `#24055E`     | `#101014`  | `#C6FF3D` | `unbounded` |
+| Theme id   | Background         | Card color | Accent    | Font        |
+| ---------- | ------------------ | ---------- | --------- | ----------- |
+| `draft`    | color `#BFD8CC`    | `#FFFFFF`  | `#12211C` | `fira`      |
+| `office`   | color `#1E2A3A`    | `#FFFFFF`  | `#1E3A5F` | `piazzolla` |
+| `comic`    | color `#FFD23F`    | `#FFFFFF`  | `#2456E6` | `shantell`  |
+| `party`    | gradient `#E8336D` | `#FFF4E0`  | `#7A1FA2` | `unbounded` |
+| `midnight` | color `#0B0A0F`    | `#17141F`  | `#8E1B2E` | `piazzolla` |
+| `neon`     | color `#24055E`    | `#101014`  | `#C6FF3D` | `unbounded` |
 
 `draft` is the default. The four fonts are Fira Sans Condensed, Piazzolla, Shantell Sans and Unbounded; they replace the six in `constants/cardFonts.ts`.
 
@@ -46,7 +46,7 @@ Each font brings its own card treatment, so cards differ in character without an
 
 | Font        | Treatment                                                              |
 | ----------- | ---------------------------------------------------------------------- |
-| `fira`      | ruled title block, square, small labels over name and bio              |
+| `fira`      | ruled title block, square, a small label over the bio                  |
 | `piazzolla` | double frame, centred head and links, round photo                      |
 | `shantell`  | thick lines, round corners, link rows as separate blocks, hard shadows |
 | `unbounded` | no outer frame, large name under the photo, heavy rules between links  |
