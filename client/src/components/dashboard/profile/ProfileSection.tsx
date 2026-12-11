@@ -52,7 +52,7 @@ export function ProfileSection({ user }: { user: IUser }) {
         onSubmit={handleSubmit(values => {
           const payload = {
             ...values,
-            bio: values.bio?.trim() || undefined
+            bio: values.bio?.trim()
           };
 
           updateProfile.mutate(payload);
