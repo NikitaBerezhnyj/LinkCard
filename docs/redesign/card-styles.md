@@ -21,7 +21,7 @@ The owner can make a card look like their own. Text stays readable whatever they
 
 | Field                   | Change                                                                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `font`                  | stores an id such as `fira` instead of a CSS value; the server validates it (today it accepts any string) |
+| `font`                  | stores an id such as `fira` instead of a CSS value; the server accepts only the four ids |
 | `accentColor`           | unchanged, used as the color of the name cell and the buttons                                                                          |
 | `background.*`          | unchanged                                                                                                    |
 | `cardColor`             | new: the color of the card surface; without it a dark card is impossible                                     |

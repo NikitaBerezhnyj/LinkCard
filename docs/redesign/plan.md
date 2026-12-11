@@ -79,7 +79,7 @@ Each phase ends with lint, tests and build passing, and its commits on `dev`.
 - [x] 0. Screenshots of every screen, desktop and phone, as "before" (local, not in git).
 - [x] 1. Visual direction with `/impeccable`: several directions to choose from, then one confirmed. Covers app colors, type, wordmark and icon. Direction chosen: [brief](../../.impeccable/surfaces/client-src-app-page-tsx.md).
 - [x] 2. Foundation: tokens, shared components, `AppHeader`. The shared `PublicCard` and the `--card-*` variables come with phase 4.
-- [ ] 3. Server: display name and card style changes, with a migration and tests.
+- [x] 3. Server: display name and card style changes, with a migration and tests. The client already uses the four font ids; `cardColor` is not drawn until phase 4.
 - [ ] 4. Public card.
 - [ ] 5. Dashboard and card editor. The crop dialog still masks photos round; match it to the card.
 - [ ] 6. Landing.
