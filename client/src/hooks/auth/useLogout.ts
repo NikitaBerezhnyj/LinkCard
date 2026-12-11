@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { logoutRequest } from "@/services/authServices";
 import { useAuthStore } from "@/stores/authStore";
 import { resetDrafts } from "@/stores/draftStore";
+import { forgetOfflineCard } from "@/utils/offlineCard";
 
 export function useLogout() {
   const router = useRouter();
@@ -13,6 +14,7 @@ export function useLogout() {
     mutationFn: logoutRequest,
     onSuccess: () => {
       resetDrafts();
+      forgetOfflineCard();
       clearAuth();
       queryClient.removeQueries({ queryKey: ["currentUser"] });
       router.push("/login");

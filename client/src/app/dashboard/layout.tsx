@@ -13,13 +13,15 @@ import { useLogout } from "@/hooks/auth/useLogout";
 import { useCurrentUser } from "@/hooks/dashboard/useCurrentUser";
 import { useAuthStore } from "@/stores/authStore";
 import { claimDrafts, resetDrafts } from "@/stores/draftStore";
-import { useTranslations } from "next-intl";
+import { keepOfflineCard } from "@/utils/offlineCard";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FaArrowRightFromBracket } from "react-icons/fa6";
 import styles from "./dashboard-layout.module.scss";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const locale = useLocale();
   const t = useTranslations("Common");
   const tNav = useTranslations("Dashboard.nav");
   const logout = useLogout();
@@ -32,6 +34,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   useEffect(() => {
     if (user) claimDrafts(user.id);
   }, [user]);
+
+  useEffect(() => {
+    if (user) keepOfflineCard(user.username);
+  }, [user, locale]);
 
   useEffect(() => {
     if (isError) {
