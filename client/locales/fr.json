@@ -41,7 +41,8 @@
     "FileTooLarge": "Le fichier dépasse 10 Mo",
     "InvalidData": "Vérifiez les données saisies",
     "TooManyRequests": "Trop de tentatives. Réessayez dans une minute",
-    "Unknown": "Une erreur s'est produite. Réessayez"
+    "Unknown": "Une erreur s'est produite. Réessayez",
+    "EmailNotConfirmed": "Confirmez d’abord votre e-mail. Nous vous avons envoyé un lien lors de l’inscription"
   },
   "Landing": {
     "meta": {
@@ -228,7 +229,8 @@
       "profile": "Profil mis à jour",
       "styles": "Style de la carte mis à jour",
       "links": "Liens enregistrés",
-      "avatar": "Photo mise à jour"
+      "avatar": "Photo mise à jour",
+      "emailPending": "Profil mis à jour. Ouvrez le lien envoyé à {email} pour confirmer la nouvelle adresse"
     },
     "account": {
       "title": "Supprimer le compte",
@@ -288,6 +290,23 @@
       "title": "Nouveau mot de passe",
       "subtitle": "Choisissez un nouveau mot de passe pour votre compte.",
       "submit": "Enregistrer le mot de passe"
+    },
+    "verify": {
+      "title": "Consultez votre boîte mail",
+      "text": "Nous avons envoyé un lien de confirmation à {email}. Ouvrez-le pour terminer l’inscription. Le lien est valable 24 heures."
+    },
+    "resend": {
+      "action": "Renvoyer le lien",
+      "pending": "Envoi...",
+      "done": "Envoyé. Vérifiez votre boîte de réception et vos courriers indésirables."
+    },
+    "confirm": {
+      "pendingTitle": "Confirmation de votre e-mail",
+      "doneTitle": "E-mail confirmé",
+      "doneText": "Votre adresse est confirmée. Utilisez-la désormais pour vous connecter.",
+      "failedTitle": "Le lien n’a pas fonctionné",
+      "failedText": "Il a peut-être expiré. Connectez-vous et nous vous en enverrons un nouveau.",
+      "login": "Se connecter"
     }
   },
   "Crop": {

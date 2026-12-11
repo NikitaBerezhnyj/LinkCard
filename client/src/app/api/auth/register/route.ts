@@ -1,21 +1,14 @@
 import { serverApi } from "@/lib/serverApi";
-import { IAuthResponse } from "@/types/auth";
-import { setRefreshCookie } from "@/utils/cookies";
+import { getLocale } from "next-intl/server";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
 
-  const { data, status, ok } = await serverApi.post<IAuthResponse>("/auth/register", body);
-
-  if (!ok) {
-    return NextResponse.json(data, { status });
-  }
-
-  await setRefreshCookie(data.refreshToken);
-
-  return NextResponse.json({
-    accessToken: data.accessToken,
-    user: data.user
+  const { data, status } = await serverApi.post("/auth/register", {
+    ...body,
+    locale: await getLocale()
   });
+
+  return NextResponse.json(data, { status });
 }

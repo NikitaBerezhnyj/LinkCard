@@ -22,13 +22,32 @@ export async function loginRequest(
   return parseJsonOrThrow(res);
 }
 
-export async function registerRequest(
-  payload: RegisterFormValues
-): Promise<{ accessToken: string; user?: IAuthResponse["user"] }> {
+export async function registerRequest(payload: RegisterFormValues) {
   const res = await fetch("/api/auth/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
+  });
+  return parseJsonOrThrow(res);
+}
+
+export async function confirmEmailRequest(
+  token: string,
+  payload: { id: string; email: string }
+): Promise<{ accessToken?: string; user?: IAuthResponse["user"] }> {
+  const res = await fetch(`/api/auth/confirm-email/${token}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return parseJsonOrThrow(res);
+}
+
+export async function resendConfirmationRequest(email: string) {
+  const res = await fetch("/api/auth/resend-confirmation", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email })
   });
   return parseJsonOrThrow(res);
 }

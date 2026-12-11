@@ -41,7 +41,8 @@
     "FileTooLarge": "The file is larger than 10 MB",
     "InvalidData": "Check the data you entered",
     "TooManyRequests": "Too many attempts. Try again in a minute",
-    "Unknown": "Something went wrong. Try again"
+    "Unknown": "Something went wrong. Try again",
+    "EmailNotConfirmed": "Confirm your email first. We sent you a link when you signed up"
   },
   "Landing": {
     "meta": {
@@ -228,7 +229,8 @@
       "profile": "Profile updated",
       "styles": "Card style updated",
       "links": "Links saved",
-      "avatar": "Photo updated"
+      "avatar": "Photo updated",
+      "emailPending": "Profile updated. Follow the link we sent to {email} to confirm the new address"
     },
     "account": {
       "title": "Delete account",
@@ -288,6 +290,23 @@
       "title": "New password",
       "subtitle": "Choose a new password for your account.",
       "submit": "Save new password"
+    },
+    "verify": {
+      "title": "Check your inbox",
+      "text": "We sent a confirmation link to {email}. Follow it to finish signing up. The link is valid for 24 hours."
+    },
+    "resend": {
+      "action": "Send the link again",
+      "pending": "Sending...",
+      "done": "Sent. Check your inbox and the spam folder."
+    },
+    "confirm": {
+      "pendingTitle": "Confirming your email",
+      "doneTitle": "Email confirmed",
+      "doneText": "Your email address is confirmed. Log in with it from now on.",
+      "failedTitle": "The link did not work",
+      "failedText": "It may have expired. Log in and we will send you a new one.",
+      "login": "Log in"
     }
   },
   "Crop": {

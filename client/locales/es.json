@@ -41,7 +41,8 @@
     "FileTooLarge": "El archivo supera los 10 MB",
     "InvalidData": "Revise los datos introducidos",
     "TooManyRequests": "Demasiados intentos. Pruebe de nuevo en un minuto",
-    "Unknown": "Algo salió mal. Inténtelo de nuevo"
+    "Unknown": "Algo salió mal. Inténtelo de nuevo",
+    "EmailNotConfirmed": "Confirme primero su correo. Le enviamos un enlace al registrarse"
   },
   "Landing": {
     "meta": {
@@ -228,7 +229,8 @@
       "profile": "Perfil actualizado",
       "styles": "Estilo de la tarjeta actualizado",
       "links": "Enlaces guardados",
-      "avatar": "Foto actualizada"
+      "avatar": "Foto actualizada",
+      "emailPending": "Perfil actualizado. Abra el enlace que enviamos a {email} para confirmar la nueva dirección"
     },
     "account": {
       "title": "Eliminar la cuenta",
@@ -288,6 +290,23 @@
       "title": "Nueva contraseña",
       "subtitle": "Elija una nueva contraseña para su cuenta.",
       "submit": "Guardar nueva contraseña"
+    },
+    "verify": {
+      "title": "Revise su correo",
+      "text": "Enviamos un enlace de confirmación a {email}. Ábralo para terminar el registro. El enlace es válido durante 24 horas."
+    },
+    "resend": {
+      "action": "Enviar el enlace de nuevo",
+      "pending": "Enviando...",
+      "done": "Enviado. Revise su bandeja de entrada y la carpeta de spam."
+    },
+    "confirm": {
+      "pendingTitle": "Confirmando su correo",
+      "doneTitle": "Correo confirmado",
+      "doneText": "Su dirección está confirmada. Úsela para iniciar sesión a partir de ahora.",
+      "failedTitle": "El enlace no funcionó",
+      "failedText": "Puede que haya caducado. Inicie sesión y le enviaremos uno nuevo.",
+      "login": "Iniciar sesión"
     }
   },
   "Crop": {

@@ -10,6 +10,8 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useLogin } from "../../hooks/auth/useLogin";
 import styles from "./AuthForm.module.scss";
+import { ResendConfirmation } from "./ResendConfirmation";
+import { ApiError } from "@/lib/apiError";
 import { useApiError } from "@/hooks/useApiError";
 import { useValidationError } from "@/hooks/useValidationError";
 
@@ -17,6 +19,7 @@ export function LoginForm() {
   const {
     register,
     handleSubmit,
+    getValues,
     formState: { errors }
   } = useForm<LoginFormValues>({ resolver: zodResolver(loginSchema) });
   const login = useLogin();
@@ -59,6 +62,9 @@ export function LoginForm() {
           {t("forgot")}
         </Link>
         {login.isError && <p className={styles.formError}>{apiError(login.error)}</p>}
+        {login.error instanceof ApiError && login.error.data.message === "EmailNotConfirmed" && (
+          <ResendConfirmation email={getValues("email")} />
+        )}
         <Button type="submit" fullWidth disabled={login.isPending}>
           {login.isPending ? t("pending") : t("submit")}
         </Button>

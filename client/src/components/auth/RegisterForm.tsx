@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useRegister } from "../../hooks/auth/useRegister";
 import styles from "./AuthForm.module.scss";
+import { ResendConfirmation } from "./ResendConfirmation";
 import { useApiError } from "@/hooks/useApiError";
 import { useValidationError } from "@/hooks/useValidationError";
 
@@ -24,6 +25,21 @@ export function RegisterForm() {
   const errText = useValidationError();
   const t = useTranslations("Auth.register");
   const tAuth = useTranslations("Auth");
+
+  if (registerMutation.isSuccess) {
+    return (
+      <Panel
+        level={1}
+        title={tAuth("verify.title")}
+        footer={<Link href="/login">{tAuth("backToLogin")}</Link>}
+      >
+        <p className={styles.success}>
+          {tAuth("verify.text", { email: registerMutation.variables.email })}
+        </p>
+        <ResendConfirmation email={registerMutation.variables.email} />
+      </Panel>
+    );
+  }
 
   return (
     <Panel

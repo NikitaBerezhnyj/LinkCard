@@ -81,6 +81,26 @@ describe("LoginForm", () => {
     expect(await screen.findByText(messages.Errors.InvalidCredentials)).toBeTruthy();
     expect(push).not.toHaveBeenCalled();
   });
+
+  it("offers to send the link again while the email is not confirmed", async () => {
+    server.use(
+      http.post("*/api/auth/login", () =>
+        HttpResponse.json({ message: "EmailNotConfirmed" }, { status: 401 })
+      ),
+      http.post("*/api/auth/resend-confirmation", async ({ request }) => {
+        expect(await request.json()).toEqual({ email: credentials.Email });
+        return HttpResponse.json({});
+      })
+    );
+    const user = show(<LoginForm />);
+
+    await fill(user, credentials);
+    await user.click(button(messages.Auth.login.submit));
+    expect(await screen.findByText(messages.Errors.EmailNotConfirmed)).toBeTruthy();
+    await user.click(button(messages.Auth.resend.action));
+
+    expect(await screen.findByText(messages.Auth.resend.done)).toBeTruthy();
+  });
 });
 
 describe("RegisterForm", () => {
@@ -107,5 +127,17 @@ describe("RegisterForm", () => {
     await user.click(button(messages.Auth.register.submit));
 
     expect(await screen.findByText(messages.Errors.DuplicateUserName)).toBeTruthy();
+  });
+
+  it("asks to check the inbox instead of opening the dashboard", async () => {
+    server.use(http.post("*/api/auth/register", () => HttpResponse.json({}, { status: 202 })));
+    const user = show(<RegisterForm />);
+
+    await fill(user, account);
+    await user.click(button(messages.Auth.register.submit));
+
+    expect(await screen.findByRole("heading", { name: messages.Auth.verify.title })).toBeTruthy();
+    expect(screen.getByText(/alice@example\.com/)).toBeTruthy();
+    expect(push).not.toHaveBeenCalled();
   });
 });
