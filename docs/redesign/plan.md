@@ -9,6 +9,7 @@ Product facts are in [../PRODUCT.md](../PRODUCT.md), the card editor in [card-st
 - Weak on phones. The card has a fixed height of 500px, and the dashboard is one long column of five sections.
 - Generic look: cream background, serif headings and a warm accent.
 - The logo on the public card is dark ink over the user's background and disappears on a dark one.
+- A long username or bio sticks out past the card edges on a phone, and little room is left for links.
 
 ## Goals
 
@@ -75,7 +76,7 @@ Tokens in `styles/` are split in two: app tokens (fixed) and card variables (`--
 
 Each phase ends with lint, tests and build passing, and its commits on `dev`.
 
-- [ ] 0. Screenshots of every screen, desktop and phone, as "before" (local, not in git).
+- [x] 0. Screenshots of every screen, desktop and phone, as "before" (local, not in git).
 - [ ] 1. Visual direction with `/impeccable`: several directions to choose from, then one confirmed. Covers app colors, type, wordmark and icon.
 - [ ] 2. Foundation: tokens, shared components, `AppHeader`.
 - [ ] 3. Server: display name and card style changes, with a migration and tests.
