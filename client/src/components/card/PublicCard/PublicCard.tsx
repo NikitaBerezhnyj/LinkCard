@@ -6,7 +6,8 @@ import { IUser } from "@/types/user";
 import { buildCardStyle } from "@/utils/buildCardStyle";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { FaArrowLeft } from "react-icons/fa6";
 import { IoQrCode } from "react-icons/io5";
 import { CardLinksList } from "../CardLinksList/CardLinksList";
@@ -31,6 +32,13 @@ export function PublicCard({
   const t = useTranslations("Card");
   const [isFlipped, setIsFlipped] = useState(false);
   const pageStyle = buildCardStyle(user.styles);
+  const showQrButton = useRef<HTMLButtonElement>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
+
+  function flip(next: boolean) {
+    flushSync(() => setIsFlipped(next));
+    (next ? backButton : showQrButton).current?.focus();
+  }
 
   return (
     <div className={`${styles.wrapper} ${className ?? ""}`} style={pageStyle}>
@@ -46,11 +54,12 @@ export function PublicCard({
       )}
 
       <div className={`${styles.card} ${isFlipped ? styles.flipped : ""}`}>
-        <div className={styles.front}>
+        <div className={styles.front} inert={isFlipped}>
           <button
             type="button"
             className={styles.flipButton}
-            onClick={() => setIsFlipped(true)}
+            ref={showQrButton}
+            onClick={() => flip(true)}
             aria-label={t("showQrAria")}
           >
             <IoQrCode />
@@ -74,11 +83,12 @@ export function PublicCard({
           </div>
         </div>
 
-        <div className={styles.back}>
+        <div className={styles.back} inert={!isFlipped}>
           <button
             type="button"
             className={styles.flipButton}
-            onClick={() => setIsFlipped(false)}
+            ref={backButton}
+            onClick={() => flip(false)}
             aria-label={t("backAria")}
           >
             <FaArrowLeft />

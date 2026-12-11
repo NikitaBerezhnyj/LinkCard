@@ -83,6 +83,10 @@
     transform: rotateY(180deg);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   @media (max-width: 480px) {
     height: 480px;
   }
