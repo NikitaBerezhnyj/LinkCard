@@ -12,18 +12,18 @@ LinkCard is a link-in-bio service: users register, build a public card with link
 
 ## Commands
 
-| Task            | Command                                        |
-| --------------- | ---------------------------------------------- |
+| Task            | Command                                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------------------- |
 | Run dev         | `docker compose -f docker-compose.dev.yaml up --build` (add `-V` after changing client dependencies) |
-| Run prod        | `docker compose -f docker-compose.prod.yaml --env-file .env.prod up --build` |
-| Build client    | `npm run build` in `client/`                   |
-| Lint client     | `npm run lint` in `client/`                    |
-| Format client   | `npm run format` in `client/`                  |
-| Build server    | `dotnet build` in `server/`                    |
-| Add a migration | `dotnet tool restore` once, then `dotnet ef migrations add <Name> --project app` in `server/` |
-| Test server     | `dotnet test` in `server/` (Docker must be running) |
-| Test client     | `npm test` in `client/`                        |
-| Test end to end | `node e2e/run.mjs` (builds the stand, runs it and removes it) |
+| Run prod        | `docker compose -f docker-compose.prod.yaml --env-file .env.prod up --build`                         |
+| Build client    | `npm run build` in `client/`                                                                         |
+| Lint client     | `npm run lint` in `client/`                                                                          |
+| Format client   | `npm run format` in `client/`                                                                        |
+| Build server    | `dotnet build` in `server/`                                                                          |
+| Add a migration | `dotnet tool restore` once, then `dotnet ef migrations add <Name> --project app` in `server/`        |
+| Test server     | `dotnet test` in `server/` (Docker must be running)                                                  |
+| Test client     | `npm test` in `client/`                                                                              |
+| Test end to end | `node e2e/run.mjs` (builds the stand, runs it and removes it)                                        |
 
 ## Tests
 
