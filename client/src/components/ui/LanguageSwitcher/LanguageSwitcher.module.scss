@@ -41,6 +41,11 @@
     appearance: base-select;
   }
 
+  .select {
+    align-items: center;
+    border-radius: 0;
+  }
+
   .select::picker-icon {
     display: none;
   }
@@ -58,6 +63,7 @@
     min-height: 36px;
     padding: 0 12px;
     color: $color-ink-soft;
+    border-radius: 0;
     cursor: pointer;
 
     &::checkmark {
@@ -68,6 +74,11 @@
     &:focus-visible {
       background: $color-tint;
       color: $color-ink;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-ink;
+      outline-offset: -2px;
     }
 
     &:checked {
